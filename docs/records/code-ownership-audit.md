@@ -608,3 +608,7 @@ log 零传递依赖；vendor 时裁掉 optional deps、dev deps 与引用外部 
 ## 098 轮
 
 零新增第三方，`Cargo.toml` / `Cargo.lock` / `vendor/` 一行未动，仍 26 包 / 25 第三方 / 58 份 LICENSE 全文 / `THIRD-PARTY-NOTICES.md` 309 行。098 新增 `src/core/installer_ux.rs` 721 行，自写实现、复用 097 `installer_progress` 与既有 `robust` / `envelope` / `settings_io` / `diagnostics` 模块，不拼接上游源码、不引新库。**设计稿 9 个 HTML 来自用户自有仓库 `kongbai9288/kongbai`，097 经 GitHub API 只读下载，098 仅登记文件名 / 字节 / SHA-256 / 可见文案锚点，零复制 HTML / CSS / JS / 内嵌编码库进仓库、零改动**；`demos/round-098-installer-ux.html` 为自绘 SVG / CSS / JS，守卫逐项核 `git ls-files` 无这 9 个文件、代码与演示页无设计稿正文特征串。Q-082-01 / Q-082-02 / Q-082-03、Q-090-01 / Q-090-02、Q-091-01 / Q-091-02 / Q-091-03 与 EQ-01 ~ EQ-13 保持待拍；新增主 UX 页绑定口径与真实字节落盘范围同待拍。
+
+## 099 轮
+
+零新增第三方，`Cargo.toml` / `Cargo.lock` / `vendor/` 一行未动，仍 26 包 / 25 第三方 / 58 份 LICENSE 全文 / `THIRD-PARTY-NOTICES.md` 309 行。099 **撤回 098 的「零复制设计稿源码」口径**：9 个设计稿 HTML 来自用户自有仓库 `kongbai9288/kongbai`，097 经 GitHub API 只读下载，099 以 base64 原样内联进 `demos/round-099-installer-ux.html`（演示数据源，非 `src/`），`iframe.srcdoc` 逐字运行，守卫解码后核 SHA-256 全值并与 098 readback 登记表比对；工具条隐藏走 `onload` 动态注入，`srcdoc` 零改写，磁盘 9 个 HTML 零改动、零复制独立文件进仓库。`src/` 不含任何设计稿源码、不引新库、`GIFEncoder` 等编码库特征串不进 `src/`。Q-082 / Q-090 / Q-091 与 EQ-01 ~ EQ-13 保持待拍。

@@ -273,3 +273,7 @@ AX15 `studio_image_editor` 由 `Planned` 改 `DataLayer`（091 落地），confl
 ## 098 补记
 
 098 为安装器 UX 轮，`src/core/ax.rs` 零改动：AX07 `doh_support` / `Planned` / `network_io_not_started`、AX22 `shimu_account` / `Planned` / 空 conflict、AX23 `client_ai_gate` / `GateOnly` 原样；`Planned 2` / `DataLayer 21` / `GateOnly 1`，`api::v1` 7 符号不变。新增 `src/core/installer_ux.rs`（窗口 / 外链 / 公告 / NE / 进度三槽 / 全配置页 / 9 页映射），按用户 098「把这几个html的内容搞到代码中，用ux html让我看效果」落代码与独立演示；该能力来自 097 已登记的 9 页设计稿，**不进 24 项 AX 功能池**，状态与 conflict 不新增、不改。用户 098 新任务按 `00:248` 覆盖 097「等视觉叠放口径」的预告；A 组最小拍板面、其余 11 条 EQ、Q-C01 / Q-C02 / Q-C08 / Q-037-01、Q-091-01 / 02 / 03 与 D 组 31 条历史 Q 保持「待拍板 / 未证实」。093 的 5 条偏差、094 的 8 条规则与 10 条散落归位、095 的 13 条缺口与 34 条补充项、096 的 47 行骨架归位字段同为待拍板未执行。064–097 历史行不重写（A181 / A201）。
+
+## 099 补记
+
+099 为安装器 UX 更正轮，`src/core/ax.rs` 零改动：AX07 `doh_support` / `Planned` / `network_io_not_started`、AX22 `shimu_account` / `Planned`、AX23 `client_ai_gate` / `GateOnly` 原样；`Planned 2` / `DataLayer 21` / `GateOnly 1`，`api::v1` 7 符号不变。099 改 `src/core/installer_ux.rs`（NE 定值 / 3 秒轮播 / 标准 Win 流程表）与新增 `demos/round-099-installer-ux.html`（9 稿原样内联）；能力来自 097 已登记的 9 页设计稿，**不进 24 项 AX 功能池**。用户 099 明确更正按 `00:248` 覆盖 098「等视觉叠放口径」的预告；A 组最小拍板面、其余 11 条 EQ、4 项 Q-C 与 31 条历史 Q 保持「待拍板 / 未证实」。093 的 5 条偏差、094 的 8 条规则与 10 条散落归位、095 的 13 条缺口、096 的 47 行骨架归位字段同为待拍板未执行。064–098 历史行不重写（A181 / A201）。

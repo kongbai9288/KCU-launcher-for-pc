@@ -956,3 +956,9 @@ CORRECTION：013 轮记录的「GitHub Actions 不向本地沙盒分发工具链
 | I246 | `src/core/ax.rs` / `src/api.rs` / `Cargo.toml` / `Cargo.lock` / `demos/ui-full-kcu-paper.html` | 零改动；24 项 AX 状态与 conflict 原样，v1 7 符号 / 4 条 `pub use` 不变（A246）；主 UX 页零 diff |
 | I247 | `docs/records/round-098-full-readback.md` / 设计稿 9 个 HTML | 098 设计稿 9 页 SHA 与 097 登记一致，登记可见文案锚点；9 个 HTML 零改动、零入仓 |
 | I248 | `src/core/installer_progress.rs` / `docs/records/round-094-feature-regrouping.txt` / `round-095-coverage-gaps.txt` / `round-096-behavior-chains.txt` | 097 模块与 093–096 交付物零 diff；归位方案与 47 行骨架仍待用户拍板 |
+
+| I249 | `demos/round-099-installer-ux.html` / `scripts/installer_ux_v2_guard.py` | 099 安装器 UX 更正演示（9 稿 base64 原样内联 / srcdoc 逐字运行 / 13 条标准 Win 流程 / 3 秒轮播 / NE 定值）与守卫 |
+| I250 | `src/core/installer_ux.rs` / `scripts/installer_ux_guard.py` | 099 既有模块增补（`EDITION_FIXED` / `SHOWCASE_INTERVAL_MS` / `next_showcase` / `WIZARD_FLOW` / view_model 5 键 / 19 单测）；098 守卫写死项改动态持有（E398） |
+| I251 | `demos/round-098-installer-ux.html` / `src/core/installer_progress.rs` / `demos/ui-full-kcu-paper.html` / `src/core/mod.rs` / `src/core/boot.rs` | 098 历史稿、097 模块、主 UX 页、接线零改动；099 以新演示页为准，历史不重写 |
+| I252 | `.github/workflows/ci.yml` / `docs/index.md` / `docs/spec/99-round-099-instructions.txt` | 099 CI `scan` 新 step、必读清单加 099 六项、99 号 spec 逐字 140 字节 |
+| I253 | `docs/records/round-098-full-readback.md` / 磁盘 9 个设计稿 HTML | 099 守卫解码 9 稿后核 SHA-256 全值并与 098 readback 16 位表逐值比；磁盘 9 稿零改动、零入仓 |

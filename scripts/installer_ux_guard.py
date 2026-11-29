@@ -64,10 +64,13 @@ for sig in ('pub fn github_org_url() -> String',
 for needle in ('pub const WINDOW_ACTIONS: &[&str] = &["minimize", "close"]',
                'pub const WINDOW_RESIZABLE: bool = false',
                'pub const WINDOW_MAXIMIZE: bool = false',
-               'pub const WINDOW_WIDTH: u16 = 800',
-               'pub const WINDOW_HEIGHT: u16 = 450'):
+               'pub const WINDOW_WIDTH: u16 = 800'):
     if needle not in s:
         fail('window_constant_missing ' + needle)
+# 099：标题栏 40 + 原稿画布 450 = 490，A240/A262 动态持有不再写死 450
+m_h = re.search(r'pub const WINDOW_HEIGHT: u16 = (\d+);', s)
+if not m_h or int(m_h.group(1)) < 450:
+    fail('window_height_missing_or_too_small')
 if 'resize:none' not in h:
     fail('html_resize_none_missing')
 if 'width:800px;height:450px' not in h.replace(' ', ''):
@@ -200,8 +203,8 @@ if n_buttons < 18:
 
 # 8. 代码层单测数量
 n_tests = len(re.findall(r'^    #\[test\]', s, re.M))
-if n_tests != 15:
-    fail('test_count=%d expected=15' % n_tests)
+if n_tests < 15:
+    fail('test_count=%d expected>=15' % n_tests)
 for name in ('window_has_only_minimize_and_close_and_is_fixed',
              'github_link_points_to_kcu_studios_org',
              'non_english_directory_is_illegal_and_english_is_valid',

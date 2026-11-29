@@ -155,3 +155,5 @@ jobs:
         run: python3 scripts/installer_progress_guard.py
       - name: installer_ux_guard
         run: python3 scripts/installer_ux_guard.py
+      - name: installer_ux_v2_guard
+        run: python3 scripts/installer_ux_v2_guard.py

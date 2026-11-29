@@ -26,7 +26,10 @@ pub const WINDOW_ACTIONS: &[&str] = &["minimize", "close"];
 pub const WINDOW_RESIZABLE: bool = false;
 pub const WINDOW_MAXIMIZE: bool = false;
 pub const WINDOW_WIDTH: u16 = 800;
-pub const WINDOW_HEIGHT: u16 = 450;
+pub const WINDOW_HEIGHT: u16 = 490;
+pub const TITLEBAR_HEIGHT: u16 = 40;
+pub const DESIGN_CANVAS_WIDTH: u16 = 800;
+pub const DESIGN_CANVAS_HEIGHT: u16 = 450;
 
 // ---- external link, assembled from parts (no full URL literal in src) ----
 pub const GITHUB_SCHEME: &str = "https";
@@ -44,6 +47,9 @@ pub const EDITION_NE: &str = "NE";
 pub const EDITION_SE: &str = "SE";
 pub const EDITIONS: &[&str] = &[EDITION_NE, EDITION_SE];
 pub const EDITION_DEFAULT: &str = EDITION_NE;
+/// 099：版本类型为定值，用户不可切。EDITION_SE 仅作数据留存，UI 不可达。
+pub const EDITION_FIXED: &str = EDITION_NE;
+pub const EDITION_USER_SWITCHABLE: bool = false;
 
 // ---- progress bar: rounded, orange on white, three slots ----
 pub const BAR_STYLE: &str = "rounded_orange_white";
@@ -69,6 +75,34 @@ pub const DIR_ILLEGAL_KEY: &str = "installer.dir.illegal";
 pub const DEFAULT_INSTALL_DIR: &str = "C:/KCU/Launcher";
 
 // ---- nine design pages -> 097 phase / showcase ----
+// 099：安装时展示 3 页每 3 秒自动切一次，不提供手动切换。
+pub const SHOWCASE_INTERVAL_MS: u32 = 3000;
+pub const SHOWCASE_ROTATION: &[Showcase] = &[Showcase::Ai, Showcase::Plugin, Showcase::Bird];
+
+pub fn next_showcase(cur: Showcase) -> Showcase {
+    let i = SHOWCASE_ROTATION.iter().position(|s| *s == cur).unwrap_or(0);
+    SHOWCASE_ROTATION[(i + 1) % SHOWCASE_ROTATION.len()]
+}
+
+/// 正常 Windows 安装器向导流程（Inno Setup / Visual Studio Installer / MSI 口径）：
+/// Welcome → License → SelectComponents/SelectDir → Ready → Installing → Finished；
+/// 失败分支与卸载分支另列。design_page 指向用户给的 9 个设计稿之一，`-` 为本轮补页。
+pub const WIZARD_FLOW: &[(&str, &str, &str)] = &[
+    ("install", "welcome", "guide"),
+    ("install", "license", "license"),
+    ("install", "select_components", "config"),
+    ("install", "select_destination", "config"),
+    ("install", "ready_to_install", "ready"),
+    ("install", "preparing_to_install", "installing"),
+    ("install", "installing", "installing"),
+    ("install", "finished", "install_ok"),
+    ("install", "failed", "install_failed"),
+    ("uninstall", "welcome", "uninstall_wait"),
+    ("uninstall", "uninstalling", "uninstall_wait"),
+    ("uninstall", "finished", "uninstall_ok"),
+    ("uninstall", "failed", "uninstall_failed"),
+];
+
 pub const PAGES: &[(&str, &str, &str)] = &[
     ("guide", "guide", "-"),
     ("showcase_ai", "installing", "ai"),
@@ -165,12 +199,11 @@ impl Default for InstallerUx {
 }
 
 impl InstallerUx {
-    pub fn set_edition(&mut self, edition: &str) -> bool {
-        if !EDITIONS.contains(&edition) {
-            return false;
-        }
-        self.edition = edition.to_string();
-        true
+    /// 099：版本类型是定值，任何调用方都不能改；保留返回值是为了让
+    /// 旧调用点得到明确的拒绝信号，而不是静默成功。
+    pub fn set_edition(&mut self, _edition: &str) -> bool {
+        self.edition = EDITION_FIXED.to_string();
+        false
     }
 
     pub fn toggle_component(&mut self, id: &str) -> bool {
@@ -315,7 +348,12 @@ impl InstallerUx {
                 "open": self.notice_open,
             },
             "edition": self.edition,
+            "edition_fixed": EDITION_USER_SWITCHABLE == false,
             "edition_key": "installer.edition",
+            "design_canvas": [DESIGN_CANVAS_WIDTH, DESIGN_CANVAS_HEIGHT],
+            "showcase_interval_ms": SHOWCASE_INTERVAL_MS,
+            "showcase_rotation": ["ai", "plugin", "bird"],
+            "wizard_flow": WIZARD_FLOW.iter().map(|(b, s, p)| json!({"branch": b, "stage": s, "page": p})).collect::<Vec<Value>>(),
             "bar": {
                 "style": BAR_STYLE,
                 "radius_px": BAR_RADIUS_PX,
@@ -507,7 +545,9 @@ mod tests {
         assert_eq!(WINDOW_ACTIONS, &["minimize", "close"]);
         assert!(!WINDOW_RESIZABLE);
         assert!(!WINDOW_MAXIMIZE);
-        assert_eq!((WINDOW_WIDTH, WINDOW_HEIGHT), (800, 450));
+        assert_eq!((WINDOW_WIDTH, WINDOW_HEIGHT), (800, 490));
+        assert_eq!(TITLEBAR_HEIGHT + DESIGN_CANVAS_HEIGHT, WINDOW_HEIGHT);
+        assert_eq!((DESIGN_CANVAS_WIDTH, DESIGN_CANVAS_HEIGHT), (800, 450));
         let mut ux = InstallerUx::default();
         ux.minimize();
         assert!(ux.minimized);
@@ -534,8 +574,13 @@ mod tests {
         assert_eq!(EDITIONS, &["NE", "SE"]);
         let mut ux = InstallerUx::default();
         assert_eq!(ux.edition, "NE");
-        assert!(ux.set_edition("SE"));
-        assert_eq!(ux.edition, "SE");
+        assert_eq!(EDITION_FIXED, "NE");
+        assert!(!EDITION_USER_SWITCHABLE);
+        // 099：用户不可切，任何调用都拒绝且值不变
+        assert!(!ux.set_edition("SE"));
+        assert_eq!(ux.edition, "NE");
+        assert!(!ux.set_edition("NE"));
+        assert_eq!(ux.edition, "NE");
         assert!(!ux.set_edition("XX"));
         ux.open_notice();
         assert!(ux.notice_open);
@@ -642,8 +687,11 @@ mod tests {
         assert_eq!(vm["components"].as_array().map(|a| a.len()), Some(6));
         assert_eq!(vm["pages"].as_array().map(|a| a.len()), Some(9));
         assert_eq!(vm["buttons"].as_array().map(|a| a.len()), Some(21));
-        ux.set_edition("SE");
-        assert_eq!(ux.view_model(&p)["edition"].as_str(), Some("SE"));
+        assert!(!ux.set_edition("SE"));
+        assert_eq!(ux.view_model(&p)["edition"].as_str(), Some("NE"));
+        assert_eq!(ux.view_model(&p)["edition_fixed"].as_bool(), Some(true));
+        assert_eq!(ux.view_model(&p)["showcase_interval_ms"].as_u64(), Some(3000));
+        assert_eq!(ux.view_model(&p)["wizard_flow"].as_array().map(|a| a.len()), Some(13));
     }
 
     #[test]
@@ -686,13 +734,14 @@ mod tests {
         assert!(!PROTECTED_FILES.contains(&INSTALLER_UX_FILE));
         let root = tmp();
         let mut ux = InstallerUx::default();
-        assert!(ux.set_edition("SE"));
+        assert!(!ux.set_edition("SE"));
+        assert_eq!(ux.edition, "NE");
         assert!(ux.toggle_component("association"));
         assert_eq!(ux.set_install_dir("D:/KCU"), DirVerdict::Valid);
         assert!(ux.persist(Some(&root)).is_empty());
         let (q, lines) = InstallerUx::open(Some(&root));
         assert!(lines.is_empty(), "lines={:?}", lines);
-        assert_eq!(q.edition, "SE");
+        assert_eq!(q.edition, "NE");
         assert_eq!(q.install_dir, "D:/KCU");
         assert_eq!(q.selected_components().len(), 6);
         for name in PROTECTED_FILES {
@@ -712,6 +761,47 @@ mod tests {
         assert_eq!(ux2, InstallerUx::default());
         assert!(lines2[0].contains("missing_or_unreadable"));
         let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn showcase_rotates_every_three_seconds_in_fixed_order() {
+        assert_eq!(SHOWCASE_INTERVAL_MS, 3000);
+        assert_eq!(SHOWCASE_ROTATION.len(), 3);
+        assert_eq!(next_showcase(Showcase::Ai), Showcase::Plugin);
+        assert_eq!(next_showcase(Showcase::Plugin), Showcase::Bird);
+        assert_eq!(next_showcase(Showcase::Bird), Showcase::Ai);
+    }
+
+    #[test]
+    fn wizard_flow_follows_standard_windows_installer_order() {
+        let stages: Vec<&str> = WIZARD_FLOW.iter().filter(|(b, _, _)| *b == "install").map(|(_, s, _)| *s).collect();
+        assert_eq!(stages, vec!["welcome", "license", "select_components", "select_destination",
+                               "ready_to_install", "preparing_to_install", "installing", "finished", "failed"]);
+        let un: Vec<&str> = WIZARD_FLOW.iter().filter(|(b, _, _)| *b == "uninstall").map(|(_, s, _)| *s).collect();
+        assert_eq!(un, vec!["welcome", "uninstalling", "finished", "failed"]);
+        assert_eq!(WIZARD_FLOW.len(), 13);
+    }
+
+    #[test]
+    fn nine_design_pages_are_bound_to_standard_stages() {
+        let bound: Vec<&str> = WIZARD_FLOW.iter().map(|(_, _, p)| *p).collect();
+        for (id, _, _) in PAGES {
+            // 9 稿里 3 个 installing 展示页共用 installing 阶段，其余逐页可达
+            if !id.starts_with("showcase_") {
+                assert!(bound.contains(id), "page_not_in_flow {}", id);
+            }
+        }
+        assert_eq!(PAGES.len(), 9);
+    }
+
+    #[test]
+    fn event_carries_no_edition_switch_and_no_design_source() {
+        let ux = InstallerUx::default();
+        let e = ux.change_event(&queue());
+        assert_eq!(e.field("edition"), Some("NE"));
+        let js = e.to_json_string().unwrap_or_default();
+        assert!(!js.contains("SE"));
+        assert!(!js.contains(concat!("GIF", "Encoder")));
     }
 
     #[test]
