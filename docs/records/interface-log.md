@@ -949,3 +949,10 @@ CORRECTION：013 轮记录的「GitHub Actions 不向本地沙盒分发工具链
 | I240 | `src/core/ax.rs` / `src/api.rs` / `Cargo.toml` / `Cargo.lock` | 零改动；24 项 AX 状态与 conflict 原样，v1 7 符号 / 4 条 `pub use` 不变（A246）；097 能力不进 24 项 AX 池 |
 | I241 | `docs/records/round-097-full-readback.md` / 设计稿 9 个 HTML | 097 设计稿经 API 只读取回，登记 9 页文件名 / 字节 / SHA-256 / 语义锚点；9 个 HTML 零改动、零入仓 |
 | I242 | `docs/records/round-094-feature-regrouping.txt` / `round-095-coverage-gaps.txt` / `round-096-behavior-chains.txt` | 093–096 交付物零 diff；归位方案与 47 行骨架仍待用户拍板 |
+
+| I243 | `src/core/installer_ux.rs` / `scripts/installer_ux_guard.py` | 098 安装器 UX 代码层（窗口 / 外链 / 公告 / NE / 进度三槽 / 全配置页 / 9 页映射）与守卫；零新增第三方、零复制设计稿正文 |
+| I244 | `demos/round-098-installer-ux.html` | 098 固定窗口安装器 UX 演示（9 页画面 + 全配置页 + 21 按钮），自绘 SVG / CSS / JS |
+| I245 | `src/core/mod.rs` / `src/core/boot.rs` / `.github/workflows/ci.yml` / `docs/index.md` | 098 模块声明、`core.installer_ux` 稳定 ID（在 `dispatcher.launcher` 前）、CI `scan` step、必读清单加 098 八项 |
+| I246 | `src/core/ax.rs` / `src/api.rs` / `Cargo.toml` / `Cargo.lock` / `demos/ui-full-kcu-paper.html` | 零改动；24 项 AX 状态与 conflict 原样，v1 7 符号 / 4 条 `pub use` 不变（A246）；主 UX 页零 diff |
+| I247 | `docs/records/round-098-full-readback.md` / 设计稿 9 个 HTML | 098 设计稿 9 页 SHA 与 097 登记一致，登记可见文案锚点；9 个 HTML 零改动、零入仓 |
+| I248 | `src/core/installer_progress.rs` / `docs/records/round-094-feature-regrouping.txt` / `round-095-coverage-gaps.txt` / `round-096-behavior-chains.txt` | 097 模块与 093–096 交付物零 diff；归位方案与 47 行骨架仍待用户拍板 |

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>KCU Launcher · 安装器 UX</title>
+<style>
+:root{
+  --paper:#f6f3ec; --paper-hi:#fffdf8; --ink:#182b45; --sub:#9aaab9;
+  --acc:#ff6a3d; --ok:#1fa98f; --line:rgba(24,43,69,.16);
+  --sans:"WenQuanYi Micro Hei","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#dcd8cf;font-family:var(--sans);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;
+  -webkit-font-smoothing:antialiased}
+.stage-note{position:fixed;top:14px;left:0;right:0;text-align:center;font-size:12px;color:#6b7684;letter-spacing:.06em}
+
+/* 固定窗口：不可缩放，无最大化，只有最小化与关闭 */
+.win{
+  width:800px;height:450px;resize:none;overflow:hidden;
+  background:var(--paper);border:1.6px solid var(--ink);border-radius:14px;
+  box-shadow:0 22px 60px rgba(24,43,69,.22);
+  display:flex;flex-direction:column;position:relative;
+  transition:height .22s ease,transform .22s ease;
+}
+.win.minimized{height:40px}
+.win.closed{display:none}
+.titlebar{height:40px;flex-shrink:0;display:flex;align-items:center;gap:10px;
+  padding:0 10px 0 14px;border-bottom:1px solid var(--line);background:var(--paper-hi)}
+.tb-title{font-size:12px;font-weight:600;letter-spacing:.08em;flex:1}
+.tb-badge{font-size:10px;color:var(--sub);letter-spacing:.1em;margin-right:6px}
+.wbtn{width:26px;height:24px;border:1px solid var(--line);border-radius:6px;background:#fff;
+  color:var(--ink);font-size:14px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:.16s}
+.wbtn:hover{background:var(--ink);color:#fff}
+.wbtn.close:hover{background:var(--acc);border-color:var(--acc)}
+.body{flex:1;position:relative;overflow:hidden}
+.page{position:absolute;inset:0;padding:18px 26px;display:none;flex-direction:column}
+.page.on{display:flex}
+
+/* 通用按钮 */
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
+  padding:7px 16px;font:inherit;font-size:12px;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{border-color:var(--acc);color:var(--acc);font-weight:600}
+.btn.primary:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.ghost{border-color:var(--line);color:var(--sub)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.btn:disabled{opacity:.42;cursor:default}
+.btn:disabled:hover{background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- 引导安装页 ---------- */
+.corner{position:absolute;font-size:10px;color:var(--sub);letter-spacing:.06em}
+.c-tl{top:14px;left:26px}.c-tr{top:14px;right:26px}.c-top{top:14px;left:50%;transform:translateX(-50%)}
+.c-bl{bottom:16px;left:26px}.c-br{bottom:16px;right:26px;font-size:12px}
+.mark{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;cursor:pointer;text-decoration:none}
+.mark:hover{border-color:var(--acc);color:var(--acc)}
+.mark svg{width:14px;height:14px;fill:currentColor}
+.guide-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin-top:-10px}
+.logo{width:104px;height:104px;border:2px solid var(--ink);border-radius:24px;position:relative;
+  display:flex;align-items:center;justify-content:center;background:var(--paper-hi)}
+.logo::after{content:"";position:absolute;inset:9px;border:1px dashed var(--line);border-radius:16px}
+.logo span{font-size:27px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+.edition{display:flex;gap:6px}
+.ed{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:4px 13px;background:#fff;cursor:pointer;color:var(--sub)}
+.ed.on{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- 全配置页 ---------- */
+.ptitle{font-size:17px;font-weight:700;letter-spacing:.04em}
+.psub{font-size:11px;color:var(--sub);margin-top:3px;margin-bottom:14px}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--paper-hi);padding:12px 14px;
+  display:flex;flex-direction:column;min-height:0}
+.card h3{font-size:12px;font-weight:700;margin-bottom:9px;letter-spacing:.04em}
+.comp{display:flex;align-items:center;gap:9px;font-size:12px;padding:5px 0;color:var(--ink)}
+.comp input{accent-color:var(--acc);width:14px;height:14px}
+.comp .tag{font-size:10px;color:var(--sub);margin-left:auto}
+.dirlabel{font-size:11px;color:var(--sub);margin-bottom:6px}
+#dirInput{width:100%;font:inherit;font-size:12px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;color:var(--ink);outline:none}
+#dirInput:focus{border-color:var(--acc)}
+#dirWarn{display:none;margin-top:8px;font-size:11px;line-height:1.6;color:var(--acc);
+  border:1px solid var(--acc);border-radius:8px;padding:8px 10px;background:rgba(255,106,61,.07)}
+#dirWarn.show{display:block}
+.cfg-spacer{flex:1}
+.cfg-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.foot{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hint{font-size:10px;color:var(--sub)}
+
+/* ---------- 安装时展示 ---------- */
+.showcase{flex:1;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--paper-hi);
+  display:flex;flex-direction:column;overflow:hidden;position:relative}
+.sc-head{height:30px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  padding:0 12px;gap:7px;font-size:10px;color:var(--sub);letter-spacing:.08em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dot.a{background:var(--acc)}.dot.b{background:#e7b25c}.dot.c{background:var(--ok)}
+.sc-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sc-pane{display:none;width:100%;height:100%;padding:12px 20px;align-items:center;justify-content:center}
+.sc-pane.on{display:flex}
+.sc-pane svg{max-width:100%;max-height:100%}
+.sc-title{font-size:11px;color:var(--sub);letter-spacing:.12em;margin-left:auto}
+
+/* 进度条组：整组在「安装时展示」下方 */
+.progress-block{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-track{flex:1;height:16px;border-radius:999px;background:#ffffff;
+  border:1.5px solid var(--acc);overflow:hidden;position:relative}
+.bar-fill{height:100%;width:0%;border-radius:999px;
+  background:repeating-linear-gradient(135deg,var(--acc) 0 10px,#ffffff 10px 20px);
+  transition:width .18s linear}
+#pct{min-width:62px;text-align:right;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+/* 安装内容在进度条下方 */
+#curFile{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;
+  padding-left:2px;min-height:16px}
+.sc-actions{margin-top:2px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+
+/* ---------- 结果页 ---------- */
+.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.result svg{width:86px;height:86px}
+.rtitle{font-size:20px;font-weight:700;letter-spacing:.08em}
+.rsub{font-size:12px;color:var(--sub)}
+.result .row{margin-top:8px}
+
+/* 公告弹窗 / 日志 / 关闭遮罩 */
+.overlay{position:absolute;inset:40px 0 0;background:rgba(24,43,69,.30);display:none;
+  align-items:center;justify-content:center;z-index:5}
+.overlay.on{display:flex}
+.modal{width:300px;background:var(--paper-hi);border:1.4px solid var(--ink);border-radius:14px;
+  padding:18px 20px;box-shadow:0 16px 40px rgba(24,43,69,.22)}
+.modal h4{font-size:13px;margin-bottom:8px;letter-spacing:.04em}
+.modal p{font-size:12px;line-height:1.7;color:var(--ink);margin-bottom:14px}
+.modal .row{justify-content:flex-end}
+.logbox{position:absolute;right:0;top:0;bottom:0;width:270px;background:#fffdf8;
+  border-left:1px solid var(--line);padding:14px;display:none;flex-direction:column;z-index:4}
+.logbox.on{display:flex}
+.logbox h4{font-size:12px;margin-bottom:8px}
+.loglist{flex:1;overflow:auto;font-size:10px;line-height:1.8;color:var(--sub);
+  font-family:ui-monospace,Menlo,Consolas,monospace}
+.closed-mask{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:14px;background:#dcd8cf;z-index:20}
+.closed-mask.on{display:flex}
+</style>
+</head>
+<body>
+<div class="stage-note">KCU Launcher · 安装器 UX 演示 · 固定窗口 800×450 · 不可缩放</div>
+
+<div class="win" id="win">
+  <div class="titlebar">
+    <span class="tb-title">KCU Launcher · 安装器</span>
+    <span class="tb-badge" id="tbBadge">NE · 0.1.01</span>
+    <button class="wbtn" id="btnMin" title="最小化" aria-label="最小化">_</button>
+    <button class="wbtn close" id="btnClose" title="关闭" aria-label="关闭">×</button>
+  </div>
+
+  <div class="body" id="body">
+
+    <!-- 1 引导安装页 -->
+    <section class="page on" data-page="guide">
+      <a class="corner c-tl mark" href="https://github.com/KCU-Studios" target="_blank" rel="noopener" id="githubLink">
+        <svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.35c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+        GitHub
+      </a>
+      <button class="corner c-tr mark" id="btnNotice"><svg viewBox="0 0 16 16"><path d="M8 1a4 4 0 0 0-4 4v3L2.5 10.5h11L12 8V5a4 4 0 0 0-4-4zm0 14a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z"/></svg>公告</button>
+      <span class="corner c-top">©2026 kongbai9288保留所有权</span>
+
+      <div class="guide-center">
+        <div class="logo"><span>KCU</span></div>
+        <div class="row">
+          <button class="btn primary" id="btnInstallGuide">安装&gt;</button>
+          <button class="btn" id="btnConfigGuide">全配置</button>
+        </div>
+      </div>
+
+      <div class="corner c-bl edition">
+        <span class="ed on" data-ed="NE">NE</span>
+        <span class="ed" data-ed="SE">SE</span>
+      </div>
+      <span class="corner c-br">0.1.01</span>
+    </section>
+
+    <!-- 2 全配置页 -->
+    <section class="page" data-page="config">
+      <div class="ptitle">安装配置</div>
+      <div class="psub">可选安装组件 · 自定义安装目录</div>
+      <div class="cfg">
+        <div class="card">
+          <h3>安装组件</h3>
+          <label class="comp"><input type="checkbox" data-comp="core" checked disabled>启动器主程序<span class="tag">必选</span></label>
+          <label class="comp"><input type="checkbox" data-comp="assets" checked>资源与图标<span class="tag">资源</span></label>
+          <label class="comp"><input type="checkbox" data-comp="runtime" checked>内置运行时<span class="tag">Java</span></label>
+          <label class="comp"><input type="checkbox" data-comp="shortcuts" checked>桌面快捷方式<span class="tag">快捷入口</span></label>
+          <label class="comp"><input type="checkbox" data-comp="association">文件关联<span class="tag">可选</span></label>
+          <label class="comp"><input type="checkbox" data-comp="notice_pack" checked>内置公告包<span class="tag">kcu内测</span></label>
+          <div class="cfg-spacer"></div>
+          <div class="cfg-actions">
+            <button class="btn ghost" id="btnSelectAll">全选</button>
+            <button class="btn ghost" id="btnResetComp">重置</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>安装目录</h3>
+          <div class="dirlabel">仅支持英文目录</div>
+          <input id="dirInput" value="C:/KCU/Launcher" spellcheck="false">
+          <div id="dirWarn">目录不合法，请选择英文目录或单击安装使用默认目录安装</div>
+          <div class="cfg-spacer"></div>
+          <div class="cfg-actions">
+            <button class="btn ghost" id="btnBrowse">浏览…</button>
+            <button class="btn ghost" id="btnDefaultDir">使用默认目录</button>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <span class="hint" id="cfgHint">NE / SE 版本类型 · 公告内置 kcu内测</span>
+        <div class="row">
+          <button class="btn" id="btnBack">返回</button>
+          <button class="btn primary" id="btnInstallCfg">安装</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 安装时展示 + 进度条（展示下方） -->
+    <section class="page" data-page="installing">
+      <div class="showcase" id="showcaseBox">
+        <div class="sc-head"><span class="dot a"></span><span class="dot b"></span><span class="dot c"></span>
+          安装时展示 <span class="sc-title" id="scTitle">终端 × 自动化 AI</span></div>
+        <div class="sc-body">
+          <!-- ai -->
+          <div class="sc-pane on" data-sc="ai">
+            <svg viewBox="0 0 600 150" width="600" height="150" fill="none" stroke="#182b45" stroke-width="1.4">
+              <rect x="60" y="12" width="480" height="126" rx="12" stroke="#9aaab9"/>
+              <line x1="60" y1="38" x2="540" y2="38" stroke="#9aaab9"/>
+              <circle cx="78" cy="25" r="4" fill="#ff6a3d" stroke="none"/>
+              <circle cx="93" cy="25" r="4" fill="#e7b25c" stroke="none"/>
+              <circle cx="108" cy="25" r="4" fill="#1fa98f" stroke="none"/>
+              <line x1="90" y1="62" x2="112" y2="62" stroke="#ff6a3d" stroke-width="2"/>
+              <line x1="120" y1="62" x2="280" y2="62" stroke="#9aaab9"/>
+              <line x1="90" y1="82" x2="150" y2="82" stroke="#9aaab9"/>
+              <line x1="160" y1="82" x2="410" y2="82" stroke="#182b45"/>
+              <line x1="90" y1="102" x2="112" y2="102" stroke="#ff6a3d" stroke-width="2"/>
+              <line x1="120" y1="102" x2="330" y2="102" stroke="#9aaab9"/>
+              <rect x="430" y="54" width="80" height="60" rx="6" stroke="#1fa98f" stroke-dasharray="4 3"/>
+              <line x1="444" y1="72" x2="496" y2="72" stroke="#1fa98f"/>
+              <line x1="444" y1="86" x2="480" y2="86" stroke="#1fa98f"/>
+            </svg>
+          </div>
+          <!-- plugin -->
+          <div class="sc-pane" data-sc="plugin">
+            <svg viewBox="0 0 600 150" width="600" height="150" fill="none" stroke="#182b45" stroke-width="1.3">
+              <rect x="36" y="18" width="140" height="34" rx="6" stroke="#ff6a3d"/>
+              <rect x="36" y="58" width="140" height="34" rx="6" stroke="#9aaab9"/>
+              <rect x="36" y="98" width="140" height="34" rx="6" stroke="#9aaab9"/>
+              <line x1="50" y1="28" x2="150" y2="28" stroke="#ff6a3d"/>
+              <line x1="50" y1="37" x2="120" y2="37" stroke="#ff6a3d"/>
+              <line x1="50" y1="68" x2="150" y2="68"/><line x1="50" y1="77" x2="120" y2="77"/>
+              <line x1="50" y1="108" x2="150" y2="108"/><line x1="50" y1="117" x2="120" y2="117"/>
+              <path d="M182 75 h34 m-8-7 8 7 -8 7" stroke="#ff6a3d" stroke-width="2"/>
+              <rect x="224" y="18" width="340" height="12" rx="5" stroke="#9aaab9"/>
+              <rect x="224" y="38" width="340" height="12" rx="5" stroke="#9aaab9"/>
+              <rect x="224" y="58" width="340" height="12" rx="5" stroke="#9aaab9"/>
+              <rect x="224" y="78" width="340" height="12" rx="5" stroke="#9aaab9"/>
+              <rect x="224" y="98" width="340" height="12" rx="5" stroke="#ff6a3d"/>
+              <rect x="224" y="118" width="160" height="12" rx="5" stroke="#1fa98f"/>
+            </svg>
+          </div>
+          <!-- bird -->
+          <div class="sc-pane" data-sc="bird">
+            <svg viewBox="0 0 600 150" width="600" height="150" fill="none" stroke="#182b45" stroke-width="1.4">
+              <path d="M40 88 C140 30 200 130 300 70 S470 30 560 82" stroke="#9aaab9" stroke-dasharray="5 6"/>
+              <rect x="46" y="58" width="60" height="42" rx="6"/>
+              <line x1="58" y1="72" x2="94" y2="72"/><line x1="58" y1="84" x2="84" y2="84"/>
+              <rect x="494" y="58" width="60" height="42" rx="6"/>
+              <line x1="506" y1="72" x2="542" y2="72"/><line x1="506" y1="84" x2="532" y2="84"/>
+              <path d="M286 74 l16-12 16 12 -16 12 z" fill="#ff6a3d" stroke="none"/>
+              <path d="M302 62 l14-10 -4 14 M302 86 l14 10 -4-14" stroke="#ff6a3d" stroke-width="2"/>
+              <text x="300" y="128" text-anchor="middle" font-size="13" fill="#182b45" stroke="none" letter-spacing="4">文 件 · 秒 送 手 机</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 进度条组：在「安装时展示」下方；百分比在右；安装内容在下方 -->
+      <div class="progress-block" id="progressBlock">
+        <div class="bar-row">
+          <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+          <span id="pct">0.0%</span>
+        </div>
+        <div id="curFile">正在安装：core.pack</div>
+        <div class="sc-actions">
+          <button class="btn ghost" id="btnSwitchSc">切换展示</button>
+          <button class="btn" id="btnPause">暂停</button>
+          <button class="btn ghost" id="btnCancel">取消</button>
+          <button class="btn ghost" id="btnSimFail">模拟失败</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 安装成功页 -->
+    <section class="page" data-page="install_ok">
+      <div class="result">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#1fa98f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 52 L42 72 L80 30"/>
+        </svg>
+        <div class="rtitle">启动器已就绪</div>
+        <div class="rsub">安装成功页 · 启动器</div>
+        <div class="row">
+          <button class="btn primary" id="btnFinish">完成</button>
+          <button class="btn" id="btnLog1">查看日志</button>
+          <button class="btn ghost" id="btnUninstall">卸载</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 安装失败页 -->
+    <section class="page" data-page="install_failed">
+      <div class="result">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linecap="round">
+          <path d="M30 30 L70 70 M70 30 L30 70"/>
+        </svg>
+        <div class="rtitle">安装未能完成</div>
+        <div class="rsub">原因未知，请稍后重试</div>
+        <div class="row">
+          <button class="btn primary" id="btnRetry">重试</button>
+          <button class="btn" id="btnLog2">查看日志</button>
+          <button class="btn ghost" id="btnFailBack">返回</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 卸载等待页 -->
+    <section class="page" data-page="uninstall_wait">
+      <div class="result">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#182b45" stroke-width="2" stroke-dasharray="5 5">
+          <rect x="30" y="24" width="40" height="60" rx="6"/>
+          <line x1="30" y1="38" x2="70" y2="38"/>
+          <line x1="42" y1="52" x2="58" y2="52" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="none"/>
+        </svg>
+        <div class="rtitle">感谢使用，</div>
+        <div class="rsub">期待下次再遇！</div>
+        <div class="row">
+          <button class="btn primary" id="btnDoUninstall">完成卸载</button>
+          <button class="btn ghost" id="btnUninstallCancel">取消</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 卸载成功页 -->
+    <section class="page" data-page="uninstall_ok">
+      <div class="result">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#1fa98f" stroke-width="5" stroke-linecap="round"><path d="M22 52 L42 72 L80 30"/></svg>
+        <div class="rtitle">卸载完成</div>
+        <div class="rsub">后会有期</div>
+        <div class="row"><button class="btn primary" id="btnUninstallDone">完成</button></div>
+      </div>
+    </section>
+
+    <!-- 8 卸载失败页 -->
+    <section class="page" data-page="uninstall_failed">
+      <div class="result">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#ff6a3d" stroke-width="5" stroke-linecap="round"><path d="M30 30 L70 70 M70 30 L30 70"/></svg>
+        <div class="rtitle">卸载未能完成</div>
+        <div class="rsub">原因未知，请稍后重试</div>
+        <div class="row">
+          <button class="btn primary" id="btnUninstallRetry">重试</button>
+          <button class="btn ghost" id="btnUninstallDone2">完成</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 公告弹窗 -->
+    <div class="overlay" id="noticeOverlay">
+      <div class="modal">
+        <h4>公告 · 内置</h4>
+        <p id="noticeBody">kcu内测</p>
+        <div class="row">
+          <button class="btn primary" id="btnNoticeOk">知道了</button>
+          <button class="btn ghost" id="btnNoticeClose">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日志抽屉 -->
+    <div class="logbox" id="logBox">
+      <h4>安装日志 <span style="float:right"><button class="btn ghost" id="btnLogClose" style="padding:2px 8px">×</button></span></h4>
+      <div class="loglist" id="logList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="closed-mask" id="closedMask">
+  <div style="font-size:14px;color:#182b45">窗口已关闭</div>
+  <button class="btn primary" id="btnReopen">重新打开</button>
+</div>
+
+<script>
+/* 098 演示数据源：设计稿 9 页的可见文案，逐字内置 */
+const I18N = {
+  'installer.notice.builtin': 'kcu内测',
+  'installer.dir.illegal': '目录不合法，请选择英文目录或单击安装使用默认目录安装',
+  'installer.edition': 'NE / SE 版本类型',
+  'guide.install': '安装>',
+  'guide.configure': '全配置',
+  'guide.copyright': '©2026 kongbai9288保留所有权',
+  'guide.version': '0.1.01',
+  'showcase.ai': '终端 × 自动化 AI',
+  'showcase.plugin': '插件深度切换',
+  'showcase.bird': '文 件 · 秒 送 手 机',
+  'ok.title': '启动器已就绪',
+  'failed.title': '安装未能完成',
+  'failed.sub': '原因未知，请稍后重试',
+  'uninstall.wait': '感谢使用，期待下次再遇！',
+  'uninstall.ok': '卸载完成',
+  'uninstall.ok.sub': '后会有期',
+  'uninstall.failed': '卸载未能完成'
+};
+const DEFAULT_DIR = 'C:/KCU/Launcher';
+const GITHUB_URL = 'https://github.com/KCU-Studios';
+const PAGES = ['guide','config','installing','install_ok','install_failed',
+               'uninstall_wait','uninstall_ok','uninstall_failed'];
+const SHOWCASES = ['ai','plugin','bird'];
+const SC_TITLE = {'ai':I18N['showcase.ai'],'plugin':I18N['showcase.plugin'],'bird':I18N['showcase.bird']};
+/* 按字节加权，与 097 installer_progress.rs 同口径 */
+const FILES = [
+  {name:'core.pack',      total:100, done:0},
+  {name:'assets.pack',    total:300, done:0},
+  {name:'runtime.pack',   total:200, done:0},
+  {name:'shortcuts.lnk',  total:20,  done:0}
+];
+
+const $ = id => document.getElementById(id);
+const state = {page:'guide', edition:'NE', showcase:'ai', paused:false, timer:null,
+               minimized:false, closed:false, logs:[], dirWarning:false};
+function log(s){ state.logs.push(s); $('logList').textContent = state.logs.join('\n'); $('logList').scrollTop = 1e9; }
+
+function go(page){
+  state.page = page;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
+  $('body').style.display = state.minimized ? 'none' : '';
+  log('[KCU] page=' + page);
+}
+function totalBytes(){ return FILES.reduce((a,f)=>a+f.total,0); }
+function doneBytes(){ return FILES.reduce((a,f)=>a+Math.min(f.done,f.total),0); }
+function percent(){ const t=totalBytes(); return t? Math.min(doneBytes()*10000/t,10000)/100 : 0; }
+function currentFile(){ const f=FILES.find(f=>f.done<f.total); return f?f.name:null; }
+function renderProgress(){
+  const p = percent();
+  $('barFill').style.width = (p/100*100).toFixed(1) + '%';
+  $('pct').textContent = p.toFixed(1) + '%';
+  const f = currentFile();
+  $('curFile').textContent = f ? ('正在安装：' + f) : ('安装内容：全部完成 · ' + totalBytes() + ' 字节');
+}
+function tick(){
+  if(state.paused || state.page!=='installing') return;
+  const f = FILES.find(f=>f.done<f.total);
+  if(!f){ stopTimer(); log('[KCU] install done 100.0%'); go('install_ok'); return; }
+  const before = f.name;
+  f.done = Math.min(f.done + 12, f.total);
+  if(currentFile()!==before && currentFile()) log('[KCU] file=' + currentFile());
+  renderProgress();
+}
+function startTimer(){ stopTimer(); state.paused=false; state.timer=setInterval(tick,180); }
+function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer=null; } }
+function resetFiles(){ FILES.forEach(f=>f.done=0); renderProgress(); }
+
+function setShowcase(sc){
+  state.showcase = sc;
+  document.querySelectorAll('.sc-pane').forEach(p=>p.classList.toggle('on',p.dataset.sc===sc));
+  $('scTitle').textContent = SC_TITLE[sc];
+  log('[KCU] showcase=' + sc);
+}
+function switchShowcase(){
+  const i = SHOWCASES.indexOf(state.showcase);
+  setShowcase(SHOWCASES[(i+1)%SHOWCASES.length]);
+}
+
+/* 目录校验：非英文（非 ASCII）显示逐字警告 */
+function dirIllegal(s){
+  if(!s.trim()) return false;
+  for(let i=0;i<s.length;i++) if(s.charCodeAt(i)>127) return true;
+  if(s.includes('..')) return true;
+  return /[<>"|?*]/.test(s);
+}
+function checkDir(){
+  const bad = dirIllegal($('dirInput').value);
+  $('dirWarn').classList.toggle('show', bad);
+  state.dirWarning = bad;
+  if(bad) log('[KCU] dir_illegal ' + I18N['installer.dir.illegal']);
+  return bad;
+}
+function startInstall(){
+  const bad = checkDir();
+  let dir = $('dirInput').value.trim() || DEFAULT_DIR;
+  if(bad){ dir = DEFAULT_DIR; $('dirInput').value = dir; $('dirWarn').classList.remove('show');
+           log('[KCU] dir fallback -> ' + DEFAULT_DIR); }
+  log('[KCU] install dir=' + dir + ' edition=' + state.edition +
+      ' components=' + Array.from(document.querySelectorAll('[data-comp]:checked')).map(x=>x.dataset.comp).join(','));
+  resetFiles(); startTimer(); go('installing');
+  $('btnPause').textContent = '暂停';
+}
+function openNotice(){ $('noticeOverlay').classList.add('on'); $('noticeBody').textContent = I18N['installer.notice.builtin']; log('[KCU] notice=builtin'); }
+function closeNotice(){ $('noticeOverlay').classList.remove('on'); }
+function toggleLog(){ $('logBox').classList.toggle('on'); }
+function minimize(){
+  state.minimized = !state.minimized;
+  $('win').classList.toggle('minimized', state.minimized);
+  $('body').style.display = state.minimized ? 'none' : '';
+  $('btnMin').textContent = state.minimized ? '▢' : '_';
+  log('[KCU] window ' + (state.minimized?'minimize':'restore'));
+}
+function closeWin(){
+  state.closed = true; stopTimer();
+  $('win').classList.add('closed'); $('closedMask').classList.add('on');
+  log('[KCU] window close');
+}
+function reopen(){
+  state.closed = false;
+  $('win').classList.remove('closed'); $('closedMask').classList.remove('on');
+  log('[KCU] window reopen');
+}
+
+/* 按钮接线 */
+$('btnMin').onclick = minimize;
+$('btnClose').onclick = closeWin;
+$('btnReopen').onclick = reopen;
+$('githubLink').onclick = () => log('[KCU] github ' + GITHUB_URL);
+$('btnNotice').onclick = openNotice;
+$('btnNoticeOk').onclick = closeNotice;
+$('btnNoticeClose').onclick = closeNotice;
+$('btnInstallGuide').onclick = () => go('config');
+$('btnConfigGuide').onclick = () => go('config');
+document.querySelectorAll('.ed').forEach(e=>e.onclick=()=>{
+  state.edition = e.dataset.ed;
+  document.querySelectorAll('.ed').forEach(x=>x.classList.toggle('on',x===e));
+  $('tbBadge').textContent = state.edition + ' · ' + I18N['guide.version'];
+  log('[KCU] edition=' + state.edition);
+});
+$('btnSelectAll').onclick = () => { document.querySelectorAll('[data-comp]:not(:disabled)').forEach(x=>x.checked=true); log('[KCU] components select_all'); };
+$('btnResetComp').onclick = () => {
+  document.querySelectorAll('[data-comp]').forEach(x=>x.checked = x.dataset.comp!=='association');
+  log('[KCU] components reset');
+};
+$('dirInput').oninput = checkDir;
+$('btnBrowse').onclick = () => log('[KCU] browse (demo)');
+$('btnDefaultDir').onclick = () => { $('dirInput').value = DEFAULT_DIR; checkDir(); log('[KCU] dir default'); };
+$('btnBack').onclick = () => go('guide');
+$('btnInstallCfg').onclick = startInstall;
+$('btnSwitchSc').onclick = switchShowcase;
+$('btnPause').onclick = () => {
+  state.paused = !state.paused;
+  $('btnPause').textContent = state.paused ? '继续' : '暂停';
+  log('[KCU] ' + (state.paused?'pause':'resume'));
+};
+$('btnCancel').onclick = () => { stopTimer(); resetFiles(); go('config'); log('[KCU] cancel -> config'); };
+$('btnSimFail').onclick = () => { stopTimer(); go('install_failed'); log('[KCU] install_failed'); };
+$('btnFinish').onclick = () => go('guide');
+$('btnLog1').onclick = toggleLog;
+$('btnLog2').onclick = toggleLog;
+$('btnLogClose').onclick = toggleLog;
+$('btnUninstall').onclick = () => go('uninstall_wait');
+$('btnRetry').onclick = startInstall;
+$('btnFailBack').onclick = () => go('config');
+$('btnDoUninstall').onclick = () => go('uninstall_ok');
+$('btnUninstallCancel').onclick = () => go('install_ok');
+$('btnUninstallDone').onclick = () => go('guide');
+$('btnUninstallRetry').onclick = () => go('uninstall_wait');
+$('btnUninstallDone2').onclick = () => go('guide');
+
+setShowcase('ai');
+renderProgress();
+log('[KCU] 098 installer-ux ready window=800x450 resizable=false edition=NE notice=builtin');
+log('[KCU] github=' + GITHUB_URL);
+</script>
+</body>
+</html>

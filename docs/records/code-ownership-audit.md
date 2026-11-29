@@ -604,3 +604,7 @@ log 零传递依赖；vendor 时裁掉 optional deps、dev deps 与引用外部 
 ## 097 轮
 
 零新增第三方，`Cargo.toml` / `Cargo.lock` / `vendor/` 一行未动，仍 26 包 / 25 第三方 / 58 份 LICENSE 全文 / `THIRD-PARTY-NOTICES.md` 309 行。097 新增 `src/core/installer_progress.rs` 832 行，自写实现、复用既有 `robust` / `envelope` / `settings_io` / `diagnostics` 模块，不拼接上游源码、不引新库。**设计稿 9 个 HTML 来自用户自有仓库 `kongbai9288/kongbai`，经 GitHub API 只读下载，仅登记文件名 / 字节 / SHA-256 / 语义锚点，零复制 HTML / CSS / JS / 内嵌编码库进仓库、零改动**；守卫逐项核 `git ls-files` 无这 9 个文件、`src/` 无设计稿正文特征串。Q-082-01 / Q-082-02 / Q-082-03、Q-090-01 / Q-090-02、Q-091-01 / Q-091-02 / Q-091-03 与 EQ-01 ~ EQ-13 保持待拍；新增视觉叠放口径与 UI 宿主绑定同待拍。
+
+## 098 轮
+
+零新增第三方，`Cargo.toml` / `Cargo.lock` / `vendor/` 一行未动，仍 26 包 / 25 第三方 / 58 份 LICENSE 全文 / `THIRD-PARTY-NOTICES.md` 309 行。098 新增 `src/core/installer_ux.rs` 721 行，自写实现、复用 097 `installer_progress` 与既有 `robust` / `envelope` / `settings_io` / `diagnostics` 模块，不拼接上游源码、不引新库。**设计稿 9 个 HTML 来自用户自有仓库 `kongbai9288/kongbai`，097 经 GitHub API 只读下载，098 仅登记文件名 / 字节 / SHA-256 / 可见文案锚点，零复制 HTML / CSS / JS / 内嵌编码库进仓库、零改动**；`demos/round-098-installer-ux.html` 为自绘 SVG / CSS / JS，守卫逐项核 `git ls-files` 无这 9 个文件、代码与演示页无设计稿正文特征串。Q-082-01 / Q-082-02 / Q-082-03、Q-090-01 / Q-090-02、Q-091-01 / Q-091-02 / Q-091-03 与 EQ-01 ~ EQ-13 保持待拍；新增主 UX 页绑定口径与真实字节落盘范围同待拍。
