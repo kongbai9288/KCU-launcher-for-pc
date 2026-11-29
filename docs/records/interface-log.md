@@ -943,3 +943,9 @@ CORRECTION：013 轮记录的「GitHub Actions 不向本地沙盒分发工具链
 | I235 | `scripts/behavior_chains_guard.py` / `.github/workflows/ci.yml` / `docs/index.md` | 096 新守卫挂 `scan` step、必读清单加 096 八项 |
 | I236 | `src/core/ax.rs` / `src/api.rs` / `Cargo.toml` / `Cargo.lock` | 零改动；AX07 / AX22 状态与 conflict 原样，v1 7 符号 / 4 条 `pub use` 不变（A246） |
 | I237 | `docs/records/round-094-feature-regrouping.txt` / `round-095-coverage-gaps.txt` / `round-096-behavior-chains.txt` | E385 登记：094 只展开下载域 12 步、095 查清覆盖未展开 L、096 逐 L 摊平；094 / 095 历史文件不重写、零 diff |
+
+| I238 | `src/core/installer_progress.rs` / `scripts/installer_progress_guard.py` | 097 安装器进度代码层（进度条 / 安装百分比 / 安装文件名）与守卫；零新增第三方、零复制设计稿正文 |
+| I239 | `src/core/mod.rs` / `src/core/boot.rs` / `.github/workflows/ci.yml` / `docs/index.md` | 097 模块声明、`core.installer_progress` 稳定 ID（在 `dispatcher.launcher` 前）、CI `scan` step、必读清单加 097 八项 |
+| I240 | `src/core/ax.rs` / `src/api.rs` / `Cargo.toml` / `Cargo.lock` | 零改动；24 项 AX 状态与 conflict 原样，v1 7 符号 / 4 条 `pub use` 不变（A246）；097 能力不进 24 项 AX 池 |
+| I241 | `docs/records/round-097-full-readback.md` / 设计稿 9 个 HTML | 097 设计稿经 API 只读取回，登记 9 页文件名 / 字节 / SHA-256 / 语义锚点；9 个 HTML 零改动、零入仓 |
+| I242 | `docs/records/round-094-feature-regrouping.txt` / `round-095-coverage-gaps.txt` / `round-096-behavior-chains.txt` | 093–096 交付物零 diff；归位方案与 47 行骨架仍待用户拍板 |

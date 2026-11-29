@@ -46,3 +46,4 @@ pub mod mod_rollback;
 pub mod instance_import;
 pub mod projection;
 pub mod studio_image;
+pub mod installer_progress;

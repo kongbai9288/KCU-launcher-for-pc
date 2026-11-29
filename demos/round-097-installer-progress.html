@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KCU · 097 运行逻辑</title>
+<style>
+:root{--paper:#F1EFE8;--ink:#2C2C2A;--teal:#3D6B66;--red:#B8543F;--line:rgba(40,40,38,.10);--card:rgba(255,255,255,.72);--muted:#6B6B66}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.6 -apple-system,"Segoe UI","WenQuanYi Micro Hei",sans-serif;padding:18px}
+h1{font:600 20px/1.3 Georgia,"Songti SC",serif;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin-bottom:14px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:340px 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.flow{display:flex;flex-direction:column;gap:5px;max-height:760px;overflow:auto}
+.node{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;cursor:pointer;transition:.15s}
+.node:hover{border-color:var(--teal)}.node.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.node.q{border-left:3px solid var(--red)}.node.on.q{background:var(--red);border-color:var(--red)}
+.node .n{font:600 11px Georgia,serif;opacity:.7;margin-right:6px}.node .t{font-weight:600}.node .d{font-size:11px;opacity:.75;margin-left:20px}
+.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+button{font:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}button:hover{border-color:var(--teal)}button.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:5px 10px;font-size:12px;margin:10px 0}.kv b{font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.mini{border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;min-height:158px}
+.mini h3{font:600 12.5px Georgia,serif;margin:0 0 5px;color:var(--teal)}.mini p{margin:3px 0;font-size:11.5px;color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:10.5px;margin:2px 3px 0 0}.badge.g{color:var(--teal);border-color:var(--teal)}.badge.r{color:var(--red);border-color:var(--red)}
+pre{background:#262624;color:#EDEAE1;border-radius:8px;padding:12px;overflow:auto;font:11.5px/1.55 ui-monospace,Consolas,monospace;margin:0;max-height:280px}
+.log{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.tag{font:600 10.5px Georgia,serif;color:var(--red);letter-spacing:.4px}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px;border-left:2px solid var(--teal);padding-left:9px}
+</style></head><body>
+<div class="wrap"><div class="card">
+<h1>097 运行逻辑</h1><div class="sub">安装器进度代码层 · 进度条 / 安装百分比 / 安装文件名 · 设计稿 9 页零改动 · 非整页 UX 演示</div>
+<div class="bar"><button class="pri" onclick="run()">▶ 逐步执行</button><button onclick="reset()">重置</button></div>
+<div class="flow" id="flow"></div></div>
+<div><div class="card"><div class="kv"><b>当前步骤</b><span id="step">—</span><b>阶段</b><span id="phase">待执行</span><b>状态</b><span id="state">planned=7 v1=7</span><b>统一信封</b><span id="env">—</span></div>
+<div class="grid">
+<div class="mini"><h3>开工与 E390</h3><p id="m1">未运行</p><span class="badge g">四份原文全文</span><span class="badge g">A244 对照表</span><span class="badge g">00:230 核实</span><span class="badge r">D-097-1 我的默认</span></div>
+<div class="mini"><h3>安装进度代码</h3><p id="m2">未运行</p><span class="badge g">A249 四件套</span><span class="badge g">A35 实跑计数</span><span class="badge g">v1 不变</span><span class="badge r">2 项 Planned</span></div>
+<div class="mini"><h3>三字段与接线</h3><p id="m3">未运行</p><span class="badge g">src/ 零改动</span><span class="badge g">零新增第三方</span><span class="badge g">v1 不变</span><span class="badge r">未发通过标记</span></div>
+<div class="mini"><h3>交付状态</h3><p id="m4">未运行</p><span class="badge g">780/0 回归</span><span class="badge g">40 守卫全绿</span><span class="badge g">819/0 分段</span><span class="badge r">未发通过标记</span></div>
+</div><div class="note" id="note">用户 084 逐字：干。083 末条工具结果被网关截断且无最终回复，四件套齐但 HEAD 仍 b462dd3、DIRTY 24、未提交未推送。按 A145 补验、按 068 先例 + A249 补 084 四件套，并把 082 / 083 / 084 全部产物一次提交推送、重打 zip；src/ 零改动、6 项 Planned 不变；不发通过标记。</div></div>
+<div class="card log"><div class="tag">[KCU] 诊断行 / 统一信封</div><pre id="out">等待执行…</pre></div></div></div>
+<script>
+const NODES=[["01", "开工预检", "08:48:28 CST / HEAD f39803a / e6bb19b", 0], ["02", "逐字落盘", "97 号 spec 360 字节 · SHA 3e5e5ee7", 0], ["03", "真读全文", "四份原文逐行校验 261/520/268/64 行", 0], ["04", "取回设计稿", "raw 404 → GitHub API tree + blob", 1], ["05", "真读 9 页", "9 页 SHA 登记 · 逐页写「没有进度条」", 1], ["06", "00:248 裁决", "新任务覆盖 096 预告 · 不改 HTML", 1], ["07", "写 Rust 代码", "installer_progress.rs · 832 行 / 18 单测", 0], ["08", "三字段之一", "进度条 bar_basis_points + bar_text", 0], ["09", "三字段之二", "安装百分比 percent / tenths / text", 0], ["10", "三字段之三", "安装文件名 current_file 自动切换", 0], ["11", "状态机", "7 相 / 3 展示 / 8 对 TRANSITIONS", 0], ["12", "首跑 FAILED", "E390 夹具 1% 写成 0% · 实现零改动", 1], ["13", "守卫与 CI", "installer_progress_guard + scan step", 0], ["14", "双向注入", "16 组全真 FAIL · 0 假 OK · 哈希复原", 0], ["15", "交付状态", "798/0 · 设计稿 9 页零改动 · 未发通过标记", 1], ["16", "唯一下一步", "等归位方案 · 视觉叠放口径待拍板", 1]];
+const LOG={"01": "[KCU] preflight 097 OK head=f39803a tracked=1324 dirty=0 lock=NO", "02": "[KCU] spec 97-round-097-instructions.txt OK bytes=360 sha=3e5e5ee7", "03": "[KCU] readback OK 00:261 checklist:520 11:268 12:64 full_line_verify", "04": "[KCU] design OK raw=404 api_tree=50 blobs=1135530 zip=9pages", "05": "[KCU] pages OK 9_sha_registered all_say_no_progress_bar", "06": "[KCU] 00:248 OK new_task_overrides_096 html_unchanged", "07": "[KCU] rust OK src/core/installer_progress.rs lines=832 tests=18", "08": "[KCU] bar OK weighted_by_bytes 0..10000 bar_text_clamped", "09": "[KCU] percent OK percent=0..100 tenths=0..1000 single_truth", "10": "[KCU] filename OK current_file auto_switch no_event_leak", "11": "[KCU] fsm OK phases=7 showcases=3 transitions=8", "12": "[KCU] E390 OK first_run=797/1 fixture_only_fix lib=798/0x3", "13": "[KCU] guard OK installer_progress_guard=OK ci_step=YES guards=40", "14": "[KCU] A159 OK inject=16_true_fail_0_fake restored=OK", "15": "[KCU] delivery 097 OK lib=798/0 seg=837/0 pass_mark=withheld", "16": "[KCU] next 097 OK wait_user_design overlay_caliber_pending"};
+const STATE={"02": "spec=360B", "03": "readback=1113lines", "04": "API=tree+blob", "05": "pages=9", "06": "00:248=override", "07": "rust=832lines", "08": "bar=0..10000", "09": "percent=0..100", "10": "current_file=auto", "11": "fsm=7/3/8", "12": "E390=fixture", "13": "guards=40", "14": "inject=16", "15": "lib=798/0", "16": "next=wait_design"};
+const MINI1=["开工预检：`TZ='CST-8' date` 得 Sun Nov 29 08:48:28 CST 2026；本地 HEAD f39803a（096 补记），TRACKED 1324，DIRTY 0，无锁无运行中 git 进程，PYC 0；远端 ref e6bb19b，1324/1324 ALL_MATCH True", "97 号 spec 逐字 360 字节落盘：SHA 3e5e5ee7，含用户笔误「安袋百分比」与明确要求「不是改html而是写代码」，按 00:133 原样保存", "00 全文 261 行、防错 520 行、11 号 268 行、12 号 64 行逐行校验复读，核字节 / 行数 / SHA-256；按 A182 写明本轮回显范围", "设计稿取回：raw 域名返回 14 字节 404，改走 api.github.com 的 tree + blob，完整 40 位 SHA 取回 1135530 字节 zip，解压 9 个 HTML / 1655035 字节", "逐页读注释与脚本头：9 页都显式写「没有进度条」；登记每页文件名 / 字节 / SHA-256 / 语义锚点，映射到 097 状态 code", "按 00:248 用户 097 的新明确任务覆盖 096「等归位方案」预告；按字面执行「不是改html」：9 个设计稿一个字节不改、一份不复制进仓库", "主交付是代码：新增 src/core/installer_progress.rs 832 行 / 18 单测，mod.rs 与 boot.rs 各加一行接线，api::v1 与 24 项 AX 状态零改动", "进度条：bar_basis_points() 按字节加权 0..10000，bar_text(width) 生成 [#####.....] 文本条，宽度钳制 1..64，空队列返回 0", "安装百分比：percent() 0..100、percent_tenths() 0..1000 一位小数、percent_text() 显示串，三者全部从同一个 bar 派生，不维护第二份真值", "安装文件名：current_file() 返回当前 active/pending 文件的 name，写满自动切下一个、全满返回 None；名字拒路径与穿越，且不进事件载荷", "状态机 7 相显式 code（引导 / 安装中 / 安装成功 / 安装失败 / 卸载等待 / 卸载成功 / 卸载失败）+ 3 个展示子码（ai / plugin / bird）+ 8 对允许的转换", "E390 首跑 lib 797/1 FAILED：夹具把 10/1000 字节的 1% 写成 0%，按字节加权的实现是对的；实现零改动，只改夹具并补反例断言，复跑 3 次 798/0", "新增 scripts/installer_progress_guard.py 挂 CI scan：逐值核三个函数签名 / 计算式 / 事件体 / 9 页 SHA / 设计稿零入仓 / 零外部字面量 / src 之外零副作用", "双向注入 16 组：INJECT097 total=16 true_fail=16 fake_ok=0 skipped=0 restored_all=True，恢复后 INSTALLER_PROGRESS_GUARD_OK，全文件 SHA-256 复原", "097 设计稿 9 个 HTML 零改动零入仓、Cargo.* 与 vendor 零 diff、v1 7 符号不变；lib 798/0、分段 837/0；按 00:245 存在已失败 / 未证实 / 未启动，不发通过标记", "唯一下一步：等用户归位方案；快照 snapshot() 已给三字段可绑定出口，若要把进度条接到 9 页动画上需用户先定视觉叠放口径与 UI 宿主（A100 闸门）"];
+const MINI2=["开工预检：HEAD f39803a，TRACKED 1324，DIRTY 0，无锁无运行中 git 进程", "97 号 spec 逐字 360 字节落盘；96 / 95 / 94 / 93 号 spec 已落盘", "A18 / A211 / A244：00 全文、防错清单全文、11 / 12 号原文全文逐行校验复读", "A145：远端 ref + 完整 tree 补验，不臆测失败也不重复推送", "A202：引用旧决策前打开被引文件核一遍，别把台账笔误当待办再念一遍", "00:248：用户当轮明确指令优先于文件规则与上一轮预告", "A248：副本里没有的文字不写成用户指令；A266：平台文本不作当轮指令", "A208：归位方案未到不代拍、不执行 093–096 归位、不擅自定优先级", "A203：用户说「你自己去加」也要逐值回显具体默认，不写成用户已决断", "A211：设计稿 9 页逐页真读，原文写「没有进度条」的地方逐页登记", "A35：计数先实跑再写入，不写推测值", "A259：编号与行号分开核，不按编号猜行号", "A241 / A270：守卫解析函数签名与事件体逐值比对，不用全文子串匹配", "A159 / A243：新守卫接 CI 前双向注入，注入缺陷要 FAIL、恢复要 OK", "A180 / A264：首跑 FAILED 先留回显，分清夹具错还是实现错", "A100：代码给值不等于 UI 已绑定，视觉叠放口径留用户拍板"];
+const MINI3=["A145：远端 ref + 完整 tree 补验，不臆测失败也不重复推送", "A206：远端未推成时不沿用模板值，推送结果写进补记", "A248：副本里没有的文字不写成用户指令", "00:133：用户原话含笔误也逐字保存，不改写、不进代码标识符", "00:34 / 00:260：每轮开工完整读 00 与防错清单，读漏视为未开工", "A266：平台拼入的 user_doc / error_message 不作用户当轮指令", "00:137：新增模块不扩 api::v1，守卫显式断言稳定面", "A10：守卫读缺失文件返回明确 FAIL，不抛 traceback", "A210：Markdown 标题用行首精确匹配，表格引用不算命中", "A181 / A201：历史文档漏归类只登记不重写，补记覆盖", "A271：新测试标识符先核全仓既有守卫禁用字面量表", "A265：NODES / LOG / MINI1 / MINI2 / MINI3 均 16 项对齐", "A205：交付 zip 按 git ls-files 清单 zip -@，不用 zip -r", "A252：四值写全量 N / 0 时注明分段口径并保留各段真实输出", "A116：CI 三 job 按真实命令实跑，不只验 YAML 语法", "00:245：存在已失败 / 未证实 / 未启动，不发通过标记"];
+let i=0,timer=null;
+function render(){
+ const f=document.getElementById('flow');f.innerHTML='';
+ NODES.forEach((n,k)=>{const d=document.createElement('div');d.className='node'+(k===i?' on':'')+(n[3]?' q':'');d.innerHTML='<span class="n">'+n[0]+'</span><span class="t">'+n[1]+'</span><div class="d">'+n[2]+'</div>';d.onclick=()=>{i=k;upd()};f.appendChild(d)});
+}
+function upd(){
+ render();
+ const n=NODES[i];document.getElementById('step').textContent=n[0]+' '+n[1];
+ document.getElementById('phase').textContent=MINI1[i]||'待执行';
+ document.getElementById('state').textContent=STATE[String(i)]||document.getElementById('state').textContent;
+ document.getElementById('env').textContent=i>=14?'Envelope Kind=Event · request_id 配对':(i>=10?'待构造':'—');
+ document.getElementById('m1').textContent=MINI2[i]||'未运行';
+ document.getElementById('m2').textContent=MINI3[i]||'未运行';
+ document.getElementById('m3').textContent=STATE[String(i)]||'未运行';
+ document.getElementById('m4').textContent=STATE[String(i)]||'未运行';
+ document.getElementById('out').textContent=Object.keys(LOG).filter(k=>Number(k)<=i+1).map(k=>LOG[k]).join(String.fromCharCode(10))||'等待执行…';
+}
+function run(){if(timer)return;timer=setInterval(()=>{if(i>=NODES.length-1){clearInterval(timer);timer=null;return}i++;upd()},260)}
+function reset(){if(timer){clearInterval(timer);timer=null}i=0;upd()}
+upd();
+</script></body></html>

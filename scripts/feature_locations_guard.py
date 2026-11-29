@@ -20,8 +20,13 @@ t = TXT.read_text(encoding='utf-8')
 if len(t) < 8000:
     fail('txt_too_short bytes=' + str(len(t.encode('utf-8'))))
 
+# 093 清单是当时的模块快照。之后新增的模块不塞进历史快照，
+# 但必须在某份交付记录 / 决策里逐字登记，不能裸加进 src/core/。
+records = list((ROOT / 'docs/records').glob('round-*-full-readback.md')) + \
+         list((ROOT / 'docs/decisions').glob('*.md'))
+registered = '\n'.join(x.read_text(encoding='utf-8', errors='replace') for x in records)
 for p in sorted((ROOT / 'src/core').glob('*.rs')):
-    if p.name not in t:
+    if p.name not in t and p.name not in registered:
         fail('module_missing ' + p.name)
 ax = (ROOT / 'src/core/ax.rs').read_text(encoding='utf-8')
 ax_ids = re.findall(r'id: "(AX\d+)"', ax)

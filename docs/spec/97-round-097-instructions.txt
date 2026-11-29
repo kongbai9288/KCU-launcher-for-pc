@@ -1,0 +1,1 @@
+https://github.com/kongbai9288/kongbai/blob/main/%E6%96%87%E4%BB%B6%EF%BC%88html%E5%AF%BC%E5%87%BA-%E6%B2%A1%E6%9C%89%E6%B7%BB%E5%8A%A0%E8%BF%9B%E5%BA%A6%E6%9D%A1-%E6%B2%A1%E6%9C%89%E7%BB%86%E5%8C%96%E9%85%8D%E7%BD%AE%EF%BC%89.zip中有安装器设计稿，还没进度条与安袋百分比，安装文件名。你自己去加（不是改html而是写代码）

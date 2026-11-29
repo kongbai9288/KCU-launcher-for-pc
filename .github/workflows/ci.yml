@@ -151,3 +151,5 @@ jobs:
         run: python3 scripts/feature_coverage_guard.py
       - name: behavior_chains_guard
         run: python3 scripts/behavior_chains_guard.py
+      - name: installer_progress_guard
+        run: python3 scripts/installer_progress_guard.py
