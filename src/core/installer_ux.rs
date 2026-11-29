@@ -199,8 +199,7 @@ impl Default for InstallerUx {
 }
 
 impl InstallerUx {
-    /// 099：版本类型是定值，任何调用方都不能改；保留返回值是为了让
-    /// 旧调用点得到明确的拒绝信号，而不是静默成功。
+    /// 099：版本类型定值；任何调用点传入任意值均返回 false，edition 保持 NE。
     pub fn set_edition(&mut self, _edition: &str) -> bool {
         self.edition = EDITION_FIXED.to_string();
         false

@@ -84,6 +84,7 @@
 | E398 | 098 守卫三处因 099 合法语义变更误报：`WINDOW_HEIGHT` 写死 450、单测数写死 15、新单测里的 `GIFEncoder` 字面量撞 098 守卫「设计稿源码未复制」检查 | 窗口高度改解析值 `>=450`、单测数改 `>=15`（A240 / A262 动态持有）；单测字面量用 `concat!` 拆开；断言强度不降，FAIL 原样留痕 |
 | E399 | V2 守卫首版把 `DESIGN_SHA` 当 16 位、又把 bytes 与 str 用 `in` 比较，连报两次 FAIL | 改核完整 64 位 + 前 16 位等于登记表；bytes 改 str；`WIZARD_FLOW` 计数限定在表区块内，避免 `diag_line("install", ...)` 误计 |
 | E400 | 099 首轮 19 组注入出现 2 组假 OK、15 组额外自检出现 2 组假 OK：`component_deleted` 只改引号内 id 而守卫只数 `data-comp="` 个数；`setter_made_switchable` 的判据取 stdout 最后一行，守卫多行输出时末行恰为源码片段被误读；`supplement_label_deleted` / `auto_evidence_deleted` 只改一处而守卫用全局子串 / 计数放行 | 守卫改逐值核 6 个组件 id、3 张补页各自 section 内含标注、轮播标签 `count==2`；注入脚本判据改全 stdout 判 `INSTALLER_UX_V2_GUARD_FAIL`，两处夹具改全局替换；重跑 **19 组主注入 + 15 组额外自检全真 FAIL / 0 假 OK / 恢复后守卫 OK / 全文件 SHA-256 复原 / 临时入仓页清理** |
+| E401 | 提交主快照后 CI `wording` job 真实命令实跑 `EXPLANATORY_FOUND`：`src/core/installer_ux.rs` 新注释「保留返回值**是为了**让旧调用点得到明确的拒绝信号」命中 `为了`，属解释性话术，首跑 FAIL 原样留痕 | 按 `00:207` 不凑条目、不改 CI 断言，改注释为纯口径陈述「任何调用点传入任意值均返回 false，edition 保持 NE」，复跑三 job `NO_CREDENTIAL / NO_EXPLANATORY / NO_HARDCODE`；该修复随 099 addendum 第二次提交推送，历史提交不重写（A181 / A201） |
 
 预防项（未发生，不计已失败）：A140 / A254 提交前核锁与运行中 git 进程；A268 G2 / G3 锚点一次排对；A252 分段口径；A206 远端未推成不写模板值；A258 凭据字面量分部件拼接；A271 新测试标识符核全仓禁用表；A205 zip 按 tracked 清单打包。A241 / A270：新守卫逐值核 9 稿 SHA 全值、流程表区块、3 秒常量、NE 定值、DOM 顺序，不靠全文子串。A243：守卫 FAIL 但行为测试仍通过的约束（9 稿逐字内联、3 秒轮播、NE 不可切、补页标注）如实登记「由守卫持有」，不改测试凑失败、不降守卫断言。
 
