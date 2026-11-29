@@ -74,7 +74,7 @@ E395 首跑 `cargo test --offline --lib installer_ux` → `14 passed; 1 failed`�
 
 ## 5. 提交、远端核对与 CI 三 job 实跑
 
-098 按 A254 提交前 `ps -eo pid,cmd` 核无运行中 git 进程、无 `.git/index.lock`；按 A11 逐项核 `git status --porcelain` 全部属 098 范围。按 A216 用 `scripts/api_push.py` 以 `base_tree` 增量 POST 只传变化条目，`force=false`，不强推、不重写历史；推送后只读 `GET /git/ref/heads/main` 得新 ref，并用完整 recursive tree 求差集，逐项 ALL_MATCH 结果写进 `rounds.md` 098 补记。两个 zip 按 A205 重打：主 zip 用 `git ls-files | zip -q -@`，`ui-previews.zip` 用 `demos/preview/*.png` 清单。具体 hash、CI 三 job 实跑输出与数值见补记，不在推送成功前写模板值（A206 / A116）。
+098 按 A254 提交前 `ps -eo pid,cmd` 核无运行中 git 进程、无 `.git/index.lock`；按 A11 逐项核 `git status --porcelain` 全部属 098 范围。按 A216 用 `scripts/api_push.py` 以 `base_tree=325554e` 增量 POST 只传 `changes=17` 条（`remote_reused=1196`、`force=false`），不强推、不重写历史；主提交本地 `0bb7765`，推送后只读 `GET /git/ref/heads/main` 得远端 ref `2d512ed8774f45825ab6ede9e9be39ca36acd695`（parent `628751c`），完整 recursive tree 求差集 `LOCAL 1338 / REMOTE 1338 / DIFF 0 / EXTRA 0 / TRUNCATED False / ALL_MATCH True`，逐项结果写进 `rounds.md` 098 补记。CI 三 job 真实命令实跑 `NO_CREDENTIAL` / `NO_EXPLANATORY` / `NO_HARDCODE`；提交后全仓 41 守卫 0 FAIL、`P09_HITS 0`。两个 zip 按 A205 重打：主 zip 用最终 `git ls-files | zip -q -@`，`ui-previews.zip` 用 `demos/preview/*.png` 清单。具体 hash 在推送成功后才写入（A206 / A116）。
 
 ## 6. 未通过项与补齐计划（`00:9.1`）
 

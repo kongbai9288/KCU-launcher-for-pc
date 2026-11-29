@@ -66,7 +66,7 @@
 
 ## 7. 交付快照
 
-本轮一次提交把代码 / 接线 / 演示页 / 守卫 / CI / 四件套 / 台账补记纳入主快照；推送后只读核远端 ref 与完整 tree，逐项 ALL_MATCH 结果写入 `docs/records/rounds.md` 098 补记（A206，不用模板值）。开工 A145 补验为 `628751c` / `1331 / 1331 / ALL_MATCH True`。两个 zip 按 A205 重打。全仓零凭据；`scripts/__pycache__/` 保持 0 项；临时生成脚本用后即删。
+本轮一次提交把代码 / 接线 / 演示页 / 守卫 / CI / 四件套 / 台账补记纳入主快照；主提交本地 `0bb7765`，按 A216 以 `base_tree=325554e` 增量（`changes=17` / `remote_reused=1196` / `force=false`）推送得远端 ref `2d512ed8774f45825ab6ede9e9be39ca36acd695`（parent `628751c`），只读补验 `LOCAL 1338 / REMOTE 1338 / DIFF 0 / EXTRA 0 / TRUNCATED False / ALL_MATCH True`，逐项结果写入 `docs/records/rounds.md` 098 补记（A206，推送成功后才写具体 hash）。开工 A145 补验为 `628751c` / `1331 / 1331 / ALL_MATCH True`。两个 zip 按 A205 用最终 tracked 清单重打。全仓零凭据；`scripts/__pycache__/` 保持 0 项；临时生成脚本用后即删。
 
 ## 8. 验证
 
