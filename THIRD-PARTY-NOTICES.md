@@ -6,7 +6,7 @@
 | 轮次 | 019；020 增补上层候选 |
 | 生成依据 | docs/licenses/index.md；assets/icons/lucide-manifest.json；docs/research/09-licenses.md；docs/research/12-compliance.md |
 | 状态 | 演示层已使用 1 项；文档层逐字存档 13 组；进入 `src/` 构建的第三方代码 0 项 |
-| 本项目 LICENSE | 未生成 |
+| 本项目 LICENSE | GPL-3.0（根 `LICENSE` 全文） |
 
 本文件随发行物附带。应用内「关于 → 第三方许可」展示同一份清单，离线可读。清单按许可证分组渲染，插件加载后动态追加插件名、许可证、作者、项目地址、修改后版本地址。
 

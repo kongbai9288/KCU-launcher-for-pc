@@ -627,7 +627,7 @@ for f in docs/spec/00-requirements.txt docs/spec/01-round-001-instructions.txt d
 - 正常模式 UI 实现：014 轮定为样板参考、KCU 品牌重新实现，未进入构建。
 - UI 设计稿品牌与字体：E09 卡点关闭，设计稿不直接复用。
 - 图标 ICO 与裁切版本：未生成。
-- 本项目 LICENSE：F61 决定 GPLv3，文件未生成。
+- 本项目 LICENSE：F61 决定 GPLv3，根 `LICENSE` 已生成（101）。
 - 特殊版私仓：已建仓，代码待用户明确同意后放入。
 - 后端仓任何写请求：0。
 - CF API 方法：workflow 设 secrets 占位，值由用户填写；具体调用方法 F17 由用户在完成时提供。
