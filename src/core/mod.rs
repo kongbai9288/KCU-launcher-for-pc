@@ -48,3 +48,4 @@ pub mod projection;
 pub mod studio_image;
 pub mod installer_progress;
 pub mod installer_ux;
+pub mod mod_download;

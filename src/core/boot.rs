@@ -69,6 +69,7 @@ pub const LOADED_MODULES: &[&str] = &[
     "core.studio_image",
     "core.installer_progress",
     "core.installer_ux",
+    "core.mod_download",
     "dispatcher.launcher",
 ];
 
