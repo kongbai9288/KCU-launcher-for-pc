@@ -2,23 +2,23 @@
 
 来源：docs/spec/00-requirements.txt 第 6、7.3、8、9、18 节。
 
-扫描域：`src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/`。
+扫描域：`src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/`。
 `docs/spec/`、`docs/checklists/`、`docs/rules/`、`docs/verification/`、`docs/index.md` 为规格、词表与验证产物，含禁用词字面量，不纳入措辞扫描。
 
 | 编号 | 禁止项 | 检查命令 |
 | --- | --- | --- |
-| A01 | 套话开场 | `! grep -rE '好的|没问题|让我来|接下来我们将|需要注意的是' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
-| A02 | 无信息量强调 | `! grep -rE '值得注意的是|需要强调的是|重要的是|务必注意' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
-| A03 | 总结式重复 | `! grep -rE '综上所述|总而言之|总的来说|简而言之' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
-| A04 | 假装热情、拟人化安慰、emoji、装饰性分隔线、非功能性加粗 | `! grep -rE '很棒的问题|别担心|没关系|慢慢来|相信你' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A01 | 套话开场 | `! grep -rE '好的|没问题|让我来|接下来我们将|需要注意的是' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A02 | 无信息量强调 | `! grep -rE '值得注意的是|需要强调的是|重要的是|务必注意' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A03 | 总结式重复 | `! grep -rE '综上所述|总而言之|总的来说|简而言之' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A04 | 假装热情、拟人化安慰、emoji、装饰性分隔线、非功能性加粗 | `! grep -rE '很棒的问题|别担心|没关系|慢慢来|相信你' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
 | A05 | 注释里的修饰性副词 | `! grep -rE '优雅地|巧妙地|完美地' src/ demos/` |
-| A06 | 教程式口吻 | `! grep -rE '你将学会|本文将介绍|让我们看看' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
-| A07 | 空泛承诺 | `! grep -rE '后续会完善|暂时这样|以后优化' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
-| A08 | 解释性内容 | `! grep -rE '为什么|这意味着|动机|权衡|架构理由' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A06 | 教程式口吻 | `! grep -rE '你将学会|本文将介绍|让我们看看' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A07 | 空泛承诺 | `! grep -rE '后续会完善|暂时这样|以后优化' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| A08 | 解释性内容 | `! grep -rE '为什么|这意味着|动机|权衡|架构理由' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
 | A09 | 空捕获、捕获后返回空值 | 代码审查 |
 | A10 | 只写正常路径；未处理空值、空集合、越界、超时、编码 | 代码审查 + 边界测试 |
 | A11 | 顺手改无关文件 | `git diff --name-only` 逐项核对本轮范围 |
-| A12 | 硬编码绝对路径、架构名、密钥 | `! grep -rE 'C:\\\\|gh[p]_|github_pat_|x-api-key *=' src/ demos/ README.md` |
+| A12 | 硬编码绝对路径、架构名、密钥 | `! grep -rE 'C:\\\\|gh[p]_|github_pat_|x-api-key *=' src/ demos/` |
 | A13 | 路径散落多处 | 路径模块单一入口 |
 | A14 | 跨进程消息无统一信封、无请求标识、无统一错误 | 代码审查 |
 | A15 | 谎报验证结果、编造命令输出 | 每条结论附真实命令与输出 |

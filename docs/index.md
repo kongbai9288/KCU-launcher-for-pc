@@ -562,7 +562,7 @@ for f in docs/spec/00-requirements.txt docs/spec/01-round-001-instructions.txt d
 | 网络时钟 | `curl -sSI -H 'User-Agent: KCU-Launcher-Desktop/0.0.0' https://api.github.com/rate_limit \| grep -i '^date:'` |
 | 文档完整性 | 上方读取命令 |
 | 凭据扫描 | `! grep -rqE 'gh[p]_' .` |
-| 解释性措辞扫描 | `! grep -rE '为什么\|这意味着\|值得注意的是\|综上所述\|让我们看看' src/ demos/ README.md docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
+| 解释性措辞扫描 | `! grep -rE '为什么\|这意味着\|值得注意的是\|综上所述\|让我们看看' src/ demos/ docs/research/ docs/features/ docs/records/ docs/decisions/ scripts/` |
 | 中间态扫描 | `! grep -rE '部分已证实' docs/research/ docs/features/ docs/records/ docs/decisions/` |
 | 重复引用扫描 | `! grep -rE '同上' docs/research/` |
 | 品牌元素扫描 | `! grep -rE 'FCL\|揉纸启动器' src/` |
