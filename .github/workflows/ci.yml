@@ -163,3 +163,5 @@ jobs:
         run: python3 scripts/plugin_api_registry_guard.py
       - name: plugin_runtime_guard
         run: python3 scripts/plugin_runtime_guard.py
+      - name: plugin_manifest_guard
+        run: python3 scripts/plugin_manifest_guard.py

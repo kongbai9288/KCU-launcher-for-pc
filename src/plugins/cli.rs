@@ -2,6 +2,11 @@
 //!
 //! Pure dispatch over `PluginRuntime`: no global state, no filesystem access.
 //! The binary in `src/bin/` is a thin wrapper around `run`.
+use crate::plugins::manifest::{
+    contract_snapshot, negotiate, parse_abi_descriptor, parse_manifest,
+    parse_rank_request, parse_translate_request, pending_rank, pending_translate,
+    ABI_VERSION,
+};
 use crate::plugins::models::MODEL_SLOTS;
 use crate::plugins::runtime::PluginRuntime;
 use crate::plugins::util::CLI_SENDER;
@@ -11,6 +16,7 @@ pub const CLI_COMMANDS: &[&str] = &[
     "help", "list-apis", "probe", "call", "call-host", "grant", "send",
     "broadcast", "subscribe", "poll", "blacklist", "alias", "own", "window",
     "i18n", "model", "depends", "ready", "unload", "dump",
+    "manifest", "abi", "contract",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -270,6 +276,68 @@ pub fn run(rt: &mut PluginRuntime, args: &[String]) -> CliResult {
             ok(json!({ "ok": true, "plugin": plugin, "unloaded": true }))
         }
         "dump" => ok(json!({ "ok": true, "dump": rt.dump() })),
+        "manifest" => {
+            let Some(op) = arg(args, 1) else { return err("usage: manifest <validate|fields>", cmd) };
+            match op {
+                "fields" => ok(json!({ "ok": true, "contract": contract_snapshot() })),
+                "validate" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing json", cmd) };
+                    match parse_manifest(raw) {
+                        Ok(m) => ok(json!({ "ok": true, "code": "ok", "manifest": m.snapshot() })),
+                        Err(e) => CliResult {
+                            ok: false,
+                            output: json!({ "ok": false, "code": e.code.code(), "field": e.field }),
+                        },
+                    }
+                }
+                _ => err("unknown_manifest_op", cmd),
+            }
+        }
+        "abi" => {
+            let Some(op) = arg(args, 1) else { return err("usage: abi <negotiate|fields>", cmd) };
+            match op {
+                "fields" => ok(json!({ "ok": true, "contract": contract_snapshot() })),
+                "negotiate" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing json", cmd) };
+                    let Ok(v) = parse(raw) else { return err("bad_json", cmd) };
+                    let host_abi = v.get("host_abi").and_then(Value::as_u64).unwrap_or(ABI_VERSION as u64) as u32;
+                    match parse_abi_descriptor(&v) {
+                        Ok(d) => {
+                            let n = negotiate(host_abi, &d);
+                            ok(json!({ "ok": n.accepted(), "code": n.code(), "host_abi": host_abi }))
+                        }
+                        Err(n) => CliResult {
+                            ok: false,
+                            output: json!({ "ok": false, "code": n.code() }),
+                        },
+                    }
+                }
+                _ => err("unknown_abi_op", cmd),
+            }
+        }
+        "contract" => {
+            let (Some(op), Some(raw)) = (arg(args, 1), arg(args, 2)) else {
+                return err("usage: contract <translate|rank> <json>", cmd);
+            };
+            let Ok(v) = parse(raw) else { return err("bad_json", cmd) };
+            match op {
+                "translate" => match parse_translate_request(&v) {
+                    Ok(r) => ok(json!({ "ok": true, "value": pending_translate(&r) })),
+                    Err(e) => CliResult {
+                        ok: false,
+                        output: json!({ "ok": false, "code": e.code, "field": e.field }),
+                    },
+                },
+                "rank" => match parse_rank_request(&v) {
+                    Ok(r) => ok(json!({ "ok": true, "value": pending_rank(&r) })),
+                    Err(e) => CliResult {
+                        ok: false,
+                        output: json!({ "ok": false, "code": e.code, "field": e.field }),
+                    },
+                },
+                _ => err("unknown_contract_op", cmd),
+            }
+        }
         _ => err("unknown_command", cmd),
     }
 }
@@ -371,4 +439,27 @@ mod tests {
         run(&mut rt, &a(&["unload", "alpha"]));
         assert_eq!(rt.windows.count("host.main"), 0);
     }
+    #[test]
+    fn manifest_abi_and_contract_cli_commands() {
+        let mut rt = PluginRuntime::new();
+        let good = r#"{"schemaVersion":"1","apiVersion":"1","id":"com.kcu.alpha","version":"1.0.0","name":"Alpha","dirBinding":"com.kcu.alpha","componentSha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","entry":"native","activationEvents":["onStartup"],"contributes":[{"kind":"commands","name":"plugin.alpha.run","summary":"Run"}],"capabilities":["host.uuid.v5"],"grants":[],"dependsOn":[],"limits":{},"config":{}}"#;
+        let m = run(&mut rt, &a(&["manifest", "validate", good]));
+        assert!(m.ok);
+        assert_eq!(m.output["code"], "ok");
+        assert_eq!(m.output["manifest"]["id"], "com.kcu.alpha");
+        let bad = run(&mut rt, &a(&["manifest", "validate", r#"{"schemaVersion":"9"}"#]));
+        assert!(!bad.ok);
+        assert_eq!(bad.output["code"], "bad_schema_version");
+        let abi = r#"{"struct_size":48,"abi_version":1,"plugin_id":"com.kcu.alpha","plugin_version":"1.0.0","init_symbol":"kcu_plugin_init","shutdown_symbol":"kcu_plugin_shutdown"}"#;
+        let n = run(&mut rt, &a(&["abi", "negotiate", abi]));
+        assert!(n.ok);
+        assert_eq!(n.output["code"], "accepted_v1");
+        let tr = run(&mut rt, &a(&["contract", "translate", r#"{"text":["hello"],"target_locale":"zh-CN"}"#]));
+        assert_eq!(tr.output["value"]["state"], "pending_model");
+        assert!(tr.output["value"]["translations"][0]["text"].is_null());
+        let rk = run(&mut rt, &a(&["contract", "rank", r#"{"query":"q","documents":[{"id":"a","score":1},{"id":"b","score":9}],"top_n":2}"#]));
+        assert_eq!(rk.output["value"]["results"][0]["index"], 1);
+        assert_eq!(run(&mut rt, &a(&["manifest", "fields"])).output["contract"]["schemaVersion"], "1");
+    }
+
 }

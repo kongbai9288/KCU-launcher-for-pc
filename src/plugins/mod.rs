@@ -1,3 +1,4 @@
+pub mod manifest;
 pub mod util;
 pub mod bus;
 pub mod own_registry;
@@ -36,3 +37,12 @@ pub use models::{ModelOutcome, ModelRegistry, ModelState, ModelResultCode, MODEL
 pub use own_registry::{OwnRegistry, OwnResult};
 pub use runtime::{PluginCtx, PluginRuntime, RuntimeCall};
 pub use window_overlay::{WindowLayer, WindowOverlayRegistry, WindowResult, WindowView};
+
+// 103 research step: package / ABI / model contract draft (data layer only).
+pub use manifest::{
+    contract_snapshot, negotiate as abi_negotiate, parse_abi_descriptor,
+    parse_manifest, parse_rank_request, parse_translate_request, pending_rank,
+    pending_translate, AbiDescriptor, Activation, Contribution, ContractReject,
+    ManifestError, ManifestReject, Negotiation, PluginManifest, RankDocument,
+    RankRequest, TranslateRequest, ABI_VERSION, SCHEMA_VERSION,
+};
