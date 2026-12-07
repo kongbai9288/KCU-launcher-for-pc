@@ -7,6 +7,10 @@ use crate::plugins::manifest::{
     parse_rank_request, parse_translate_request, pending_rank, pending_translate,
     ABI_VERSION,
 };
+use crate::lightweight::kcu_login_lock::{
+    kcu_login_digest, kcu_login_fingerprint, kcu_login_hmac_tag, kcu_login_signature,
+    KcuLoginDecision, KcuLoginGuard, KcuLoginProof, KCU_LOGIN_PAGE_V1,
+};
 use crate::plugins::models::MODEL_SLOTS;
 use crate::plugins::runtime::PluginRuntime;
 use crate::plugins::util::CLI_SENDER;
@@ -16,7 +20,7 @@ pub const CLI_COMMANDS: &[&str] = &[
     "help", "list-apis", "probe", "call", "call-host", "grant", "send",
     "broadcast", "subscribe", "poll", "blacklist", "alias", "own", "window",
     "i18n", "model", "depends", "ready", "unload", "dump",
-    "manifest", "abi", "contract",
+    "manifest", "abi", "contract", "login-lock",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -338,6 +342,79 @@ pub fn run(rt: &mut PluginRuntime, args: &[String]) -> CliResult {
                 _ => err("unknown_contract_op", cmd),
             }
         }
+        "login-lock" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: login-lock <status|verify|selftest|fields>", cmd);
+            };
+            match op {
+                "status" => ok(KcuLoginGuard::new().status()),
+                "fields" => ok(KcuLoginGuard::contract_snapshot()),
+                "verify" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing page hex", cmd) };
+                    let Ok(page) = hex::decode(raw) else { return err("bad page hex", cmd) };
+                    let d = KcuLoginGuard::new().verify_page(&page, &KcuLoginProof::None);
+                    ok(json!({
+                        "ok": d.allowed(),
+                        "code": d.code(),
+                        "digest": kcu_login_digest(&page),
+                    }))
+                }
+                "selftest" => {
+                    let page = b"KCU Launcher / login page v2\nbrand=KCU\n".to_vec();
+                    let key: Vec<u8> = (0u8..32).collect();
+                    let fp = kcu_login_fingerprint(&key);
+                    let mut g = KcuLoginGuard::with_trusted(fp, [0u8; 32]);
+                    let builtin = KcuLoginGuard::new()
+                        .verify_page(KCU_LOGIN_PAGE_V1, &KcuLoginProof::None);
+                    let no_proof = g.verify_page(&page, &KcuLoginProof::None);
+                    let mut other = key.clone();
+                    other[0] ^= 1;
+                    let wrong_key = g.verify_page(
+                        &page,
+                        &KcuLoginProof::Symmetric {
+                            key_hex: hex::encode(&other),
+                            tag_hex: kcu_login_hmac_tag(&other, &page),
+                        },
+                    );
+                    let owner = g.replace_page(
+                        &page,
+                        &KcuLoginProof::Symmetric {
+                            key_hex: hex::encode(&key),
+                            tag_hex: kcu_login_hmac_tag(&key, &page),
+                        },
+                    );
+                    let (pk, sig) = kcu_login_signature(&[7u8; 32], &page).unwrap_or_default();
+                    let mut trusted_pk = [0u8; 32];
+                    for (i, b) in pk.iter().take(32).enumerate() {
+                        trusted_pk[i] = *b;
+                    }
+                    let mut ga = KcuLoginGuard::with_trusted([0u8; 32], trusted_pk);
+                    let ed25519 = ga.verify_page(
+                        &page,
+                        &KcuLoginProof::Asymmetric {
+                            public_key_hex: hex::encode(&pk),
+                            signature_hex: hex::encode(&sig),
+                        },
+                    );
+                    let default_denied = KcuLoginGuard::new()
+                        .verify_page(&page, &KcuLoginProof::None);
+                    ok(json!({
+                        "ok": true,
+                        "isolated_instance": true,
+                        "production_guard_untouched": true,
+                        "cases": {
+                            "builtin": builtin.code(),
+                            "replacement_without_key": no_proof.code(),
+                            "wrong_key": wrong_key.code(),
+                            "owner_symmetric_key": owner.code(),
+                            "owner_ed25519_key": ed25519.code(),
+                        },
+                        "default_guard_replacement": default_denied.code(),
+                    }))
+                }
+                _ => err("unknown_login_lock_op", cmd),
+            }
+        }
         _ => err("unknown_command", cmd),
     }
 }
@@ -460,6 +537,30 @@ mod tests {
         let rk = run(&mut rt, &a(&["contract", "rank", r#"{"query":"q","documents":[{"id":"a","score":1},{"id":"b","score":9}],"top_n":2}"#]));
         assert_eq!(rk.output["value"]["results"][0]["index"], 1);
         assert_eq!(run(&mut rt, &a(&["manifest", "fields"])).output["contract"]["schemaVersion"], "1");
+    }
+
+    #[test]
+    fn login_lock_cli_status_verify_fields_selftest() {
+        let mut rt = PluginRuntime::new();
+        let s = run(&mut rt, &a(&["login-lock", "status"]));
+        assert!(s.ok);
+        assert_eq!(s.output["locked"].as_bool(), Some(true));
+        assert_eq!(s.output["owner_key_configured"].as_bool(), Some(false));
+        assert_eq!(s.output["policy"], "replace_denied_without_owner_key");
+        let v = run(&mut rt, &a(&["login-lock", "verify", &hex::encode(KCU_LOGIN_PAGE_V1)]));
+        assert_eq!(v.output["code"], "allowed_builtin");
+        let v2 = run(&mut rt, &a(&["login-lock", "verify", "6b6375"]));
+        assert_eq!(v2.output["code"], "denied_unconfigured");
+        assert_eq!(v2.output["ok"], false);
+        let f = run(&mut rt, &a(&["login-lock", "fields"]));
+        assert_eq!(f.output["rule"], "compile_time_anchor_no_env_override");
+        let st = run(&mut rt, &a(&["login-lock", "selftest"]));
+        assert_eq!(st.output["cases"]["builtin"], "allowed_builtin");
+        assert_eq!(st.output["cases"]["replacement_without_key"], "denied_no_proof");
+        assert_eq!(st.output["cases"]["wrong_key"], "denied_key_mismatch");
+        assert_eq!(st.output["cases"]["owner_symmetric_key"], "allowed_with_key");
+        assert_eq!(st.output["cases"]["owner_ed25519_key"], "allowed_with_key");
+        assert_eq!(st.output["default_guard_replacement"], "denied_unconfigured");
     }
 
 }
