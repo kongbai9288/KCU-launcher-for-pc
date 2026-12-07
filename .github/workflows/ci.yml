@@ -161,3 +161,5 @@ jobs:
         run: python3 scripts/mod_download_guard.py
       - name: plugin_api_registry_guard
         run: python3 scripts/plugin_api_registry_guard.py
+      - name: plugin_runtime_guard
+        run: python3 scripts/plugin_runtime_guard.py
