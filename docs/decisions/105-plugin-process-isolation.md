@@ -25,7 +25,12 @@ core protection, 271 API catalog`**——在我这一轮之前，工作区已落
 105 是此前被平台吞掉的对话里已经下过的指令与交付，不是凭空出现、也不是
 本轮新造。这句是用户真实输入，按原话采纳；不推测被吞对话的具体内容。
 本轮消息里附带的 `user_doc` 链接 / 解析失败提示属平台携带物，与这句口头
-澄清是两回事，不混为一谈。按历史不重写原则：
+澄清是两回事，不混为一谈。
+
+另核出公仓 `kculauncherpc/round-105-secure-route.txt` 与
+`secure-api-catalog.md` 两份（同属被吞对话产物）此前只在本地、远端缺失，
+README 索引却已引用；本轮按「不删不重写」把它们**逐字原样补推**，
+不改动一个字节，补推后公仓 776/776 `ALL_MATCH`。按历史不重写原则：
 
 - **不删、不重写** `api_catalog.rs` / `inner_route.rs` / 它的守卫与文档；
 - 本轮新增 `plugin_net_gate.rs` 与 `plugin_net_gate_guard.py`，两套 105 共存；
@@ -150,6 +155,17 @@ gate 仍是 `deny_all`，演示不降低锁强度。
 - **E425** 全量 lib 复跑中出现 1 次 `core::cache::tests::single_flight_loads_once_for_concurrent_waiters`
   偶发 FAILED，与 091 轮 E374 同形态：单跑该用例 3 次全 OK，随后全量 lib
   连续 6 次 `998/0`。**实现与测试零改动**，按既有口径登记，不包装成已修。
+- **E426** 105 守卫首版把模块级注释里的 `WFP` / `MSAL` 调研字样当成真实调用，
+  FAIL；改为只扫代码行（排除 `//` 开头行），未改实现、未降验收。
+- **E427** 另一份 105 把 `src/bin/kcu_pluginctl.rs` 的
+  `use kcu_core::plugins::cli::{run, run_secure};` 改成合并导入，致 102 的
+  `plugin_runtime_guard` 找不到 `kcu_core::plugins::cli::run` 锚点而 FAIL。
+  改回两行完整路径（**行为零变化**），48 守卫恢复 0 FAIL。
+- **E428** 全量 `cargo test --offline` 在 `timeout 300` 保护下被截断
+  （`TEST_RC=124`）：已跑完的 7 组全绿（lib 998/0、6+7+7+6+1 集成用例全过，
+  其中 abi_load 一组耗时 176.90s），**0 failed**；截断是超时保护，不是失败。
+  单跑 lib 连续多次 998/0、`cargo check --offline --lib` 零 warning、
+  build 与 Win GNU 均 0，CLI 四条实跑符合预期。不包装成「全量通过」。
 
 ## 9. 四值
 
