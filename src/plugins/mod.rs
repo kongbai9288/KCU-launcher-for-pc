@@ -1,4 +1,7 @@
+pub mod api_catalog;
+pub mod inner_route;
 pub mod manifest;
+pub mod plugin_net_gate;
 pub mod util;
 pub mod bus;
 pub mod own_registry;
@@ -45,4 +48,25 @@ pub use manifest::{
     pending_translate, AbiDescriptor, Activation, Contribution, ContractReject,
     ManifestError, ManifestReject, Negotiation, PluginManifest, RankDocument,
     RankRequest, TranslateRequest, ABI_VERSION, SCHEMA_VERSION,
+};
+
+// 105: secure routing, owner certification and the >=200 API catalogue.
+pub use api_catalog::{
+    by_domain as api_by_domain, by_tier as api_by_tier, all_apis as api_catalog,
+    count as api_count, domains as api_domains, route as api_route,
+    spec as api_spec, summary as api_summary, validate_apis, ActorTier,
+    ApiSpec, ApiTier, RouteDecision, Transport, CATALOG_DOMAIN_COUNT,
+    MIN_API_COUNT,
+};
+pub use inner_route::{
+    SecureActor, SecureError, SecureRuntime,
+};
+
+// 105 research step: separate plugin process + launcher-owned egress gateway
+// (policy / protocol data layer only; no process, socket or firewall is started).
+pub use plugin_net_gate::{
+    parse_net_request, KcuEgressPolicy, KcuFirewallRule, KcuIpcKind, KcuNetDecision,
+    KcuNetGate, KcuNetIntent, KcuNetRequest, KcuNetResponse, KcuProcessRole,
+    KcuRequestError, KcuRequestReject, KcuUserDataScope, KCU_NET_GATE_ID,
+    KCU_NET_REQUEST_ENVELOPE, KCU_NET_RESPONSE_ENVELOPE, KCU_NET_SOLE_EGRESS,
 };

@@ -167,3 +167,7 @@ jobs:
         run: python3 scripts/plugin_manifest_guard.py
       - name: kcu_login_lock_guard
         run: python3 scripts/kcu_login_lock_guard.py
+      - name: secure_api_guard
+        run: python3 scripts/secure_api_guard.py
+      - name: plugin_net_gate_guard
+        run: python3 scripts/plugin_net_gate_guard.py

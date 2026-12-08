@@ -239,7 +239,7 @@ impl PopupRegistry {
 }
 
 #[cfg(test)]
-pub(crate) fn catalog() -> Vec<Popup> {
+pub(crate) fn all_apis() -> Vec<Popup> {
     POPUP_SPECS.iter().map(Popup::from_spec).collect()
 }
 
@@ -250,7 +250,7 @@ mod tests {
     #[test]
     fn every_catalog_popup_has_close_path() {
         let mut r = PopupRegistry::new();
-        for p in catalog() {
+        for p in all_apis() {
             r.open(p);
         }
         assert_eq!(r.len(), 13);
@@ -260,10 +260,10 @@ mod tests {
     #[test]
     fn every_catalog_popup_can_be_closed_by_button() {
         let mut r = PopupRegistry::new();
-        for p in catalog() {
+        for p in all_apis() {
             r.open(p);
         }
-        for p in catalog() {
+        for p in all_apis() {
             assert!(r.close(&p.id, CloseAction::Button), "{}", p.id);
         }
         assert!(r.all_closed());
@@ -300,7 +300,7 @@ mod tests {
     #[test]
     fn force_close_all_leaves_no_open_popup() {
         let mut r = PopupRegistry::new();
-        for p in catalog() {
+        for p in all_apis() {
             r.open(p);
         }
         assert_eq!(r.force_close_all(), 13);
@@ -310,7 +310,7 @@ mod tests {
     #[test]
     fn spec_table_is_single_source() {
         assert_eq!(POPUP_SPECS.len(), 13);
-        assert_eq!(catalog().len(), POPUP_SPECS.len());
+        assert_eq!(all_apis().len(), POPUP_SPECS.len());
         let ids: std::collections::BTreeSet<_> = POPUP_SPECS.iter().map(|s| s.id).collect();
         assert_eq!(ids.len(), POPUP_SPECS.len());
         assert_eq!(PopupRegistry::new().registered_ids().len(), 13);

@@ -331,7 +331,7 @@ mod tests {
     fn wrong_key_or_wrong_tag_is_refused() {
         let key = demo_key();
         let fp = kcu_login_fingerprint(&key);
-        let mut g = KcuLoginGuard::with_trusted(fp, [0u8; 32]);
+        let g = KcuLoginGuard::with_trusted(fp, [0u8; 32]);
         let page = modified();
         let mut other = demo_key();
         other[0] ^= 1;

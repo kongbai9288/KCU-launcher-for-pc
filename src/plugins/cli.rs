@@ -9,7 +9,12 @@ use crate::plugins::manifest::{
 };
 use crate::lightweight::kcu_login_lock::{
     kcu_login_digest, kcu_login_fingerprint, kcu_login_hmac_tag, kcu_login_signature,
-    KcuLoginDecision, KcuLoginGuard, KcuLoginProof, KCU_LOGIN_PAGE_V1,
+    KcuLoginGuard, KcuLoginProof, KCU_LOGIN_PAGE_V1,
+};
+use crate::plugins::plugin_net_gate::{
+    parse_net_request, KcuEgressPolicy, KcuNetGate, KcuNetIntent,
+    KcuNetRequest, KcuNetResponse, KcuProcessRole, KcuUserDataScope, KCU_NET_MAX_REQUEST_BYTES,
+    KCU_NET_MAX_RESPONSE_BYTES, KCU_NET_RATE_PER_WINDOW,
 };
 use crate::plugins::models::MODEL_SLOTS;
 use crate::plugins::runtime::PluginRuntime;
@@ -20,7 +25,7 @@ pub const CLI_COMMANDS: &[&str] = &[
     "help", "list-apis", "probe", "call", "call-host", "grant", "send",
     "broadcast", "subscribe", "poll", "blacklist", "alias", "own", "window",
     "i18n", "model", "depends", "ready", "unload", "dump",
-    "manifest", "abi", "contract", "login-lock",
+    "manifest", "abi", "contract", "login-lock", "secure",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -388,7 +393,7 @@ pub fn run(rt: &mut PluginRuntime, args: &[String]) -> CliResult {
                     for (i, b) in pk.iter().take(32).enumerate() {
                         trusted_pk[i] = *b;
                     }
-                    let mut ga = KcuLoginGuard::with_trusted([0u8; 32], trusted_pk);
+                    let ga = KcuLoginGuard::with_trusted([0u8; 32], trusted_pk);
                     let ed25519 = ga.verify_page(
                         &page,
                         &KcuLoginProof::Asymmetric {
@@ -415,9 +420,317 @@ pub fn run(rt: &mut PluginRuntime, args: &[String]) -> CliResult {
                 _ => err("unknown_login_lock_op", cmd),
             }
         }
+        "net-gate" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: net-gate <status|policy|check|login|fields|selftest|response>", cmd);
+            };
+            match op {
+                "status" => ok(KcuNetGate::new().status()),
+                "fields" => ok(KcuNetGate::contract_snapshot()),
+                "policy" => {
+                    let g = KcuNetGate::new();
+                    ok(json!({
+                        "ok": true,
+                        "firewall_plan": g.firewall_plan().iter().map(|r| json!({
+                            "role": r.role.code(), "action": r.action,
+                            "ipv4": r.ipv4, "ipv6": r.ipv6, "note": r.note,
+                        })).collect::<Vec<Value>>(),
+                        "login_surface": g.login_surface_policy(),
+                        "data_residency": g.data_residency(),
+                    }))
+                }
+                "check" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing json", cmd) };
+                    match parse_net_request(raw) {
+                        Ok(r) => {
+                            let d = KcuNetGate::new().submit(&r);
+                            ok(json!({ "ok": d.allowed(), "code": d.code(), "plugin": r.plugin_id }))
+                        }
+                        Err(e) => CliResult {
+                            ok: false,
+                            output: json!({ "ok": false, "code": e.code.code(), "field": e.field }),
+                        },
+                    }
+                }
+                "login" => {
+                    let intent = arg(args, 2).unwrap_or("render_login");
+                    let raw = json!({
+                        "plugin_id": "com.kcu.alpha", "request_id": "req-login",
+                        "origin_role": "plugin_host", "method": "GET",
+                        "target": "https:login.example.test", "body_bytes": 0,
+                        "scope": "none", "intent": intent,
+                        "declared_capability": "net.read", "user_consent": false,
+                    }).to_string();
+                    match parse_net_request(&raw) {
+                        Ok(r) => {
+                            let d = KcuNetGate::new().submit(&r);
+                            ok(json!({ "ok": d.allowed(), "code": d.code(), "intent": intent }))
+                        }
+                        Err(e) => CliResult {
+                            ok: false,
+                            output: json!({ "ok": false, "code": e.code.code(), "field": e.field }),
+                        },
+                    }
+                }
+                "response" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing json", cmd) };
+                    let Ok(v) = parse(raw) else { return err("bad_json", cmd) };
+                    let g = KcuNetGate::new();
+                    let rid = v.get("request_id").and_then(Value::as_str).unwrap_or("");
+                    let resp = KcuNetResponse {
+                        origin: v.get("origin").and_then(Value::as_str).unwrap_or("").to_string(),
+                        request_id: rid.to_string(),
+                        status_class: v.get("status_class").and_then(Value::as_str).unwrap_or("").to_string(),
+                        body_bytes: v.get("body_bytes").and_then(Value::as_u64).unwrap_or(0) as u32,
+                        stripped: v.get("stripped").and_then(Value::as_bool).unwrap_or(false),
+                        from_gateway: v.get("from_gateway").and_then(Value::as_bool).unwrap_or(false),
+                    };
+                    ok(json!({ "ok": g.verify_response_origin(&resp, rid), "code": "response_origin_check" }))
+                }
+                "selftest" => {
+                    let e = KcuEgressPolicy {
+                        deny_all: false, https_only: true,
+                        host_allowlist: vec!["https:api.example.test/v1".to_string()],
+                        max_request_bytes: KCU_NET_MAX_REQUEST_BYTES,
+                        max_response_bytes: KCU_NET_MAX_RESPONSE_BYTES,
+                        timeout_ms: 30_000, rate_per_window: KCU_NET_RATE_PER_WINDOW,
+                        owner_approved: true, user_approved: true,
+                    };
+                    let mut g = KcuNetGate::with_policy(e, vec!["net.read".to_string()]);
+                    let ok_req = json!({
+                        "plugin_id": "com.kcu.alpha", "request_id": "req-001",
+                        "origin_role": "plugin_host", "method": "GET",
+                        "target": "https:api.example.test/v1", "body_bytes": 0,
+                        "scope": "none", "intent": "network",
+                        "declared_capability": "net.read", "user_consent": false,
+                    }).to_string();
+                    let r = parse_net_request(&ok_req).unwrap_or_else(|_| KcuNetRequest {
+                        plugin_id: "com.kcu.alpha".to_string(), request_id: "req-001".to_string(),
+                        origin_role: KcuProcessRole::PluginHost, method: "GET".to_string(),
+                        target: "https:api.example.test/v1".to_string(), body_bytes: 0,
+                        scope: KcuUserDataScope::None, intent: KcuNetIntent::Network,
+                        declared_capability: "net.read".to_string(), user_consent: false,
+                    });
+                    let forwarded = g.submit(&r);
+                    let resp = g.build_response(forwarded, "req-001", "2xx", 64);
+                    let resp_ok = resp.as_ref().map(|x| g.verify_response_origin(x, "req-001")).unwrap_or(false);
+                    let mut phish = r.clone();
+                    phish.intent = KcuNetIntent::RenderLogin;
+                    let phishing = g.submit(&phish);
+                    let mut cred = r.clone();
+                    cred.scope = KcuUserDataScope::Credential;
+                    cred.user_consent = true;
+                    let credential = g.submit(&cred);
+                    let mut forged = r.clone();
+                    forged.origin_role = KcuProcessRole::LauncherCore;
+                    let forged_d = g.submit(&forged);
+                    let default_d = KcuNetGate::new().submit(&r);
+                    let mut scope_req = r.clone();
+                    scope_req.scope = KcuUserDataScope::PublicProfile;
+                    let no_consent = g.submit(&scope_req);
+                    ok(json!({
+                        "ok": true,
+                        "isolated_instance": true,
+                        "production_gate_untouched": true,
+                        "cases": {
+                            "default_deny_all": default_d.code(),
+                            "forwarded_via_launcher": forwarded.code(),
+                            "launcher_owned_response": resp_ok,
+                            "plugin_render_login": phishing.code(),
+                            "credential_scope": credential.code(),
+                            "forged_origin": forged_d.code(),
+                            "missing_user_consent": no_consent.code(),
+                        },
+                    }))
+                }
+                _ => err("unknown_net_gate_op", cmd),
+            }
+        }
         _ => err("unknown_command", cmd),
     }
 }
+
+
+/// 105 entry point. The binary keeps one SecureRuntime alive for the whole
+/// process so `approve-all` really unlocks later `delete` calls in one run.
+pub fn run_secure(sec: &mut crate::plugins::inner_route::SecureRuntime, args: &[String]) -> CliResult {
+    use crate::plugins::api_catalog::{
+        by_domain, by_tier, count, domains, summary, validate_apis, ApiTier, Transport,
+    };
+    use crate::plugins::inner_route::{SecureActor, SecureError, SecureRuntime};
+
+    let actor = |s: &str| SecureActor::parse(s);
+    let tr = |s: Option<&str>| -> Option<Transport> {
+        match s { None => Some(Transport::InProcess), Some(x) => Transport::parse(x) }
+    };
+    let err_code = |e: SecureError| CliResult {
+        ok: false,
+        output: json!({ "ok": false, "code": e.code() }),
+    };
+    let Some(cmd) = arg(args, 1) else {
+        return err("usage: secure <status|catalog|...>", "secure");
+    };
+    match cmd {
+        "status" => ok(json!({ "ok": true, "status": sec.status() })),
+        "fields" => ok(json!({ "ok": true, "contract": SecureRuntime::contract_snapshot() })),
+        "catalog" => ok(json!({
+            "ok": true, "count": count(), "min_required": MIN_API_COUNT_LOCAL,
+            "domains": domains(), "summary": summary(), "valid": validate_apis() == Ok(()),
+        })),
+        "catalog-domain" => {
+            let Some(d) = arg(args, 2) else { return err("missing domain", cmd) };
+            let rows: Vec<Value> = by_domain(d).iter().map(|s| json!({
+                "id": s.id, "tier": s.tier.code(), "flags": s.flags.iter().collect::<Vec<&String>>(),
+            })).collect();
+            ok(json!({ "ok": true, "domain": d, "count": rows.len(), "apis": rows }))
+        }
+        "catalog-tier" => {
+            let Some(x) = arg(args, 2) else { return err("missing tier", cmd) };
+            let Some(tier) = ApiTier::parse(x) else { return err("bad tier", cmd) };
+            let rows: Vec<String> = by_tier(tier).iter().map(|s| s.id.clone()).collect();
+            ok(json!({ "ok": true, "tier": x, "count": rows.len(), "apis": rows }))
+        }
+        "route" => {
+            let (Some(a), Some(api)) = (arg(args, 2), arg(args, 3)) else {
+                return err("usage: secure route <actor> <api> [target] [transport]", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            let target = arg(args, 4).unwrap_or("target");
+            let Some(t) = tr(arg(args, 5)) else { return err("bad transport", cmd) };
+            let d = sec.check(&ac, api, target, None, None, t);
+            ok(json!({ "ok": d.allowed(), "code": d.code(), "actor": a, "api": api,
+                       "transport": t.code(), "inner": sec.is_certified(ac.id()) }))
+        }
+        "certify" => {
+            let (Some(a), Some(pl)) = (arg(args, 2), arg(args, 3)) else {
+                return err("usage: secure certify <owner|plugin:id> <plugin>", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.certify(&ac, pl) {
+                Ok(()) => ok(json!({ "ok": true, "code": "certified", "plugin": pl })),
+                Err(e) => err_code(e),
+            }
+        }
+        "revoke-cert" => {
+            let (Some(a), Some(pl)) = (arg(args, 2), arg(args, 3)) else {
+                return err("usage: secure revoke-cert <actor> <plugin>", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.revoke_cert(&ac, pl) {
+                Ok(()) => ok(json!({ "ok": true, "code": "revoked", "plugin": pl })),
+                Err(e) => err_code(e),
+            }
+        }
+        "approve-all" => {
+            let Some(a) = arg(args, 2) else { return err("missing actor", cmd) };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.approve_all(&ac) {
+                Ok(()) => ok(json!({ "ok": true, "code": "granted", "scope": "all_confirmations" })),
+                Err(e) => err_code(e),
+            }
+        }
+        "revoke-all" => {
+            let Some(a) = arg(args, 2) else { return err("missing actor", cmd) };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.revoke_all(&ac) {
+                Ok(()) => ok(json!({ "ok": true, "code": "revoked", "scope": "all_confirmations" })),
+                Err(e) => err_code(e),
+            }
+        }
+        "confirm" => {
+            let (Some(a), Some(api)) = (arg(args, 2), arg(args, 3)) else {
+                return err("usage: secure confirm <actor> <api> [target]", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.confirm_one(&ac, api, arg(args, 4).unwrap_or("target")) {
+                Ok(()) => ok(json!({ "ok": true, "code": "confirmed", "api": api })),
+                Err(e) => err_code(e),
+            }
+        }
+        "delete" => {
+            let (Some(a), Some(target)) = (arg(args, 2), arg(args, 3)) else {
+                return err("usage: secure delete <actor> <target>", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            ok(sec.delete(&ac, target))
+        }
+        "credential" => {
+            let (Some(a), Some(scope), Some(op)) = (arg(args, 2), arg(args, 3), arg(args, 4)) else {
+                return err("usage: secure credential <actor> <scope> <op> [transport]", cmd);
+            };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            let Some(t) = tr(arg(args, 5)) else { return err("bad transport", cmd) };
+            match sec.credential_use(&ac, scope, op, t) {
+                Ok(v) => ok(v),
+                Err(e) => err_code(e),
+            }
+        }
+        "audit" => {
+            let Some(a) = arg(args, 2) else { return err("missing actor", cmd) };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.audit_view(&ac) {
+                Ok(lines) => ok(json!({ "ok": true, "count": lines.len(), "lines": lines })),
+                Err(e) => err_code(e),
+            }
+        }
+        "watch" => {
+            let Some(a) = arg(args, 2) else { return err("missing actor", cmd) };
+            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
+            match sec.watch(&ac) {
+                Ok(n) => ok(json!({ "ok": true, "watching": true, "lines": n })),
+                Err(e) => err_code(e),
+            }
+        }
+        "selftest" => ok(secure_selftest()),
+        _ => err("unknown_secure_op", cmd),
+    }
+}
+
+const MIN_API_COUNT_LOCAL: usize = 200;
+
+fn secure_selftest() -> Value {
+    use crate::plugins::inner_route::SecureRuntime;
+    use crate::plugins::api_catalog::Transport;
+    let mut s = SecureRuntime::new();
+    let owner = crate::plugins::inner_route::SecureActor::Owner;
+    let p1 = crate::plugins::inner_route::SecureActor::Plugin("p1".to_string());
+    let blocked_delete = s.delete(&owner, "cli.cmd.a")["code"].as_str().unwrap_or("").to_string();
+    let self_blocked = s.check(&p1, "plugin.unload", "p1", None, None, Transport::InProcess).code().to_string();
+    let inner_blocked = s.check(&p1, "route.table.read", "r", None, None, Transport::InProcess).code().to_string();
+    let token_blocked = s.check(&owner, "auth.read_token_file", "c", None, None, Transport::InProcess).code().to_string();
+    let remote_blocked = s.credential_use(&p1, "cf", "sign", Transport::Remote).err().map(|e| e.code().to_string());
+    let plugin_confirm_blocked = s.approve_all(&p1).err().map(|e| e.code().to_string());
+    s.certify(&owner, "p1").unwrap_or_default();
+    let inner_open = s.check(&p1, "route.table.read", "r", None, None, Transport::InProcess).code().to_string();
+    s.approve_all(&owner).unwrap_or_default();
+    let delete_ok = s.delete(&owner, "cli.cmd.a")["deleted"].as_bool().unwrap_or(false);
+    let delete_ok2 = s.delete(&owner, "cli.cmd.b")["deleted"].as_bool().unwrap_or(false);
+    let cred = s.credential_use(&p1, "cf", "sign", Transport::InProcess).unwrap_or(json!({}));
+    json!({
+        "ok": true,
+        "catalog_apis": crate::plugins::api_count(),
+        "catalog_domains": crate::plugins::api_domains().len(),
+        "steps": {
+            "delete_without_confirm": blocked_delete,
+            "plugin_confirm_blocked": plugin_confirm_blocked,
+            "self_management": self_blocked,
+            "uncertified_inner": inner_blocked,
+            "token_direct_read": token_blocked,
+            "remote_transport": remote_blocked,
+        },
+        "after_owner_actions": {
+            "certified_inner": inner_open,
+            "approve_all_delete_1": delete_ok,
+            "approve_all_delete_2": delete_ok2,
+            "credential_token": cred.get("token").cloned().unwrap_or(Value::Null),
+            "credential_transport": cred.get("transport").cloned().unwrap_or(Value::Null),
+        },
+        "audit_lines": s.audit_summary()["lines"].as_u64().unwrap_or(0),
+        "production_runtime_isolated": true,
+    })
+}
+
+pub fn secure_selftest_public() -> Value { secure_selftest() }
 
 #[cfg(test)]
 mod tests {
@@ -561,6 +874,88 @@ mod tests {
         assert_eq!(st.output["cases"]["owner_symmetric_key"], "allowed_with_key");
         assert_eq!(st.output["cases"]["owner_ed25519_key"], "allowed_with_key");
         assert_eq!(st.output["default_guard_replacement"], "denied_unconfigured");
+    }
+
+    #[test]
+    fn secure_catalog_and_selftest_are_exposed() {
+        let v = secure_selftest_public();
+        assert!(v["catalog_apis"].as_u64().unwrap_or(0) >= 200);
+        assert_eq!(v["catalog_domains"].as_u64(), Some(28));
+        assert_eq!(v["steps"]["delete_without_confirm"], "needs_confirmation");
+        assert_eq!(v["steps"]["plugin_confirm_blocked"], "plugin_cannot_confirm");
+        assert_eq!(v["steps"]["self_management"], "denied_self_management");
+        assert_eq!(v["steps"]["uncertified_inner"], "denied_uncertified");
+        assert_eq!(v["steps"]["token_direct_read"], "denied_core_protected_direct_read");
+        assert_eq!(v["after_owner_actions"]["certified_inner"], "allowed");
+        assert_eq!(v["after_owner_actions"]["approve_all_delete_1"], true);
+        assert_eq!(v["after_owner_actions"]["approve_all_delete_2"], true);
+        assert!(v["after_owner_actions"]["credential_token"].is_null());
+        assert_eq!(v["after_owner_actions"]["credential_transport"], "in_process");
+    }
+
+    #[test]
+    fn run_secure_status_catalog_route_audit() {
+        let mut sec = crate::plugins::inner_route::SecureRuntime::new();
+        let st = run_secure(&mut sec, &a(&["secure", "status"]));
+        assert_eq!(st.output["status"]["catalog"]["apis"].as_u64().unwrap_or(0) >= 200, true);
+        let c = run_secure(&mut sec, &a(&["secure", "catalog"]));
+        assert_eq!(c.output["valid"], true);
+        assert_eq!(c.output["min_required"], 200);
+        let d = run_secure(&mut sec, &a(&["secure", "catalog-domain", "download"]));
+        assert_eq!(d.output["count"], 12);
+        let t = run_secure(&mut sec, &a(&["secure", "catalog-tier", "core"]));
+        assert_eq!(t.output["count"], 8);
+        let r = run_secure(&mut sec, &a(&["secure", "route", "owner", "download.progress.read"]));
+        assert_eq!(r.output["code"], "allowed");
+        let bad = run_secure(&mut sec, &a(&["secure", "route", "plugin:p1", "route.table.read"]));
+        assert_eq!(bad.output["code"], "denied_uncertified");
+        let del = run_secure(&mut sec, &a(&["secure", "delete", "owner", "cli.cmd.x"]));
+        assert_eq!(del.output["code"], "needs_confirmation");
+        let ap = run_secure(&mut sec, &a(&["secure", "approve-all", "owner"]));
+        assert_eq!(ap.output["code"], "granted");
+        let del2 = run_secure(&mut sec, &a(&["secure", "delete", "owner", "cli.cmd.x"]));
+        assert_eq!(del2.output["deleted"], true);
+        let cred = run_secure(&mut sec, &a(&["secure", "credential", "plugin:p1", "cf", "sign"]));
+        assert!(cred.output["token"].is_null());
+        assert_eq!(cred.output["transport"], "in_process");
+        let remote = run_secure(&mut sec, &a(&["secure", "credential", "plugin:p1", "cf", "sign", "remote"]));
+        assert_eq!(remote.output["code"], "denied_remote_transport");
+        let au = run_secure(&mut sec, &a(&["secure", "audit", "owner"]));
+        assert!(au.output["count"].as_u64().unwrap_or(0) > 0);
+        let sel = run_secure(&mut sec, &a(&["secure", "selftest"]));
+        assert_eq!(sel.output["ok"], true);
+    }
+
+    #[test]
+    fn net_gate_cli_status_policy_check_login_fields_selftest_response() {
+        let mut rt = PluginRuntime::new();
+        let s = run(&mut rt, &a(&["net-gate", "status"]));
+        assert_eq!(s.output["topology"], "plugin_host_process_egress_denied");
+        assert_eq!(s.output["egress_deny_all"].as_bool(), Some(true));
+        assert_eq!(s.output["process_started"].as_bool(), Some(false));
+        let p = run(&mut rt, &a(&["net-gate", "policy"]));
+        assert_eq!(p.output["firewall_plan"].as_array().map(|v| v.len()), Some(3usize));
+        assert_eq!(p.output["login_surface"]["embedded_web_view"], "denied");
+        assert_eq!(p.output["data_residency"]["holder"], "user_launcher");
+        let good = r#"{"plugin_id":"com.kcu.alpha","request_id":"req-001","origin_role":"plugin_host","method":"GET","target":"https:api.example.test/v1","body_bytes":0,"scope":"none","intent":"network","declared_capability":"net.read","user_consent":false}"#;
+        let c = run(&mut rt, &a(&["net-gate", "check", good]));
+        assert_eq!(c.output["code"], "denied_egress_blocked");
+        assert_eq!(c.output["ok"], false);
+        let l = run(&mut rt, &a(&["net-gate", "login", "replace_login_page"]));
+        assert_eq!(l.output["code"], "denied_phishing_surface");
+        let f = run(&mut rt, &a(&["net-gate", "fields"]));
+        assert_eq!(f.output["rule"], "plugin_no_direct_socket_launcher_forwards_and_returns");
+        let st = run(&mut rt, &a(&["net-gate", "selftest"]));
+        assert_eq!(st.output["cases"]["default_deny_all"], "denied_egress_blocked");
+        assert_eq!(st.output["cases"]["forwarded_via_launcher"], "forwarded");
+        assert_eq!(st.output["cases"]["launcher_owned_response"].as_bool(), Some(true));
+        assert_eq!(st.output["cases"]["plugin_render_login"], "denied_phishing_surface");
+        assert_eq!(st.output["cases"]["credential_scope"], "denied_credential_scope");
+        assert_eq!(st.output["cases"]["forged_origin"], "denied_forged_origin");
+        assert_eq!(st.output["cases"]["missing_user_consent"], "denied_user_consent_missing");
+        let fake = r#"{"origin":"plugin_host","request_id":"req-001","status_class":"2xx","body_bytes":64,"stripped":true,"from_gateway":true}"#;
+        let rsp = run(&mut rt, &a(&["net-gate", "response", fake]));
+        assert_eq!(rsp.output["ok"], false);
     }
 
 }
