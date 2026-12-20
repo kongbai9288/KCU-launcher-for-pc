@@ -1,0 +1,64 @@
+{
+  "name": "mc_mt_en_zh",
+  "version": "0.1-demo",
+  "task": "Minecraft 英文 -> 简体中文，词条级短文本",
+  "date": "2026-12-08",
+  "data": {
+    "train_pairs": 205760,
+    "valid_pairs": 30688,
+    "sources": 2476,
+    "source_note": "CFPA 汉化包 + 模组 jar 自带 lang + 原版 1.20.1",
+    "clean_rules": [
+      "去 § 颜色码",
+      "去重",
+      "占位符一致性校验",
+      "单模组上限 400 条"
+    ]
+  },
+  "nmT": {
+    "arch": "Transformer encoder-decoder, pre-LN, tied output",
+    "params_m": 10.59,
+    "d_model": 288,
+    "layers": 3,
+    "heads": 8,
+    "ffn": 1152,
+    "vocab_en": 8000,
+    "vocab_zh": 4500,
+    "_note": "键名小写 e 误写为大写 NMT，请忽略"
+  },
+  "nmt": {
+    "params_m": 10.59,
+    "d_model": 288,
+    "layers": 3,
+    "heads": 8,
+    "ffn": 1152,
+    "vocab_en": 8000,
+    "vocab_zh": 4500,
+    "train_epochs": 1,
+    "tokens_seen_m": 3.0,
+    "train_loss": 6.593,
+    "valid_loss": 6.32,
+    "chrF": 2.13,
+    "BLEU4": 2.33,
+    "exact_match": 0.0,
+    "status": "under-trained - 2 核 CPU 上限所致，需 GPU 续训"
+  },
+  "tm": {
+    "entries": 165793,
+    "size_mb": 3.2,
+    "coverage_on_unseen_mods_pct": 15.0,
+    "hit_accuracy_pct": 98.0
+  },
+  "deploy": {
+    "encoder_int8_mb": 5.5,
+    "decoder_int8_mb": 6.8,
+    "spm_total_mb": 0.5,
+    "total_mb": 15.8,
+    "latency_ms_per_sentence_cpu2t": 28.3,
+    "runtime": "onnxruntime int8, CPU"
+  },
+  "license": {
+    "corpus": "CC BY-NC-SA 4.0 (CFPA) + 各模组自身 LICENSE",
+    "advice": "商用需自行确认/换自建语料"
+  }
+}
