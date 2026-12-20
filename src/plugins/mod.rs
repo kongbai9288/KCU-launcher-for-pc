@@ -9,6 +9,7 @@ pub mod window_overlay;
 pub mod i18n;
 pub mod host_bridge;
 pub mod models;
+pub mod model_assets;
 pub mod runtime;
 pub mod cli;
 
@@ -40,6 +41,13 @@ pub use models::{ModelOutcome, ModelRegistry, ModelState, ModelResultCode, MODEL
 pub use own_registry::{OwnRegistry, OwnResult};
 pub use runtime::{PluginCtx, PluginRuntime, RuntimeCall};
 pub use window_overlay::{WindowLayer, WindowOverlayRegistry, WindowResult, WindowView};
+
+// 108: model assets registered as an independent licence aggregation.
+pub use model_assets::{
+    AssetBindResult, AssetKind, AssetMode, ModelAsset, ModelAssetRegistry,
+    PackageDisposition, RepoPackage, MODEL_ASSETS, REPO_PACKAGES,
+    KCU_MODEL_LICENSE_FILE, KCU_ASSET_RUNTIME_UNSTARTED,
+};
 
 // 103 research step: package / ABI / model contract draft (data layer only).
 pub use manifest::{

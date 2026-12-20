@@ -13,7 +13,9 @@ use crate::lightweight::kcu_login_lock::{
 };
 use crate::plugins::plugin_net_gate::{
     parse_net_request, KcuEgressPolicy, KcuNetGate, KcuNetIntent,
-    KcuNetRequest, KcuNetResponse, KcuProcessRole, KcuUserDataScope, KCU_NET_MAX_REQUEST_BYTES,
+    KcuNetRequest, KcuNetResponse, KcuProcessRole, KcuUserDataScope,
+    KcuGrantGate, KcuDeploymentProfile, KcuProcessModel, KcuEgressIsolation,
+    KcuIpcKind, KcuLoginBridge, KCU_NET_MAX_REQUEST_BYTES,
     KCU_NET_MAX_RESPONSE_BYTES, KCU_NET_RATE_PER_WINDOW,
 };
 use crate::plugins::models::MODEL_SLOTS;
@@ -26,6 +28,7 @@ pub const CLI_COMMANDS: &[&str] = &[
     "broadcast", "subscribe", "poll", "blacklist", "alias", "own", "window",
     "i18n", "model", "depends", "ready", "unload", "dump",
     "manifest", "abi", "contract", "login-lock", "secure",
+    "authz", "deploy", "login-bridge", "model-assets", "model-options", "model-install",
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -546,6 +549,162 @@ pub fn run(rt: &mut PluginRuntime, args: &[String]) -> CliResult {
                 _ => err("unknown_net_gate_op", cmd),
             }
         }
+        "authz" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: authz <status|check|prompt|policy>", cmd);
+            };
+            match op {
+                "status" | "policy" => ok(KcuGrantGate::new().policy()),
+                "check" => {
+                    let Some(cap) = arg(args, 2) else { return err("missing capability", cmd) };
+                    let scope = match arg(args, 3).unwrap_or("none") {
+                        "public_profile" => KcuUserDataScope::PublicProfile,
+                        "settings_meta" => KcuUserDataScope::SettingsMeta,
+                        "selected_file" => KcuUserDataScope::SelectedFile,
+                        "credential" => KcuUserDataScope::Credential,
+                        _ => KcuUserDataScope::None,
+                    };
+                    let mut a = KcuGrantGate::new();
+                    let d = a.authorize(cap, scope);
+                    ok(json!({ "ok": d.allowed(), "code": d.code(), "cap": cap,
+                               "high_risk": KcuGrantGate::is_high_risk(cap),
+                               "forbidden": KcuGrantGate::is_forbidden(cap, scope) }))
+                }
+                "prompt" => {
+                    let Some(cap) = arg(args, 2) else { return err("missing capability", cmd) };
+                    let confirmed = arg(args, 3) == Some("true");
+                    let mut a = KcuGrantGate::new();
+                    let d = a.confirm_hard_prompt(cap, confirmed);
+                    ok(json!({ "ok": d.allowed(), "code": d.code(), "cap": cap,
+                               "user_confirmed": confirmed,
+                               "note": "host_owns_the_non_skippable_prompt" }))
+                }
+                _ => err("unknown_authz_op", cmd),
+            }
+        }
+        "deploy" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: deploy <options|status|set>", cmd);
+            };
+            match op {
+                "options" => ok(KcuDeploymentProfile::options()),
+                "status" => ok(KcuDeploymentProfile::new().status()),
+                "set" => {
+                    let Some(pm) = arg(args, 2).and_then(KcuProcessModel::parse) else {
+                        return err("bad process_model", cmd);
+                    };
+                    let ipc = match arg(args, 3).unwrap_or("windows_named_pipe") {
+                        "unix_domain_socket" => KcuIpcKind::UnixDomainSocket,
+                        "stdio_framed" => KcuIpcKind::StdioFramed,
+                        _ => KcuIpcKind::WindowsNamedPipe,
+                    };
+                    let Some(ei) = arg(args, 4).and_then(KcuEgressIsolation::parse) else {
+                        return err("bad egress_isolation", cmd);
+                    };
+                    ok(KcuDeploymentProfile::with(pm, ipc, ei).status())
+                }
+                _ => err("unknown_deploy_op", cmd),
+            }
+        }
+        "login-bridge" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: login-bridge <status|policy|begin|complete>", cmd);
+            };
+            let b = KcuLoginBridge::new();
+            match op {
+                "status" => ok(b.status()),
+                "policy" => ok(b.policy()),
+                "begin" => {
+                    let Some(seed_hex) = arg(args, 2) else { return err("missing seed_hex", cmd) };
+                    let Ok(bytes) = hex::decode(seed_hex) else { return err("bad_seed_hex", cmd) };
+                    if bytes.len() != 32 { return err("seed_must_be_32_bytes", cmd) }
+                    let mut seed = [0u8; 32];
+                    seed.copy_from_slice(&bytes);
+                    let pair = b.begin(&seed);
+                    ok(json!({ "ok": true, "method": pair.method,
+                               "verifier_len": pair.verifier.len(),
+                               "challenge": pair.challenge, "state": pair.state,
+                               "note": "verifier_never_in_authorize_url" }))
+                }
+                "complete" => {
+                    let Some(raw) = arg(args, 2) else { return err("missing json", cmd) };
+                    let Ok(v) = parse(raw) else { return err("bad_json", cmd) };
+                    let seed_hex = v.get("seed").and_then(Value::as_str).unwrap_or("");
+                    let Ok(bytes) = hex::decode(seed_hex) else { return err("bad_seed", cmd) };
+                    if bytes.len() != 32 { return err("seed_must_be_32_bytes", cmd) }
+                    let mut seed = [0u8; 32];
+                    seed.copy_from_slice(&bytes);
+                    let pair = b.begin(&seed);
+                    let code = v.get("code").and_then(Value::as_str).unwrap_or("");
+                    let state = v.get("state").and_then(Value::as_str).unwrap_or("");
+                    let c = b.complete(&pair, code, state);
+                    ok(json!({ "ok": c.state_valid && c.code_present,
+                               "state_valid": c.state_valid,
+                               "code_present": c.code_present,
+                               "pkce_bound": c.pkce_bound, "next": c.next }))
+                }
+                _ => err("unknown_login_bridge_op", cmd),
+            }
+        }
+        "model-assets" => {
+            let Some(op) = arg(args, 1) else {
+                return err("usage: model-assets <list|status|slot|bind|contract|options|install>", cmd);
+            };
+            use crate::plugins::model_assets::{ModelAssetRegistry, MODEL_ASSETS};
+            match op {
+                "list" => ok(json!({ "ok": true,
+                    "assets": MODEL_ASSETS.iter().map(|a| json!({
+                        "id": a.id, "slot": a.slot, "path": a.path,
+                        "kind": a.kind.code(), "mode": a.mode.code(),
+                        "license_ref": a.license_ref, "files": a.files.len(),
+                    })).collect::<Vec<Value>>() })),
+                "status" | "contract" => {
+                    let r = ModelAssetRegistry::new();
+                    ok(if op == "status" { r.status() } else { r.contract() })
+                }
+                "slot" => {
+                    let Some(slot) = arg(args, 2) else { return err("missing slot", cmd) };
+                    ok(json!({ "ok": true, "slot": slot,
+                        "assets": ModelAssetRegistry::for_slot(slot).iter()
+                            .map(|a| a.id).collect::<Vec<&str>>() }))
+                }
+                "bind" => {
+                    let (Some(slot), Some(id)) = (arg(args, 2), arg(args, 3)) else {
+                        return err("usage: model-assets bind <slot> <asset-id>", cmd);
+                    };
+                    let mut r = ModelAssetRegistry::new();
+                    let d = r.bind(slot, id);
+                    ok(json!({ "ok": d == crate::plugins::model_assets::AssetBindResult::Ok,
+                               "code": d.code(), "slot": slot, "asset": id,
+                               "note": "declaration_only_runtime_unstarted" }))
+                }
+                "options" => {
+                    let Some(slot) = arg(args, 2) else { return err("missing slot", cmd) };
+                    ok(ModelAssetRegistry::new().options(slot))
+                }
+                "install" => {
+                    let Some(id) = arg(args, 2) else { return err("missing asset-id", cmd) };
+                    let mut r = ModelAssetRegistry::new();
+                    let done = r.install(id);
+                    ok(json!({ "ok": done, "asset": id,
+                               "state": if done { "installed" } else { "refused" },
+                               "note": "declaration_only_no_file_copied" }))
+                }
+                _ => err("unknown_model_assets_op", cmd),
+            }
+        }
+        "model-options" => {
+            let Some(slot) = arg(args, 1) else { return err("usage: model-options <slot>", cmd) };
+            ok(crate::plugins::model_assets::ModelAssetRegistry::new().options(slot))
+        }
+        "model-install" => {
+            let Some(id) = arg(args, 1) else { return err("usage: model-install <asset-id>", cmd) };
+            let mut r = crate::plugins::model_assets::ModelAssetRegistry::new();
+            let done = r.install(id);
+            ok(json!({ "ok": done, "asset": id,
+                       "state": if done { "installed" } else { "refused" },
+                       "note": "declaration_only_no_file_copied" }))
+        }
         _ => err("unknown_command", cmd),
     }
 }
@@ -735,6 +894,9 @@ pub fn secure_selftest_public() -> Value { secure_selftest() }
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::plugins::plugin_net_gate::{
+        KCU_HIGH_RISK_CAPABILITIES, KCU_FORBIDDEN_CAPABILITY_PREFIXES,
+    };
 
     fn a(items: &[&str]) -> Vec<String> {
         items.iter().map(|s| (*s).to_string()).collect()
@@ -952,10 +1114,152 @@ mod tests {
         assert_eq!(st.output["cases"]["plugin_render_login"], "denied_phishing_surface");
         assert_eq!(st.output["cases"]["credential_scope"], "denied_credential_scope");
         assert_eq!(st.output["cases"]["forged_origin"], "denied_forged_origin");
-        assert_eq!(st.output["cases"]["missing_user_consent"], "denied_user_consent_missing");
+        // 106: ordinary scopes are granted by default; the old per-item
+        // consent rejection no longer fires. A high-risk capability must
+        // instead raise a non-skippable hard prompt.
+        assert_eq!(st.output["cases"]["missing_user_consent"], "forwarded");
         let fake = r#"{"origin":"plugin_host","request_id":"req-001","status_class":"2xx","body_bytes":64,"stripped":true,"from_gateway":true}"#;
         let rsp = run(&mut rt, &a(&["net-gate", "response", fake]));
         assert_eq!(rsp.output["ok"], false);
+    }
+
+    #[test]
+    fn cli_106_authz_deploy_login_bridge_owner_decisions() {
+        let mut rt = PluginRuntime::new();
+        let auth = run(&mut rt, &a(&["authz", "check", "host.uuid.v5"]));
+        assert_eq!(auth.output["code"], "granted_normal");
+        assert_eq!(auth.output["ok"], true);
+        assert_eq!(auth.output["high_risk"], false);
+        let hr = run(&mut rt, &a(&["authz", "check", "file.delete"]));
+        assert_eq!(hr.output["code"], "hard_prompt_required");
+        assert_eq!(hr.output["high_risk"], true);
+        let fb = run(&mut rt, &a(&["authz", "check", "credential.read"]));
+        assert_eq!(fb.output["code"], "denied_forbidden");
+        assert_eq!(fb.output["forbidden"], true);
+        let no = run(&mut rt, &a(&["authz", "check", "net.read", "credential"]));
+        assert_eq!(no.output["code"], "denied_forbidden");
+        let p0 = run(&mut rt, &a(&["authz", "prompt", "file.delete", "false"]));
+        assert_eq!(p0.output["code"], "hard_prompt_required");
+        let p1 = run(&mut rt, &a(&["authz", "prompt", "file.delete", "true"]));
+        assert_eq!(p1.output["code"], "granted_after_hard_prompt");
+        let p2 = run(&mut rt, &a(&["authz", "prompt", "credential.read", "true"]));
+        assert_eq!(p2.output["code"], "denied_forbidden");
+        let pol = run(&mut rt, &a(&["authz", "policy"]));
+        assert_eq!(pol.output["normal_default"], "all_granted");
+        assert_eq!(pol.output["high_risk"], "hard_prompt_required_non_skippable");
+        assert_eq!(pol.output["high_risk_list"].as_array().map(|v| v.len()), Some(KCU_HIGH_RISK_CAPABILITIES.len()));
+        assert_eq!(pol.output["forbidden_prefixes"].as_array().map(|v| v.len()), Some(KCU_FORBIDDEN_CAPABILITY_PREFIXES.len()));
+
+        let o = run(&mut rt, &a(&["deploy", "options"]));
+        assert_eq!(o.output["all_selectable"], true);
+        assert_eq!(o.output["hard_pinned"], false);
+        assert_eq!(o.output["process_model"].as_array().map(|v| v.len()), Some(3usize));
+        let d = run(&mut rt, &a(&["deploy", "set", "wasm_component", "unix_domain_socket", "wfp_per_process"]));
+        assert_eq!(d.output["process_model"], "wasm_component");
+        assert_eq!(d.output["ipc"], "unix_domain_socket");
+        assert_eq!(d.output["egress_isolation"], "wfp_per_process");
+        let bad = run(&mut rt, &a(&["deploy", "set", "nope", "stdio_framed", "no_socket_capability"]));
+        assert_eq!(bad.output["ok"], false);
+
+        let st = run(&mut rt, &a(&["login-bridge", "status"]));
+        assert_eq!(st.output["connected"], true);
+        let pol2 = run(&mut rt, &a(&["login-bridge", "policy"]));
+        assert_eq!(pol2.output["mode"], "system_browser_pkce_loopback");
+        assert_eq!(pol2.output["login_page_replace"], "104_owner_key_only");
+        assert_eq!(pol2.output["embedded_web_view"], "denied");
+        assert_eq!(pol2.output["plugin_can_own_any_of_these"], false);
+        assert_eq!(pol2.output["loopback_port"], "host_supplied_dynamic_not_hardpinned");
+        assert_eq!(pol2.output["host_hooks"]["launch_system_browser"], "unstarted");
+        let seed = "0707070707070707070707070707070707070707070707070707070707070707";
+        let bg = run(&mut rt, &a(&["login-bridge", "begin", seed]));
+        assert_eq!(bg.output["method"], "S256");
+        assert_eq!(bg.output["verifier_len"], 64);
+        let state = bg.output["state"].as_str().unwrap_or("").to_string();
+        assert_eq!(state.len(), 32);
+        let good = json!({ "seed": seed, "code": "auth-code", "state": state }).to_string();
+        let c = run(&mut rt, &a(&["login-bridge", "complete", &good]));
+        assert_eq!(c.output["ok"], true);
+        assert_eq!(c.output["next"], "launcher_token_exchange");
+        let evil = json!({ "seed": seed, "code": "auth-code", "state": "forged-state" }).to_string();
+        let c2 = run(&mut rt, &a(&["login-bridge", "complete", &evil]));
+        assert_eq!(c2.output["ok"], false);
+        assert_eq!(c2.output["state_valid"], false);
+    }
+
+    #[test]
+    fn cli_108_model_assets_license_separation_and_declaration_only() {
+        let mut rt = PluginRuntime::new();
+        let l = run(&mut rt, &a(&["model-assets", "list"]));
+        let arr = l.output["assets"].as_array().unwrap();
+        assert_eq!(arr.len(), 3);
+        for x in arr {
+            assert!(x["license_ref"].as_str().unwrap().starts_with("LICENSE-MODELS.md#"));
+            assert!(x["path"].as_str().unwrap().starts_with("zip/"));
+        }
+        let s = run(&mut rt, &a(&["model-assets", "status"]));
+        assert_eq!(s.output["license_file"], "LICENSE-MODELS.md");
+        assert_eq!(s.output["state"], "assets_declared");
+        assert_eq!(s.output["runtime"], "runtime_unstarted");
+        assert_eq!(s.output["inference_started"], false);
+        assert_eq!(s.output["code_license"], "GPL-3.0-only");
+        assert_eq!(s.output["aggregation"], "independent_works_each_keeps_its_own_license");
+        let tr = run(&mut rt, &a(&["model-assets", "slot", "model.translate"]));
+        assert_eq!(tr.output["assets"].as_array().map(|v| v.len()), Some(2usize));
+        let rk = run(&mut rt, &a(&["model-assets", "slot", "model.rank"]));
+        assert_eq!(rk.output["assets"][0], "modmatch");
+        let c = run(&mut rt, &a(&["model-assets", "contract"]));
+        assert_eq!(c.output["zero_new_crates"], true);
+        assert_eq!(c.output["host_hooks"]["load_onnx_sessions"], "runtime_unstarted");
+        // 109: modmatch is an optional search option; missing = greyed out.
+        let ok = run(&mut rt, &a(&["model-assets", "bind", "model.rank", "modmatch"]));
+        assert_eq!(ok.output["code"], "not_installed");
+        assert_eq!(ok.output["note"], "declaration_only_runtime_unstarted");
+        let mm = run(&mut rt, &a(&["model-assets", "bind", "model.rank", "mc_mt_en_zh_v1"]));
+        assert_eq!(mm.output["code"], "slot_mismatch");
+        let bad = run(&mut rt, &a(&["model-assets", "bind", "model.nope", "modmatch"]));
+        assert_eq!(bad.output["code"], "unknown_slot");
+        // 102 fallback stays untouched by asset declarations.
+        let m = run(&mut rt, &a(&["model", "state", "model.rank"]));
+        assert_eq!(m.output["state"], "pending");
+    }
+
+    #[test]
+    fn cli_109_shipping_modes_greyed_option_and_manual_install() {
+        let mut rt = PluginRuntime::new();
+        let st = run(&mut rt, &a(&["model-assets", "status"]));
+        assert_eq!(st.output["built_in"], "mc_mt_en_zh_v1");
+        assert_eq!(st.output["reserved_port_not_built_in"], "mc-en-zh-onnx-int8-v5");
+        assert_eq!(st.output["optional_install"], "modmatch");
+        assert_eq!(st.output["eos"], "embed_keep_epic_terms_no_open_source_license");
+        assert_eq!(st.output["glm"], "design_draft_not_real_model_name_glm");
+        assert_eq!(st.output["packages_declared"], 6);
+        let l = run(&mut rt, &a(&["model-assets", "list"]));
+        let arr = l.output["assets"].as_array().unwrap();
+        let modes: std::collections::BTreeMap<String, String> = arr.iter()
+            .map(|x| (x["id"].as_str().unwrap().to_string(), x["mode"].as_str().unwrap().to_string()))
+            .collect();
+        assert_eq!(modes.get("mc_mt_en_zh_v1").map(String::as_str), Some("built_in"));
+        assert_eq!(modes.get("mc-en-zh-onnx-int8-v5").map(String::as_str), Some("reserved_port"));
+        assert_eq!(modes.get("modmatch").map(String::as_str), Some("optional_install"));
+        let o = run(&mut rt, &a(&["model-options", "model.rank"]));
+        assert_eq!(o.output["always_show"], true);
+        assert_eq!(o.output["default_greyed_when_missing"], true);
+        assert_eq!(o.output["options"][0]["visible"], true);
+        assert_eq!(o.output["options"][0]["selectable"], false);
+        assert_eq!(o.output["options"][0]["install_manually"], true);
+        let ins = run(&mut rt, &a(&["model-install", "modmatch"]));
+        assert_eq!(ins.output["state"], "installed");
+        assert_eq!(ins.output["note"], "declaration_only_no_file_copied");
+        let no = run(&mut rt, &a(&["model-install", "mc_mt_en_zh_v1"]));
+        assert_eq!(no.output["state"], "refused");
+        let rp = run(&mut rt, &a(&["model-assets", "bind", "model.translate", "mc-en-zh-onnx-int8-v5"]));
+        assert_eq!(rp.output["code"], "reserved_port_only");
+        let bi = run(&mut rt, &a(&["model-assets", "bind", "model.translate", "mc_mt_en_zh_v1"]));
+        assert_eq!(bi.output["code"], "ok");
+        let snap = run(&mut rt, &a(&["model-assets", "contract"]));
+        assert_eq!(snap.output["model.translate"]["built_in"], "mc_mt_en_zh_v1");
+        assert_eq!(snap.output["model.translate"]["reserved_port_only"], "mc-en-zh-onnx-int8-v5");
+        assert_eq!(snap.output["model.rank"]["option"], "aggregated_search_shown_greyed_until_manual_install");
     }
 
 }

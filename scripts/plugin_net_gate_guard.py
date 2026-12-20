@@ -53,8 +53,10 @@ for sym in ('KcuNetGate', 'KcuEgressPolicy', 'KcuNetDecision', 'KcuNetRequest',
             'KcuUserDataScope', 'KcuNetIntent', 'parse_net_request',
             'KCU_NET_GATE_ID', 'KCU_NET_REQUEST_ENVELOPE', 'KCU_NET_RESPONSE_ENVELOPE'):
     has(sym, 'reexport_' + sym, mod)
-has('"net-gate"', 'cli_command', cli)
+for c in ('"net-gate"', '"authz"', '"deploy"', '"login-bridge"'):
+    has(c, 'cli_command_' + c.strip('"'), cli)
 has('net_gate_cli_status_policy_check_login_fields_selftest_response', 'cli_test', cli)
+has('cli_106_authz_deploy_login_bridge_owner_decisions', 'cli_106_test', cli)
 for op in ('"status"', '"policy"', '"check"', '"login"', '"fields"', '"selftest"', '"response"'):
     has(op, 'cli_op_' + op.strip('"'), cli)
 if 'name: plugin_net_gate_guard' not in ci or 'python3 scripts/plugin_net_gate_guard.py' not in ci:
@@ -114,6 +116,45 @@ has('"holder": "user_launcher"', 'data_holder')
 has('"credential": "never"', 'credential_never')
 has('stripped: true,', 'response_stripped')
 has('resp.origin == KCU_NET_ORIGIN_LAUNCHER', 'response_origin_check')
+# 106 owner decisions
+for a,tag in [
+    ('pub const KCU_AUTHZ_NORMAL_DEFAULT_GRANTED', 'normal_default_const'),
+    ('pub const KCU_HIGH_RISK_CAPABILITIES', 'high_risk_list'),
+    ('pub const KCU_FORBIDDEN_CAPABILITY_PREFIXES', 'forbidden_prefixes'),
+    ('pub struct KcuGrantGate', 'grant_gate'),
+    ('pub fn confirm_hard_prompt(', 'hard_prompt_confirm'),
+    ('pub struct KcuDeploymentProfile', 'deploy_profile'),
+    ('pub fn options() -> Value', 'deploy_options'),
+    ('pub struct KcuLoginBridge', 'login_bridge'),
+    ('pub fn kcu_sha256(', 'sha256'),
+    ('pub fn begin(&self, seed: &[u8; 32])', 'pkce_begin'),
+    ('pub fn authorize_url(', 'authorize_url'),
+    ('pub fn complete(&self, pair:', 'pkce_complete'),
+    ('pub fn owner_policy(', 'owner_policy'),
+    ('let grant = self.authz.authorize(', 'authz_used_in_gate'),
+    ('grant != KcuGrantDecision::GrantedAfterHardPrompt', 'hard_prompt_outranks_grants'),
+    ('"granted_normal"', 'code_granted_normal'),
+    ('"hard_prompt_required"', 'code_hard_prompt_required'),
+    ('"granted_after_hard_prompt"', 'code_granted_after_hard_prompt'),
+    ('"denied_forbidden"', 'code_denied_forbidden'),
+    ('"pending_hard_prompt"', 'code_pending_hard_prompt'),
+    ('"denied_forbidden_capability"', 'code_denied_forbidden_capability'),
+    ('"normal_default": "all_granted"', 'policy_normal_all_granted'),
+    ('"high_risk": "hard_prompt_required_non_skippable"', 'policy_high_risk_hard'),
+    ('"credential": "never"', 'policy_credential_never'),
+    ('"login_page_replace": "104_owner_key_only"', 'policy_104_lock'),
+    ('"all_selectable": true', 'deploy_all_selectable'),
+    ('"hard_pinned": false', 'deploy_not_hard_pinned'),
+    ('"connected": true', 'bridge_connected'),
+    ('"mode": "system_browser_pkce_loopback"', 'bridge_mode'),
+    ('"loopback_port": "host_supplied_dynamic_not_hardpinned"', 'no_hardpinned_port'),
+    ('"launch_system_browser": "unstarted"', 'host_hook_unstarted'),
+    ('"plugin_can_own_any_of_these": false', 'plugin_cannot_own_login'),
+    ('"models": "pending_model_real_models_not_supplied"', 'models_not_given'),
+    ('"egress_still_denied_by_default"', 'egress_still_denied'),
+    ('"high_risk_hard_prompt", "credential_never"', 'defaults_106'),
+]:
+    has(a, tag)
 has('r.intent != KcuNetIntent::Network', 'intent_gate')
 has('r.scope == KcuUserDataScope::Credential', 'credential_gate')
 has('r.origin_role != KcuProcessRole::PluginHost', 'forged_origin_gate')
@@ -178,7 +219,7 @@ for fresh in ('KcuNetGate', 'KcuNetDecision', 'KcuEgressPolicy', 'KCU_NET_GATE_I
 
 # --- decision file ---------------------------------------------------------
 for word in ('Chromium', 'Electron', 'Arcade', 'WFP', 'MSAL', 'PKCE', 'loopback',
-             '52c1c88', 'E423', 'E424', 'Q-105'):
+             '52c1c88', 'E423', 'E424', 'Q-105', '106', 'PKCE', 'all_granted'):
     if word not in dec:
         fail('decision_missing ' + word)
 

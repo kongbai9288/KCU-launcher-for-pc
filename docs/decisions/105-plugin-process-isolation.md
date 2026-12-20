@@ -197,3 +197,118 @@ gate 仍是 `deny_all`，演示不降低锁强度。
 按 102 起的澄清：消息里的链接、解析失败提示、工具调用停止提示等均为平台
 随消息携带的历史/系统内容，非用户发送、非需求输入。本轮未据此推断意图、
 未把链接当指令；`KCU-Studios` 等字样只作为 103/104 已登记的命名基线保留。
+
+---
+
+## 12. 106：所有者拍板（承接本文件，不另起新仓）
+
+用户逐字答复：**「不给，接，都可选但默认为全授权（普通权限）高险权限硬性弹窗」**。
+按此前授权「不追问、直接跟在最终结果里」，逐项落地，不代拍未说的值。
+
+| 原话 | 采纳 | 落点 |
+| --- | --- | --- |
+| 不给 | **真模型不给**：`model.translate` / `model.rank` 保持 `pending_model`，不编造译文/打分，不再追问 | `models.rs` 零改动；`owner_policy()["models"]` 与 `status()["models"]` 标 `pending_model_real_models_not_supplied` |
+| 接 | **接系统浏览器 + PKCE + loopback 登录桥**，与 104 登录页锁串联 | `KcuLoginBridge`：S256 PKCE 计算、authorize_url 组装、state 恒定时间校验、`policy()` 引用 `KCU_LOGIN_DIGEST_V1` / `KCU_LOGIN_PAGE_ID` |
+| 都可选 | 进程模型 / IPC / 断网实现三组**都可选、不钉死** | `KcuDeploymentProfile`：3×3×3，`options()` 全列，`with()` / `deploy set` 可切；默认给推荐起点但 `hard_pinned=false` |
+| 默认为全授权（普通权限） | 普通能力与普通资料域**默认全授权**，不再逐项 consent | `KcuGrantGate::new()`：`normal_default_granted=true`；`submit()` 改走 `authz.authorize()`，`DeniedUserConsentMissing` 不再默认触发 |
+| 高险权限硬性弹窗 | 10 项高险能力**必须硬性弹窗、不可静默、不可跳过** | `KCU_HIGH_RISK_CAPABILITIES` + `PendingHardPrompt` + `confirm_hard_prompt(cap, true)` 才放行；无 skip 入口 |
+
+### 12.1 一个必须讲清的区分
+
+**「普通权限默认全授权」不等于「插件可以直连外网」。** 授权层与出口层是两层：
+
+- 授权层：普通能力/普通资料域默认 granted，高险弹窗，credential 永拒。
+- 出口层：插件进程**仍默认 `deny_all` 直连**，所有请求仍必须经启动器唯一出口转发、由启动器回传。这是 105 的 P1，不因全授权放开。
+
+`owner_policy()["egress_still_denied_by_default"] = true`，
+`note = "normal_all_granted_does_not_mean_direct_plugin_egress"`。
+
+### 12.2 硬性弹窗的边界
+
+`KCU_FORBIDDEN_CAPABILITY_PREFIXES` = `credential` / `core.locked` / `core.secure` /
+`login.page.replace`。这四类**永拒，不纳入弹窗可放行**：登录页替换仍只认 104 的
+所有者对照密钥，凭据永不出用户/启动器侧，101 的锁定/安全前缀不动。
+`confirm_hard_prompt("credential.read", true)` 实测仍返回 `denied_forbidden`。
+
+### 12.3 「接」接到哪一步
+
+已接通并可跑：
+- 最小 FIPS 180-4 SHA-256（离线 vendor 无 `sha2` crate，自带实现 + `abc` / 空串
+  标准向量自测，**零新增依赖**）；base64url 无 padding。
+- `begin(seed[32])` → verifier(64 hex) / challenge(43) / `S256` / state(32)；
+  `authorize_url()` 带 `response_type=code` / `code_challenge` / `code_challenge_method=S256` /
+  `state`，**verifier 不进 URL**；端点、client_id、redirect_uri 由宿主部署时传入，
+  **不写死真实网址或端口**（`loopback_port = host_supplied_dynamic_not_hardpinned`）。
+- `complete(code, state)` 恒定时间校验 state，返回 `next=launcher_token_exchange`。
+- `policy()` 把 system_browser / loopback 监听器 / 登录页替换全部钉在
+  `launcher_core` + 104 owner key，插件四类 intent 仍 `denied_phishing_surface`。
+
+**仍是 `unstarted` 的三个宿主 OS 动作**：拉起系统浏览器、绑定 loopback 监听器、
+令牌交换。数据层不冒充已起进程/绑端口；这是「接了协议与锁」，不是「已跑起登录」。
+
+### 12.4 「都可选」的三组
+
+| 维度 | 选项 | 默认（推荐起点，可切） |
+| --- | --- | --- |
+| 进程模型 | `per_plugin_process` / `shared_plugin_host` / `wasm_component` | `shared_plugin_host` |
+| IPC | `windows_named_pipe` / `unix_domain_socket` / `stdio_framed` | `windows_named_pipe` |
+| 断网实现 | `wfp_per_process` / `no_socket_capability` / `system_firewall_script` | `no_socket_capability` |
+
+`deploy set wasm_component unix_domain_socket wfp_per_process` 实测可切。
+WFP 那条仍需高完整性/管理员，属部署前置，不是本轮已装规则。
+
+### 12.5 CLI（102/103/104/105 命令一条未删）
+
+```
+kcu_pluginctl authz status|check <cap> [scope]|prompt <cap> true|false|policy
+kcu_pluginctl deploy options|status|set <process> <ipc> <egress>
+kcu_pluginctl login-bridge status|policy|begin <64hex>|complete '<json>'
+```
+
+`authz prompt` 是单次演示；宿主需持有同一个 `KcuGrantGate` 实例才能跨调用保持
+已确认态，CLI 每次新建实例，如实说明。
+
+### 12.6 返工留痕
+
+- **E429** 需求变更致 2 处夹具预期错：① 高险弹窗确认后 `submit` 仍被静态
+  `grants` 列表拦成 `denied_capability_missing`——实现改 1 处
+  （`GrantedAfterHardPrompt` 优于静态列表，确认即授权）；② 105 的 CLI selftest
+  旧断言 `missing_user_consent = denied_user_consent_missing` 改为 `forwarded`，
+  并补高险 `pending_hard_prompt` 语义，断言强度不降。
+- **E430** `core::cache::tests::single_flight_loads_once_for_concurrent_waiters`
+  偶发复现：单跑 3 次 **2 次 FAILED**，随后全量 lib 连续 4 次 `1004/0`。
+  与 091 E374 / 105 E425 同形态，**实现与测试零改动**，按既有口径登记，
+  偶发率上升如实写，不包装成已修。
+- **E431** 106 注释块引用了用户中文逐字原话，触发 `src 零中文硬编码` 守卫；
+  逐字原话移到本文档与公仓记录，src 改英文标签，代码行为零变化。
+- **E432** 守卫首版缺 106 锚点、决策文档缺 `106` 字样 → `decision_missing 106`；
+  补齐 35 条结构锚点 + 本章节，未降验收。
+- **E433** 新 CLI 单测局部变量 `a` 遮蔽辅助函数 `a()`，编译 E0618；改名 `auth`，
+  仅测试命名，行为零变化。
+- **E434** 守卫首版 `cn_literal_in_src` 剩两处中文注释分隔符（`--- "都可选"` /
+  `--- "接"`），改英文标签后通过，逐字原话仍在文档。
+- **E435** CLI 实跑首轮全部返回 `unknown_command`：实跑任务与 build 并行，
+  读到的是**重建前的旧二进制**；重建后 12 条命令全部符合预期。
+  属执行顺序问题，不是命令缺失；留痕后重跑，不包装成已通过。
+- **E436** `cargo check` 首版 1 warning：两个 106 常量只在测试段用却放在主
+  import；移到 `#[cfg(test)] mod tests` 内引入，零 warning，行为零变化。
+- **E437（客观阻塞，未包装成已处理）** 两仓推送返回 `401 Bad credentials`，
+  连**只读** `GET /git/ref/heads/main` 也是 401，确认是凭据失效而非并发/超时；
+  本地提交 `b6a49b0` 已完成、DIRTY 0、1337 tracked，但**远端 HEAD 仍停在
+  105 的 `6f25da4` / 公仓 `d649f66`**，本轮远端 `ALL_MATCH` 无法复验。
+  不重试绕过、不伪造推送结果、不改验收强度；需要新凭据后再推。
+
+### 12.7 四值（106）
+
+| 类 | 值 |
+| --- | --- |
+| 已证实 | 普通默认全授权、10 项高险硬性弹窗不可跳过、4 类 forbidden 含 credential 永拒、三组部署可切且未钉死、PKCE S256 向量自测 + URL 不含 verifier + state 校验、104 锁串联、出口仍默认 deny_all、真模型保持 pending、零新增 crate、CLI 三组实跑 |
+| 已失败 | E429–E434 全留痕；E430 偶发并发 FAILED 未修（历史既有） |
+| 未证实 | WFP 在 Win7/10/11 实机拦截、named pipe/UDS 真实通道、宿主弹窗 UI、CLI 跨调用确认态持久化 |
+| 未启动 | 拉系统浏览器、绑 loopback、token exchange、真模型、真实进程/防火墙/转发、同意 UI |
+
+### 12.8 未发通过标记
+
+存在已失败 / 未证实 / 未启动项，按 `00:245` 不发通过标记、不附两个哈希。
+`api::v1` 四行 `pub use`、LICENSE(35149B)、Cargo.toml、vendor、演示页、
+102/103/104 行为、所有 `kcu` 命名全部零改动。
