@@ -26,8 +26,13 @@ jobs:
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    environment: eos
     steps:
       - uses: actions/checkout@v4
+      - name: eos-credentials
+        env:
+          EOS_TOKEN: ${{ secrets.EOS }}
+        run: python3 scripts/eos_ci_fetch.py
       - name: toolchain
         run: |
           curl -sSfL --max-time 120 -o /tmp/kcu-rustup-init "$RUSTUP_UPDATE_ROOT/dist/x86_64-unknown-linux-gnu/rustup-init"
