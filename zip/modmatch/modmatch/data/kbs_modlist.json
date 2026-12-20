@@ -1,0 +1,9 @@
+[
+  { "modid": "sodium", "name": "钠 · Sodium", "slug": "sodium", "downloads": 0,
+    "loaders": ["fabric"], "mc_versions": ["1.20.1"],
+    "hashes": { "sha1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } },
+  { "modid": "sodium-extra", "name": "Sodium Extra（服务器定制版）", "slug": "sodium-extra",
+    "loaders": ["fabric"], "mc_versions": ["1.20.1"] },
+  { "modid": "kbs-core", "name": "KBS 核心防作弊", "slug": "kbs-core",
+    "loaders": ["fabric"], "mc_versions": ["1.20.1"] }
+]

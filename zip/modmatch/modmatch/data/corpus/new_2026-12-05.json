@@ -1,0 +1,4004 @@
+{
+ "collected_at": "2026-12-05T16:50:43+0800",
+ "how": "modrinth index=newest / curseforge sortField=11 desc",
+ "count": {
+  "modrinth": 200,
+  "curseforge": 199
+ },
+ "items": [
+  {
+   "source": "modrinth",
+   "slug": "ruined-ice-caves",
+   "title": "Ruined Ice Caves",
+   "authors": [
+    "Knarfy"
+   ],
+   "description": "This project adds new features for Minecraft's 26.4 update based on viewer comments from Knarfy's YouTube channel. It's exactly as crazy as you would expect.",
+   "date_created": "2026-12-05T08:42:22.122947+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cozy-christmas",
+   "title": "Cozy Christmas",
+   "authors": [
+    "SparkFruits"
+   ],
+   "description": "A festive Minecraft expansion.",
+   "date_created": "2026-12-05T07:34:48.484104+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "chronicles",
+   "title": "Chronicle",
+   "authors": [
+    "WouterB"
+   ],
+   "description": "Chronicle is a framework for Minecraft roleplay campaigns. It brings session controls, character roles, lore, locations, loot and story events together in an in-game editor, so a game master can prepare a campaign around their own world.",
+   "date_created": "2026-12-05T05:44:59.313187+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "the-last-council",
+   "title": "The Last Council",
+   "authors": [
+    "WouterB"
+   ],
+   "description": "The Last Council is a multiplayer political roleplay campaign built on Chronicle Core. Players represent noble Houses with their own information, secrets and goals.",
+   "date_created": "2026-12-05T05:44:39.687725+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "the-quiet-below",
+   "title": "The Quiet Below",
+   "authors": [
+    "WouterB"
+   ],
+   "description": "The Quiet Below is a Minecraft roleplay campaign built on Chronicle Core. A Relic Heart feeds a living sculk network that grows along connected surfaces.",
+   "date_created": "2026-12-05T05:43:49.185264+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "feeding-trough",
+   "title": "Feeding Trough",
+   "authors": [
+    "sltworld"
+   ],
+   "description": "Automatically feed and breed animals.",
+   "date_created": "2026-12-05T05:39:24.398877+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "bigpearl",
+   "title": "BigPearl",
+   "authors": [
+    "ANARCHICZNY_2"
+   ],
+   "description": "Big Pearl is a powerful client-side Fabric mod designed to make thrown Ender Pearls impossible to lose sight of during fast-paced PvP fights and ender pearl clutches. It dynamically increases the rendering scale of thrown ender pearls in-fligh",
+   "date_created": "2026-12-05T05:36:50.490363+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "simple-blockhunt",
+   "title": "Simple Blockhunt",
+   "authors": [
+    "LowerTMM_10"
+   ],
+   "description": "This datapack/mod makes you able to play Block Hunt simply and easily.",
+   "date_created": "2026-12-05T05:34:48.859315+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "lxaurs-ice-golem",
+   "title": "Lxaurs Ice Golem",
+   "authors": [
+    "Lxaur"
+   ],
+   "description": "This adds ice golems to minecraft who shoot ice balls. You build them by stacking up 2 packed ice and a carved pumpkin",
+   "date_created": "2026-12-05T05:33:40.695355+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "unlucky-zombie",
+   "title": "Unlucky Zombie",
+   "authors": [
+    "3geE"
+   ],
+   "description": "Killing a zombie has a chance of triggering a bad event.",
+   "date_created": "2026-12-05T05:31:06.152879+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "veylith-research-outpost",
+   "title": "Veylith Research Outpost",
+   "authors": [
+    "SkyArchitec"
+   ],
+   "description": "This datapack adds a unique structure belonging to the Veylith Scientists, bringing their distinctive style to your Minecraft world! Compatibility: versions 1.20 through 26.3",
+   "date_created": "2026-12-05T05:30:48.303425+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "umapyoi-newgen",
+   "title": "Umapyoi: NewGen",
+   "authors": [
+    "KaguyaFX"
+   ],
+   "description": "An unofficial fork of Umapyoi, offering a wide range of improvements and new features based on the original work.",
+   "date_created": "2026-12-05T02:52:45.657399+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sorenstnt",
+   "title": "Soren's TNT",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Adds Minecraft: Story Mode-inspired TNT blocks without requiring a full Wither Storm mod.",
+   "date_created": "2026-12-05T02:24:21.174416+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "generic-dead-coral-restored",
+   "title": "Generic Dead Coral Restored",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Restores Minecraft's original removed Generic Dead Coral block with survival crafting recipes!",
+   "date_created": "2026-12-05T02:17:54.939444+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "lightweight-wither-storm-amulet",
+   "title": "Lightweight Wither Storm Amulet",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Adds the Lightweight Wither Storm Mod's Amulet to NeoForge 1.21.1, preparing for future CWSM Amulet add-ons.",
+   "date_created": "2026-12-05T02:16:54.676619+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "blacksmith-restored",
+   "title": "Blacksmith Restored",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Brings back the classic blacksmith villager profession with its original textures, classic trades, and a furnace workstation.",
+   "date_created": "2026-12-05T02:14:37.018789+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "legacy-sulfur-block",
+   "title": "Legacy Sulfur Block",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Brings back the original Sulfur Block from my Gunpowder Recipe mod as a standalone block, without adding the gunpowder recipe.",
+   "date_created": "2026-12-05T02:01:01.006398+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cobble-events",
+   "title": "Cobble Events",
+   "authors": [
+    "alex.wooley3"
+   ],
+   "description": "Adds customizable events for increase shiny rate, ultra rare spawns, xp gain, and berry growth speeds for Cobblemon",
+   "date_created": "2026-12-05T01:30:54.962022+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "smokey-seasonings",
+   "title": "Smokey Seasonings",
+   "authors": [
+    "Heroshrine"
+   ],
+   "description": "Adds seasoning pouches, which can be used to smoke seasonings in a smoker, adding effects to foods.",
+   "date_created": "2026-12-05T01:30:18.791193+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "oxi-copper",
+   "title": "Oxi-Copper",
+   "authors": [
+    "WaiveRyder"
+   ],
+   "description": "Adds a crafting recipe for oxidized copper!",
+   "date_created": "2026-12-05T01:21:42.082230+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "tessel",
+   "title": "Tessel",
+   "authors": [
+    "dicedpixels"
+   ],
+   "description": "Shared library for dicedpixels' mods.",
+   "date_created": "2026-12-05T00:29:08.633873+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "isograph",
+   "title": "Isograph",
+   "authors": [
+    "dicedpixels"
+   ],
+   "description": "Grid overlay for building, showing rectangles, lines and circles.",
+   "date_created": "2026-12-05T00:28:49.824653+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "dnd-x-ie-compa",
+   "title": "DnDesires & IEngineering Compat",
+   "authors": [
+    "incold"
+   ],
+   "description": "Create Dreams n' Desires x Immersive Engineering Compatibility Fixer",
+   "date_created": "2026-12-05T00:26:47.242815+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "no-elytra-boost-in-combat",
+   "title": "no elytra boost in combat",
+   "authors": [
+    "waddleking"
+   ],
+   "description": "disables rocket boosting while in combat",
+   "date_created": "2026-12-05T00:24:20.915348+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ancient-city-sculk-tracker",
+   "title": "Ancient City Sculk Tracker",
+   "authors": [
+    "aerithsmods"
+   ],
+   "description": "Count and track all sculk-related blocks within ancient cities with this mod.",
+   "date_created": "2026-12-05T00:15:09.991496+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "jcraft-extras",
+   "title": "JCraft Extras",
+   "authors": [
+    "Fabiux_Joestar"
+   ],
+   "description": "Adds more features, configurations and new items for JCraft",
+   "date_created": "2026-12-05T00:05:19.602025+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "armor-vision",
+   "title": "Armor Vision",
+   "authors": [
+    "skrepka315"
+   ],
+   "description": "Adds simple visual elements and HUD overlays for your armor and equipment",
+   "date_created": "2026-12-05T00:03:35.406177+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "qwaft-dimension-lock",
+   "title": "Qwaft Dimension Lock",
+   "authors": [
+    "tssmrng"
+   ],
+   "description": "A simple server-side NeoForge mod for locking the Nether and End.",
+   "date_created": "2026-12-04T23:30:46.836505+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "zutm",
+   "title": "zutm",
+   "authors": [
+    "zerbed"
+   ],
+   "description": "Zerbed's Unreal Tech Mod. Adds realistic machines, terrain, etc. Changes a lot of vanilla things.",
+   "date_created": "2026-12-04T22:54:04.065927+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mod-faeflufkrist",
+   "title": "Keep Inventory Humbled",
+   "authors": [
+    "Faefluffkrist"
+   ],
+   "description": "Keeps your hotbar and armor on death, but with configurable loss in XP, recoverable experience, and armor durability",
+   "date_created": "2026-12-04T22:46:10.584376+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "blockmorph",
+   "title": "BlockMorph",
+   "authors": [
+    "dreadit.games"
+   ],
+   "description": "Instantly convert blocks into stairs, slabs, or walls, and swap between variants on the fly. Clean up your leftover building clutter by uncrafting everything back to base materials. Makes building fun again because so many new blocks keep getting added!",
+   "date_created": "2026-12-04T22:33:17.911557+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "impactfist",
+   "title": "ImpactFist",
+   "authors": [
+    "PretzelPink"
+   ],
+   "description": "A mod for melee combat, making it feel more powerful and varied.",
+   "date_created": "2026-12-04T22:31:55.626452+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "hyauth",
+   "title": "Hyauth",
+   "authors": [
+    "Bl423"
+   ],
+   "description": "Server-side multi-provider authentication for Minecraft, supporting Microsoft and Ely,by accounts",
+   "date_created": "2026-12-04T22:23:26.142210+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "zombie-legion-tactics",
+   "title": "Zombie Legion Tactics",
+   "authors": [
+    "azir"
+   ],
+   "description": "Zombie Legion Tactics is a high-difficulty addon mod for Zombie Legion.",
+   "date_created": "2026-12-04T22:16:23.821046+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "egg-inkler88",
+   "title": "Egg",
+   "authors": [
+    "inkler88"
+   ],
+   "description": "this mod is an insanely overpowered mod about an egg (WIP)",
+   "date_created": "2026-12-04T22:15:45.388808+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "vista-head",
+   "title": "Vista: Head",
+   "authors": [
+    "Kenin"
+   ],
+   "description": "An extension for the Vista that allows the Viewfinder to be worn on the head.",
+   "date_created": "2026-12-04T22:14:34.313991+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mazmorras",
+   "title": "Pocket Dungeons",
+   "authors": [
+    "CapiWasTaken"
+   ],
+   "description": "Instanced dungeons and raids built in-game: waiting rooms, room-by-room trial spawners, custom loot and modded mobs. Parties from warMod enter together. Server-side only.",
+   "date_created": "2026-12-04T22:14:18.071961+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "squid-milk",
+   "title": "Squid Milk",
+   "authors": [
+    "QuantumV"
+   ],
+   "description": "Adds squid milk, which removes one random effect.",
+   "date_created": "2026-12-04T22:14:03.942438+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "windbommerang",
+   "title": "Wind Bommerang",
+   "authors": [
+    "SteveRybakov"
+   ],
+   "description": "Wind Boomerang is a completely ranged weapon in Minecraft with its own flight system, which looks sleek in the vanilla game.",
+   "date_created": "2026-12-04T21:43:17.575924+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mystical-emi",
+   "title": "Mystical EMI",
+   "authors": [
+    "LeTeckGas"
+   ],
+   "description": "Native EMI support for Mystical Agriculture: see every Infusion, Awakening, Enchanter, Crux and machine recipe right in EMI, including where each item goes.",
+   "date_created": "2026-12-04T21:42:20.412055+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "papercut-ink",
+   "title": "PaperCut & Ink",
+   "authors": [
+    "Flixis"
+   ],
+   "description": "Held maps become curled, aged parchment scrolls. Ink your own markers onto them with a quill, even in glowing ink.",
+   "date_created": "2026-12-04T21:17:39.375799+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "hot_kekes-invisible-entity-glass",
+   "title": "hot_keke's Invisible Entity Glass",
+   "authors": [
+    "hot_keke"
+   ],
+   "description": "A glass block that hides entities behind it but still lets you see the terrain.Great for hiding entities in minigame maps. 添加了一种有碰撞体积的玻璃,可以挡住后面的实体和粒子,但不会阻挡背景,可以用于小游戏地图。",
+   "date_created": "2026-12-04T21:15:03.454325+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "wathetasks",
+   "title": "Wathe: Tasks",
+   "authors": [
+    "G3VV"
+   ],
+   "description": "Add configurable tasks to Wathe and Harpy Express, with some edits to a config file.",
+   "date_created": "2026-12-04T21:07:29.590338+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "roasters-delight",
+   "title": "Roaster's Delight",
+   "authors": [
+    "raikin7"
+   ],
+   "description": "A mod about tea, coffee and more!",
+   "date_created": "2026-12-04T20:49:37.974578+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "rftl",
+   "title": "Rotten Flesh to Leather",
+   "authors": [
+    "SlimmySlabby"
+   ],
+   "description": "Allows rotten flesh to be smelted into leather",
+   "date_created": "2026-12-04T20:48:04.022423+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "unofficial-guide-book-addon-for-fsang18s-heropack",
+   "title": "Unofficial Guide Book Addon for Fsang18's Heropack",
+   "authors": [
+    "Werkiax"
+   ],
+   "description": "Unofficial ingame guide/wiki book for Fsang18's Heropack. Its made for people want immersive wiki book for ingame. Its based on Wiki site of Fsang18. Here you can find most of the things from addon like Main Powers, Iron Man Suits, Ores and so much more.",
+   "date_created": "2026-12-04T20:43:16.965897+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "create-meowchanics",
+   "title": "Create: Meowchanics(机械动力:老吴学)",
+   "authors": [
+    "InstantRainbow"
+   ],
+   "description": "A playful Create add-on with trainable cats, feline machinery, logistics, accessories, giant mounts and bosses. 机械动力:老吴学,让猫咪参与动力、加工、运输与战斗。",
+   "date_created": "2026-12-04T20:41:59.667266+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "warmod",
+   "title": "WarMod",
+   "authors": [
+    "CapiWasTaken"
+   ],
+   "description": "Player-run nations, factions, colonies and wars on Dynmap areas, plus mercenary companies, classes with skill trees, parties with a locator bar and voice groups, and a combat tag that punishes logging out mid-fight.",
+   "date_created": "2026-12-04T20:36:26.702653+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "starfall-bow",
+   "title": "Starfall Bow",
+   "authors": [
+    "ghostedhype"
+   ],
+   "description": "A bow that brings down a whole solar system. Fully draw it, shoot, and watch the sky fall on wherever the arrow lands.",
+   "date_created": "2026-12-04T20:34:47.500028+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "bounty-capiwastaken",
+   "title": "Bounty Hunting",
+   "authors": [
+    "CapiWasTaken"
+   ],
+   "description": "Player bounties paid in items: sightings put the target in combat and mark them on Dynmap, and whoever kills them claims the reward at the board.",
+   "date_created": "2026-12-04T20:34:19.430351+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mtr-map-overlay",
+   "title": "MTR Map Overlay",
+   "authors": [
+    "BenLi06"
+   ],
+   "description": "Real-shape MTR tracks and routes overlay on Xaero's World Map / JourneyMap",
+   "date_created": "2026-12-04T20:21:06.974504+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "night-lib",
+   "title": "Night Lib",
+   "authors": [
+    "Nighttie"
+   ],
+   "description": "This mod is a library designed to log mod performance!",
+   "date_created": "2026-12-04T20:20:04.098415+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "drakopal",
+   "title": "Drakopal",
+   "authors": [
+    "degregar"
+   ],
+   "description": "Find a mysterious egg, keep it warm, and watch your own dragon hatch, grow up and take you flying. A gentle Minecraft adventure made by a dad for his kids.",
+   "date_created": "2026-12-04T20:12:35.637479+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sleep-mode",
+   "title": "Sleep Mode",
+   "authors": [
+    "Aqural"
+   ],
+   "description": "This mod adds sleep mode for AFK in Minecraft.",
+   "date_created": "2026-12-04T20:02:36.923130+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "siftear",
+   "title": "Siftear",
+   "authors": [
+    "Drakhis"
+   ],
+   "description": "A mod that adds rifts connected to the Sift. Blub will come out of it!",
+   "date_created": "2026-12-04T19:45:03.494263+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "kuudra-block-appearance",
+   "title": "Kuudra Block Appearance",
+   "authors": [
+    "erenaydemir091"
+   ],
+   "description": "A Hypixel Skyblock mod that lets you fully customize the appearance of the kuudra arena.",
+   "date_created": "2026-12-04T19:04:39.478616+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "animlib",
+   "title": "AnimLib",
+   "authors": [
+    "holydev"
+   ],
+   "description": "Library for smooth GUI animation",
+   "date_created": "2026-12-04T09:01:53.247851+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "create-air-quality",
+   "title": "Create: Air Quality",
+   "authors": [
+    "SyKoSoFi"
+   ],
+   "description": "A create addon that adds air quality, pollution souces, and air purifiers to your world!",
+   "date_created": "2026-12-04T08:57:53.885882+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "control-freak",
+   "title": "Control Freak",
+   "authors": [
+    "craisinlord"
+   ],
+   "description": "Finally, a good keybind mod",
+   "date_created": "2026-12-04T08:49:05.251921+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "heimlich",
+   "title": "Heimlich",
+   "authors": [
+    "craisinlord"
+   ],
+   "description": "When the game chokes on loading chunks, it performs quick upward thrusts on the diaphragm",
+   "date_created": "2026-12-04T08:48:57.326299+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "integrated-inventory-pets",
+   "title": "Integrated Inventory Pets",
+   "authors": [
+    "craisinlord"
+   ],
+   "description": "Adds new pets and overhauls the existing ones!",
+   "date_created": "2026-12-04T08:48:49.415373+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "talkbox",
+   "title": "Talkbox",
+   "authors": [
+    "craisinlord"
+   ],
+   "description": "Create custom Talking NPCS, branching dialogue, quests, trades, relationships, and cutscenes",
+   "date_created": "2026-12-04T08:48:20.192676+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "petproject",
+   "title": "Pet Project",
+   "authors": [
+    "craisinlord"
+   ],
+   "description": "A small QOL pet mod that makes pets easier to keep track of and makes them scale damage as you get stronger",
+   "date_created": "2026-12-04T08:46:44.617349+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "golden-age-cloth",
+   "title": "Golden Age Cloth",
+   "authors": [
+    "MCLegacy360Edition"
+   ],
+   "description": "A mod that adds old cloth back with their vibrant colors!",
+   "date_created": "2026-12-04T08:39:26.868676+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "muddy-farmland",
+   "title": "Muddy Farmland",
+   "authors": [
+    "leopoldoronaldi"
+   ],
+   "description": "Turn muddy soil into rich, fertile farmland for faster and better crop growth!",
+   "date_created": "2026-12-04T08:36:59.310267+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "enderalto",
+   "title": "Enderalto",
+   "authors": [
+    "sheeps_are_u"
+   ],
+   "description": "A data pack for Overgrown's Origins that adds the origin Enderalto.",
+   "date_created": "2026-12-04T05:15:30.065603+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "fast-sneak",
+   "title": "Fast Sneak",
+   "authors": [
+    "Pasi"
+   ],
+   "description": "1.8-style sneaking in newer Minecraft versions.",
+   "date_created": "2026-12-04T04:59:54.550507+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "posable-stands-plus",
+   "title": "Posable Stands+",
+   "authors": [
+    "Sh4dowKnight_"
+   ],
+   "description": "A vanilla datapack that lets you pose armor stands with a click and adds crafting recipes for invisible frames and stands, armed stands, totems and OP gaps.",
+   "date_created": "2026-12-04T04:21:57.362154+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "slts-pipe-bomb",
+   "title": "SLT's Pipe Bomb",
+   "authors": [
+    "sltworld"
+   ],
+   "description": "Adds camouflaging pipe bombs to prank your friends!",
+   "date_created": "2026-12-04T04:06:38.079505+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "hctdkpb",
+   "title": "[COBBLEMON] Heres Comes the Dragon King Pokémon, Bahamutlas!",
+   "authors": [
+    "teralys"
+   ],
+   "description": "Experience the Bug / Dragon Psuedo-Legends. Fakemons BY Ryastoise!",
+   "date_created": "2026-12-04T03:55:38.201061+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "golem-memory-core",
+   "title": "Golem Memory Core",
+   "authors": [
+    "iteza.labs"
+   ],
+   "description": "Copper golems remember which chest they last delivered each item to and walk straight back to it. Server-side, works with vanilla clients.",
+   "date_created": "2026-12-04T03:53:07.444397+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "fertilized-farmlands-2f",
+   "title": "Fertilized Farmlands [2F]",
+   "authors": [
+    "gingermat"
+   ],
+   "description": "Permanently hydrated farmland without nearby water",
+   "date_created": "2026-12-04T03:52:21.433524+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "door-light-blocker",
+   "title": "Door Light Blocker",
+   "authors": [
+    "notNakura"
+   ],
+   "description": "Closed doors block light like solid blocks. Install on client and server.",
+   "date_created": "2026-12-04T03:51:09.167238+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "drop-selected-stack",
+   "title": "Drop Selected Stack",
+   "authors": [
+    "chilyo55"
+   ],
+   "description": "Customize the key used to drop items all at once.",
+   "date_created": "2026-12-04T03:49:29.495554+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "lootlens-modmastarz",
+   "title": "LootLens",
+   "authors": [
+    "ModMastarZ"
+   ],
+   "description": "Find items instantly. LootLens adds a fast chest search bar, smart item filtering, and a clean Chest",
+   "date_created": "2026-12-04T03:48:25.147181+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mobnificent",
+   "title": "Mobnificent!",
+   "authors": [
+    "theblackfox97"
+   ],
+   "description": "Mobnificent adds a cast of magnificent mobs to Minecraft, each mob is fully animated with GeckoLib and fights (or cheers) with its own custom AI.",
+   "date_created": "2026-12-04T03:46:48.593673+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "music-mod-villager0090818",
+   "title": "Music Mod",
+   "authors": [
+    "Villager0090818"
+   ],
+   "description": "A mod that lets you listen to your own music in .wav format.",
+   "date_created": "2026-12-04T03:42:37.557827+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "bulk-honey",
+   "title": "Bulk Honey",
+   "authors": [
+    "Wibswaty"
+   ],
+   "description": "This Datapack/Mod lets you get 5 bottles of honey from a full hive instead of just 1",
+   "date_created": "2026-12-04T03:35:03.275550+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "dms-volume-demo-soundtrack",
+   "title": "DM's Volume Demo - Soundtrack",
+   "authors": [
+    "JastDM"
+   ],
+   "description": "Eight tracks that will enrich the game",
+   "date_created": "2026-12-04T03:34:42.939281+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "silvers_money-smp",
+   "title": "Money SMP",
+   "authors": [
+    "ShadowSilver-"
+   ],
+   "description": "Ever wanted to use the Money SMP Plugin in your server?",
+   "date_created": "2026-12-04T03:32:48.110341+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "template-progression",
+   "title": "Template Progression",
+   "authors": [
+    "luis_gr"
+   ],
+   "description": "Adds a new progression system using custom Smithing Templates, allowing players to upgrade leather and gold equipment through iron and diamond while preserving enchantments.",
+   "date_created": "2026-12-04T03:31:31.574774+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cobblemon-alpha-candy",
+   "title": "Cobblemon Alpha Candy",
+   "authors": [
+    "fr4nc15c0737"
+   ],
+   "description": "A Cobblemon addon that lets you attempt to turn your own Pokémon into Alpha Pokémon using Alpha Candy.",
+   "date_created": "2026-12-04T03:28:07.146668+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "dms-volume-demo-deluxe-edition",
+   "title": "DM's Volume Demo - Deluxe Edition",
+   "authors": [
+    "JastDM"
+   ],
+   "description": "Eighteen tracks that will enrich the game",
+   "date_created": "2026-12-04T03:26:43.766658+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "custom-outlines",
+   "title": "Custom Outlines",
+   "authors": [
+    "IUseArchBtw"
+   ],
+   "description": "A lightweight Fabric client mod that lets you customize block outlines.",
+   "date_created": "2026-12-04T03:17:23.727913+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sivage-recipe-compat",
+   "title": "Sivage Recipe Compat",
+   "authors": [
+    "robrecorder"
+   ],
+   "description": "For Sivage map art mod, fixes many recipe compatibility issues with the \"Custom Image\" item. Replaces its ID as a \"Knowledge Book\" instead of an \"Enchanted Book\".",
+   "date_created": "2026-12-04T02:59:34.135554+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "play-protect",
+   "title": "Play Protect",
+   "authors": [
+    "Tubbo"
+   ],
+   "description": "Securely let your friends join your Minecraft world or server with low ping and hassle",
+   "date_created": "2026-12-04T02:55:50.496575+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "glass-beneath-you",
+   "title": "Glass Beneath You",
+   "authors": [
+    "RenderCat"
+   ],
+   "description": "This small Datapack creates a 3x3 glass platform beneath every Player in the world or server!",
+   "date_created": "2026-12-04T02:54:45.629821+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "overgrowns-ghoul",
+   "title": "Overgrown's Origins: Ghoul",
+   "authors": [
+    "Overgrown"
+   ],
+   "description": "A data pack for Origins that adds the Ghoul, an origin based on Sui Ishida's Tokyo Ghoul. A ghoul lives on human flesh, jumps far higher than a human and fights with a kagune, a predatory organ that grows out of the kakuhou.",
+   "date_created": "2026-12-04T02:52:51.216213+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ksleep",
+   "title": "KSleep",
+   "authors": [
+    "KelsiDev"
+   ],
+   "description": "A datapack that slightly modifies sleep mechanics",
+   "date_created": "2026-12-04T02:46:14.981348+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "biokinesis-anata-no-boken-cursed-fate-addon",
+   "title": "Biokinesis (Anata No Boken) Cursed Fate Addon",
+   "authors": [
+    "VoidCrawler"
+   ],
+   "description": "This mod adds a custom technique to the Jujutsu Kaisen: Cursed Fate Mod, Inspired from another mod named Demon Slayer: Anata no Boken",
+   "date_created": "2026-12-04T02:29:23.975539+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sun-breathing-anata-no-boken-cursed-fate-addon",
+   "title": "Sun Breathing (Anata No Boken) Cursed Fate Addon",
+   "authors": [
+    "VoidCrawler"
+   ],
+   "description": "This mod adds a custom technique to the Jujutsu Kaisen: Cursed Fate Mod, Inspired from another mod named Demon Slayer: Anata no Boken",
+   "date_created": "2026-12-04T02:29:16.010045+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "universalwood",
+   "title": "UniversalWood",
+   "authors": [
+    "At0m_W"
+   ],
+   "description": "Tired of crafting tables, bookshelves, and ladders always using Oak Wood? Now they can take on the texture of ANY wood planks!",
+   "date_created": "2026-12-04T02:17:36.392948+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "enlarge-reduce",
+   "title": "Enlarge Reduce",
+   "authors": [
+    "Fealtous"
+   ],
+   "description": "For when your GPU says \"it didn't fit\"",
+   "date_created": "2026-12-04T02:09:48.480234+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "wands-and-wizardry",
+   "title": "Wands and Wizardry",
+   "authors": [
+    "TheManZooper"
+   ],
+   "description": "A mod set in the Harry Potter universe! Learn and cast spells, find your allegiance, fight unique bosses, and equip yourself with new armor and weapons!",
+   "date_created": "2026-12-04T02:06:47.098609+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "simple-tpp",
+   "title": "Simple TPP",
+   "authors": [
+    "SmileLulz"
+   ],
+   "description": "✨ Simple third person camera enhancements",
+   "date_created": "2026-12-04T01:47:20.381948+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "hydroponics",
+   "title": "Hydroponics",
+   "authors": [
+    "echoingechodev"
+   ],
+   "description": "Adds a new way to grow crops through hydroponic farming to Minecraft.",
+   "date_created": "2026-12-04T01:46:08.287885+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "polychrome-terrxrize",
+   "title": "Polychrome",
+   "authors": [
+    "terrxrize"
+   ],
+   "description": "Mobs come apart into glowing Sword Art Online style shards when they die, with an in-game settings screen.",
+   "date_created": "2026-12-04T01:42:08.205847+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "crash-landing",
+   "title": "Crash Landing",
+   "authors": [
+    "EroZeq"
+   ],
+   "description": "Every new world starts on board a passenger plane - and the plane goes down. Survive the crash, search the wreck and the scattered luggage.",
+   "date_created": "2026-12-04T01:28:50.342070+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "enchanted-bundle",
+   "title": "Enchanted bundle",
+   "authors": [
+    "EroZeq"
+   ],
+   "description": "Enchant your bundles: more space, compressed tools, keep-on-death, explosive gunpowder bags and a full backpack view.",
+   "date_created": "2026-12-04T01:28:43.823017+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "world-config",
+   "title": "World Config",
+   "authors": [
+    "EroZeq"
+   ],
+   "description": "Change mods' settings on the Create New World screen: pick world generation and mod options before the world exists.",
+   "date_created": "2026-12-04T01:28:35.542954+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cubeatlas",
+   "title": "CubeAtlas 3D Map",
+   "authors": [
+    "EroZeq"
+   ],
+   "description": "Shows the world you've explored as a 3D map built from its real blocks, full-screen or as a minimap in the corner of your screen. Displays mobs and other players, and lets you set waypoints to find your places again.",
+   "date_created": "2026-12-04T01:28:11.123761+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "tnt-logic-debris-and-realistic-explosions",
+   "title": "TNT Logic - Debris and Realistic Explosions",
+   "authors": [
+    "EroZeq"
+   ],
+   "description": "Add-on for TNT Logic: blasted buildings collapse into piles of rubble, with debris, shattering glass, dust, shockwaves and camera shake.",
+   "date_created": "2026-12-04T01:26:25.157136+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "player-hit-counter",
+   "title": "Hit Counter",
+   "authors": [
+    "Leefy"
+   ],
+   "description": "A mod that counts player hits with an indicator.",
+   "date_created": "2026-12-04T01:17:10.252223+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "collapsible-debug-keys",
+   "title": "Collapsible Debug Keybinds",
+   "authors": [
+    "Malenya"
+   ],
+   "description": "Collapses the Debug category in the key binds screen - click the heading to expand it.",
+   "date_created": "2026-12-04T01:14:15.243163+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "scalesnap",
+   "title": "ScaleSnap",
+   "authors": [
+    "reallyfaris"
+   ],
+   "description": "This mod lets you change your inventory GUI scale independently from your game’s main GUI scale, giving you more control over your Minecraft interface and allowing you to find the perfect inventory size for your setup.",
+   "date_created": "2026-12-04T01:13:15.874768+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "slabs-elevator",
+   "title": "Slabs Elevator",
+   "authors": [
+    "Gusph"
+   ],
+   "description": "Adds half-height slab versions of the OpenBlocks Elevator in 16 colors, plus the Ender Spindle to split and merge them. Requires OpenBlocks Elevator.",
+   "date_created": "2026-12-04T01:06:41.631810+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "no-starry-drunkenness",
+   "title": "No Starry Drunkenness",
+   "authors": [
+    "Hqallx"
+   ],
+   "description": "This mod prevents you from being affected by the Starry Drunkenness effect after eating the Celestial Fruit, and adds a command to remove this effect.",
+   "date_created": "2026-12-04T00:25:48.196459+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sylvians-armors",
+   "title": "Sylvians Armors",
+   "authors": [
+    "sylvian"
+   ],
+   "description": "this mod is competible with 1.21.1 is my new mod that i made for my modpack. it adds 9 new armor sets from the custom armor trims and the armor trims will work as well the netherite tools every trim is crafteble to make it a bit easyer to get the trims",
+   "date_created": "2026-12-03T23:56:59.939472+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "terra-mirabilis",
+   "title": "Terra-mirabilis",
+   "authors": [
+    "shartl"
+   ],
+   "description": "Overworld reimagined: colossal mountains, huge biomes, volcanoes, sky isles and Wonders of the World.",
+   "date_created": "2026-12-03T23:33:54.526556+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "f3tweaks",
+   "title": "F3Tweaks",
+   "authors": [
+    "ItsMeLegend_"
+   ],
+   "description": "A clean and fully customizable F3 debug screen with Nether coordinate conversion and more useful features.",
+   "date_created": "2026-12-03T23:15:08.311034+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "musicme",
+   "title": "Musicme",
+   "authors": [
+    "LarresNostjer"
+   ],
+   "description": "Client side mod to configure which music tracks play and which do not.",
+   "date_created": "2026-12-03T22:39:41.168936+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "nightlight-sensor",
+   "title": "Nightlight sensor",
+   "authors": [
+    "kimonari"
+   ],
+   "description": "A block that emits a redstone signal of a specified strength during a configurable time period.",
+   "date_created": "2026-12-03T22:08:56.798719+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "keybind-presets-x_tyfighter",
+   "title": "Keybind Presets",
+   "authors": [
+    "X_TyFighter"
+   ],
+   "description": "Save your keybinds as presets and swap between them in one click, right from the Key Binds menu.",
+   "date_created": "2026-12-03T22:00:16.482406+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ffentitypainting",
+   "title": "FFEntityPainting",
+   "authors": [
+    "Fyxe"
+   ],
+   "description": "A utility mod that allows painting onto the textures of entities. Supports layering, ETF, EMF, Geckolib, and Sodium.",
+   "date_created": "2026-12-03T21:51:47.259019+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "press-coal",
+   "title": "Press Coal!",
+   "authors": [
+    "IAmKrispi"
+   ],
+   "description": "🥩 Press Meat! For Coal. Rotten Flesh, Beef Porkchop!",
+   "date_created": "2026-12-03T21:46:07.026541+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "nbt-helper",
+   "title": "NBT Helper",
+   "authors": [
+    "MisterCosmos"
+   ],
+   "description": "NBT Helper is a technical library for working with NBT and CustomData. It does not add game content.",
+   "date_created": "2026-12-03T21:32:36.193922+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "fsddfsgf-dyygamma-mod",
+   "title": "fsddfsgf Dyygamma Mod",
+   "authors": [
+    "fsddfsgf"
+   ],
+   "description": "Adds nuclear technologies and energystics",
+   "date_created": "2026-12-03T21:31:54.383142+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "placementhelper",
+   "title": "Placement Helper",
+   "authors": [
+    "Xellant"
+   ],
+   "description": "A client-side Fabric mod that helps you place directional blocks correctly with Litematica schematics. It shows a green indicator when the block will be placed correctly and a red indicator when the placement or orientation is wrong.",
+   "date_created": "2026-12-03T21:30:33.794595+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "censor-timtimoti1",
+   "title": "[CENSOR]",
+   "authors": [
+    "timtimoti1"
+   ],
+   "description": "Censors player and mob faces with a mosaic, solid color, or your own image — Bodycam style",
+   "date_created": "2026-12-03T21:29:18.235348+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cobblemon-custom-starters-creator",
+   "title": "Cobblemon Custom Starters Creator",
+   "authors": [
+    "ItsJustAmir"
+   ],
+   "description": "Take full control of Cobblemon's starter selection. Build your own starter groups with an in-game Pokédex-style editor, and let players decide whether their first partner is Normal, Shiny or Alpha. No more editing JSON by hand or restarting the server: op",
+   "date_created": "2026-12-03T20:37:25.774328+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "openpac-hordes",
+   "title": "OpenPAC Hordes",
+   "authors": [
+    "artmaster629"
+   ],
+   "description": "A Minecraft mod that adds compatibility between The Hordes and Xaero's map mods by preventing to spawn hordes in claims",
+   "date_created": "2026-12-03T19:52:48.020192+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "adventure-hour",
+   "title": "Adventure Hour!",
+   "authors": [
+    "veronicavondoom"
+   ],
+   "description": "An Adventure Time Fan Mod!",
+   "date_created": "2026-12-03T04:53:45.244026+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "op-trade-cycling",
+   "title": "Mentalitys | OP Trade Cycling",
+   "authors": [
+    "Mentality"
+   ],
+   "description": "Client-only villager trade rerolling for Minecraft 1.20.1 Fabric, designed for server operators. No server-side mod required.",
+   "date_created": "2026-12-03T04:40:42.808173+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "carpet-pg-addition",
+   "title": "carpet-pg-addition",
+   "authors": [
+    "takotika"
+   ],
+   "description": "Expansion mod based on the Carpet mod In Minecraft version 26.2 Use /player and /carpet commands in single-player hardcore survival or when cheats are not enabled",
+   "date_created": "2026-12-03T04:20:05.715376+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "image-placeholders",
+   "title": "Image Placeholders",
+   "authors": [
+    "CapiWasTaken"
+   ],
+   "description": "Turn any PNG into a %placeholder% that shows as an image in the tab list, chat, LuckPerms prefixes and anywhere text is drawn. No resource pack needed.",
+   "date_created": "2026-12-03T03:56:19.878892+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "swords-are-knives",
+   "title": "Swords are Knives!",
+   "authors": [
+    "toastydoll"
+   ],
+   "description": "Swords are Knives makes swords work as knives with Farmer's Delight!",
+   "date_created": "2026-12-03T01:44:01.966295+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "toastys-stardew-delight",
+   "title": "Toasty's Stardew Delight",
+   "authors": [
+    "toastydoll"
+   ],
+   "description": "Stardew Delight adds foods from Stardew Valley to Farmer's Delight!",
+   "date_created": "2026-12-03T01:43:52.229134+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "toastys-crops",
+   "title": "Toasty's Crops",
+   "authors": [
+    "toastydoll"
+   ],
+   "description": "Toasty's Crops adds new vanilla styled crops to the game!",
+   "date_created": "2026-12-03T01:42:45.327937+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "evenbettervoicegroups",
+   "title": "EvenBetterVoiceGroups",
+   "authors": [
+    "Kesuaheli"
+   ],
+   "description": "A mod to allow edits of existing simple voice chat groups without recreating them.",
+   "date_created": "2026-12-03T01:40:59.253636+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "useful-echo-shards",
+   "title": "Useful Echo Shards",
+   "authors": [
+    "Nova1733"
+   ],
+   "description": "Allows Echo Shards to repair any item in an anvil without increasing its repair cost.",
+   "date_created": "2026-12-03T00:53:39.914362+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "atfc-atlas",
+   "title": "ATFC Atlas (map addon/searcher)",
+   "authors": [
+    "ryseacroft"
+   ],
+   "description": "This project adds an aditional map overlay to xaeros world map in atfc an a powerful search funtions that takes the edge off the grind without spoiling too much.",
+   "date_created": "2026-12-03T00:43:12.797376+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "client-dynamic-light",
+   "title": "Client Dynamic Light",
+   "authors": [
+    "AwesomeHippo"
+   ],
+   "description": "Client-sided smooth and configurable dynamic lighting from held items, armor worn and nearby entities",
+   "date_created": "2026-12-03T00:33:47.856729+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "guilogger",
+   "title": "GuiLogger",
+   "authors": [
+    "senzdev"
+   ],
+   "description": "Clientside mod for 26.2 minecraft fabric, to log every item/nbt/tag/etc into a json file",
+   "date_created": "2026-12-03T00:16:13.952951+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "amethyst-alonydvir",
+   "title": "amethyst",
+   "authors": [
+    "witherhack6278"
+   ],
+   "description": "adds more uses to amethyst (tools and such) as well as a new crystal cave biome.",
+   "date_created": "2026-12-02T23:52:47.666411+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sherd-stories",
+   "title": "Sherd Stories",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Gives every decorated pot a title and the story of where its sherds were found.",
+   "date_created": "2026-12-02T23:44:44.608121+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "potion-alerts",
+   "title": "Potion Alerts",
+   "authors": [
+    "raincakecat"
+   ],
+   "description": "This mod adds an alert near the top of your screen of the potion and power of it when it has 3 seconds left of it if u have any reqests add cloudscope on discord also you can do /potionalerts toggle for an instant switch on the mod",
+   "date_created": "2026-12-02T23:36:58.411320+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "better-blacksmith-loot",
+   "title": "Better Blacksmith Loot",
+   "authors": [
+    "justanotheuser"
+   ],
+   "description": "This mod changes loot chances of blacksmiths",
+   "date_created": "2026-12-02T23:10:27.758405+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "dh-players-entities",
+   "title": "DH Players & Entities",
+   "authors": [
+    "rtxlukeval"
+   ],
+   "description": "Allows players and entities to be rendered further from the render distance at full quality thanks to Distant Horizon",
+   "date_created": "2026-12-02T23:10:14.613999+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "jahus-ilookat",
+   "title": "I Look At",
+   "authors": [
+    "Jahus"
+   ],
+   "description": "Broadcast what you are looking at to all players with /ilookat",
+   "date_created": "2026-12-02T23:05:36.550398+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "baby-seals",
+   "title": "Baby Seals",
+   "authors": [
+    "LovesSeals"
+   ],
+   "description": "This mod adds Vanilla-style baby harp seals to Minecraft.",
+   "date_created": "2026-12-02T22:53:41.692594+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "f3-fix",
+   "title": "F3 Fix",
+   "authors": [
+    "Skaffy"
+   ],
+   "description": "F3 toggles like hitboxes and chunk borders stay on after closing the debug screen, F3 lines keep a fixed layout you can edit with F3+F6, extra F3 shortcuts, and no telemetry.",
+   "date_created": "2026-12-02T22:51:29.588878+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "me-selector",
+   "title": "@me Selector",
+   "authors": [
+    "Movies22"
+   ],
+   "description": "Adds an @me selector to minecraft (always showing up as the first argument before @a)",
+   "date_created": "2026-12-02T22:48:41.598302+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "storm-survival-backpack-slot-death-drop",
+   "title": "Storm Survival Backpack Slot Death Drop",
+   "authors": [
+    "Mentality"
+   ],
+   "description": "Restores native Traveler's Backpack death placement for backpacks equipped in the Trinkets back slot on Minecraft 1.20.1.",
+   "date_created": "2026-12-02T22:44:02.957147+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cookeryengineering",
+   "title": "CookeryEngineering",
+   "authors": [
+    "H1daI"
+   ],
+   "description": "A compatibility mod between KaleidoscopeCookery and Immersive Engineering as well as some new multiblock machines!",
+   "date_created": "2026-12-02T22:43:17.274308+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "myths-and-titans",
+   "title": "Myths and Titans",
+   "authors": [
+    "miduscraft"
+   ],
+   "description": "This project adds new weapons, enemies, mobs and more inspired by the greek bronze age",
+   "date_created": "2026-12-02T22:26:10.748190+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "adapter-of-milk-inc-mods",
+   "title": "adapter of milk inc mods",
+   "authors": [
+    "Moloko"
+   ],
+   "description": "Connects the Seasons and Body Temperature Fabric mods so each season gradually affects players' body temperature.",
+   "date_created": "2026-12-02T21:55:17.545663+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "manaitarm",
+   "title": "ManaitaRM",
+   "authors": [
+    "miziame3"
+   ],
+   "description": "You will gain overwhelming power.",
+   "date_created": "2026-12-02T21:47:20.888574+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ai-agent-connecter",
+   "title": "AI agent connecter",
+   "authors": [
+    "KILLA_333"
+   ],
+   "description": "Ya can add the AI agent ztraight into Minecraft (without an API — if ya model'z local, but that ain't a problem).",
+   "date_created": "2026-12-02T20:44:36.942608+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "elemental-familiars",
+   "title": "Elemental Familiars",
+   "authors": [
+    "marmuez2001"
+   ],
+   "description": "Awaken fire, water, wind and earth elementals with a ritual, store them in a gauntlet and summon them in any order. Find hidden recipe pages in structure chests, and get ready for whatever sleeps in the dark.",
+   "date_created": "2026-12-02T20:41:25.585422+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "slugtoy",
+   "title": "SlugToy",
+   "authors": [
+    "redx37"
+   ],
+   "description": "An addon for Legends of Slugterra that adds placeable Slug Toys slugs play with to gain trust.",
+   "date_created": "2026-12-02T20:39:16.219709+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "timeshifter",
+   "title": "Time Shift",
+   "authors": [
+    "Hearts"
+   ],
+   "description": "This project allows you to quickly view the last minute of gameplay of your session with a single button.",
+   "date_created": "2026-12-02T20:31:22.366953+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "monsters-and-metals",
+   "title": "Monsters & Metals",
+   "authors": [
+    "MysticPoodleLexi"
+   ],
+   "description": "A Minecraft mod that adds many new metals as well as a new dimension with 20+ new mobs with custom weapons that change how you play the game.",
+   "date_created": "2026-12-02T20:29:13.470179+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "notab",
+   "title": "NoTab",
+   "authors": [
+    "galyaaf"
+   ],
+   "description": "Well, the mod simply deletes the list of players (TAB).",
+   "date_created": "2026-12-02T20:24:02.595972+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "serverdock",
+   "title": "Server Dock",
+   "authors": [
+    "Hearts"
+   ],
+   "description": "This mod allows you to leave a server while your player stays inside of the server, useful for AFKing farms, etc.",
+   "date_created": "2026-12-02T20:22:55.468156+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "raid-aftermath",
+   "title": "Raid Aftermath",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Villagers repair the damage a raid or an explosion left in the village.",
+   "date_created": "2026-12-02T19:40:56.155690+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "occupied-villages",
+   "title": "Occupied Villages",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Some new villages spawn already occupied by an illager garrison you can liberate.",
+   "date_created": "2026-12-02T19:40:27.267710+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "illager-scouts",
+   "title": "Illager Scouts",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "A pillager scout watches your village and warns you two days before a patrol arrives.",
+   "date_created": "2026-12-02T19:39:59.206023+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "golem-patrol",
+   "title": "Golem Patrol",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Gives iron golems a village routine instead of aimless wandering.",
+   "date_created": "2026-12-02T19:37:08.778091+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ghost-crews",
+   "title": "Ghost Crews",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Gives every shipwreck a name and a crew of drowned that guard it until it is looted clean.",
+   "date_created": "2026-12-02T19:36:41.381272+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "bonded-pairs",
+   "title": "Bonded Pairs",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Binds two mobs from the same spawn group into a pair that shares damage and avenges each other.",
+   "date_created": "2026-12-02T19:35:37.532225+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mining-robot",
+   "title": "Mining Robot",
+   "authors": [
+    "AlexsGameDev"
+   ],
+   "description": "This Project Adds A Robot That Automatically Mines For You",
+   "date_created": "2026-12-02T19:26:13.257338+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "wayfarers-landmarks",
+   "title": "Wayfarer's Landmarks",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Shows a title and helpful icons when you enter a structure.",
+   "date_created": "2026-12-02T19:20:50.903450+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "zombie-sieges",
+   "title": "Zombie Sieges",
+   "authors": [
+    "LithiumPlus"
+   ],
+   "description": "Turns a vanilla zombie siege into a real event, with a ringing bell, a boss bar and two waves of zombies.",
+   "date_created": "2026-12-02T18:53:07.299857+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "biterate",
+   "title": "BiteRate",
+   "authors": [
+    "Nurrr"
+   ],
+   "description": "vereating slows you down! Manage your daily diet to eat faster and gain regeneration bonuses.",
+   "date_created": "2026-12-02T18:28:04.977596+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "custom-seed-filter",
+   "title": "Custom Seed Filter",
+   "authors": [
+    "123happily123"
+   ],
+   "description": "Lets you set a custom list of seeds that will be randomly chosen from on world creation",
+   "date_created": "2026-12-02T04:05:41.682235+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "compound_magic",
+   "title": "Compound Magic",
+   "authors": [
+    "DieUntilDDL"
+   ],
+   "description": "This mod adds some interesting magic extensions",
+   "date_created": "2026-12-02T04:02:04.714756+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "eternally-bound-create-compatmore-features",
+   "title": "Eternally bound create compat+more features",
+   "authors": [
+    "aggrev06"
+   ],
+   "description": "adds self leashing and create deployer compatibility",
+   "date_created": "2026-12-02T02:00:53.265785+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sefilterhopper",
+   "title": "SeFilterhopper",
+   "authors": [
+    "nekosefi3"
+   ],
+   "description": "エンチャント本やポーションも仕分けられ光源にもなる10枠のフィルターを備えたFabric用ホッパーMOD。 A Fabric hopper mod with a 10-slot filter that sorts enchanted books and potions and also provides light.",
+   "date_created": "2026-12-02T01:28:46.819329+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "lapis-sword",
+   "title": "Lapis sword",
+   "authors": [
+    "Deamon_06"
+   ],
+   "description": "Lapis SwordThe Lapis Sword is a powerful combat weapon forged using Lapis Lazuli Ingots and a Breeze Rod. It delivers immediate effectiveness in battle with built-in bonuses and experience utility.🗡️ Features & MechanicsInfused Weapon: Generates directly",
+   "date_created": "2026-12-02T01:24:56.917524+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "progressive-velocity",
+   "title": "Progressive Velocity",
+   "authors": [
+    "EnVyOnMyMind"
+   ],
+   "description": "ProgressiveVelocity connects modded Minecraft clients to a shared vanilla hub through Velocity, applying compatibility protections while players visit the hub.",
+   "date_created": "2026-12-02T01:24:04.512354+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "more-terracotta",
+   "title": "More Terracotta",
+   "authors": [
+    "Linkered"
+   ],
+   "description": "Stairs and slabs for plain terracotta and all 16 dyed colors, using only vanilla textures.",
+   "date_created": "2026-12-02T00:58:37.867850+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "qualify-foods-mf-edition",
+   "title": "Qualify Foods MasterCraft Edition",
+   "authors": [
+    "AlgorithMagic"
+   ],
+   "description": "Quality Foods with edits made to run smoothly on the MasterCraft modpack. All credit goes to the orignal author - Cadentem.",
+   "date_created": "2026-12-02T00:49:37.909181+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "enchant-reroll",
+   "title": "Enchant Reroll",
+   "authors": [
+    "MaybeLIght"
+   ],
+   "description": "Adds a Reroll button to the enchanting table that reshuffles all three enchantment options. Free by default, with an optional XP cost you can turn on in the config.",
+   "date_created": "2026-12-02T00:46:05.759002+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "air-tactical-arsenal-warzone",
+   "title": "Air Tactical Arsenal - WarZone",
+   "authors": [
+    "lilDorito"
+   ],
+   "description": "Unofficial milsim fork of Air Tactical Arsenal by Synarsis: Shahed, Orlan, Iskander, radar and sirens, with SuperbWarfare / AshVehicles support. Non-commercial.",
+   "date_created": "2026-12-02T00:24:09.531413+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "keybind-priority",
+   "title": "Keybind Priority",
+   "authors": [
+    "Comethri"
+   ],
+   "description": "Manage conflicting Minecraft keybinds by choosing which action gets priority. Simple, lightweight, and client-side only.",
+   "date_created": "2026-12-01T23:30:32.266780+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "create-redstone-computer",
+   "title": "Create: Redstone Computer",
+   "authors": [
+    "Eumel007"
+   ],
+   "description": "This Project adds a new block: The Redstone Computer, allowing you to easily configure all the logic in just one block using a Node-Style interface!",
+   "date_created": "2026-12-01T23:28:59.227559+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "xp-ore",
+   "title": "XP Ore",
+   "authors": [
+    "Galaxy_Noxus"
+   ],
+   "description": "Adds the Experience Ore, a block that releases experience points when mined. Affected by Fortune Enchantment.",
+   "date_created": "2026-12-01T22:13:36.379027+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sscl",
+   "title": "[SSCL] Smile's Simple Config Library",
+   "authors": [
+    "SmileLulz"
+   ],
+   "description": "📚 A simple toml config library for my mods",
+   "date_created": "2026-12-01T22:11:41.040081+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "ascetic",
+   "title": "Ascetic",
+   "authors": [
+    "Vazkii"
+   ],
+   "description": "Modular Vanilla-Minus features for a simpler gameplay experience.",
+   "date_created": "2026-12-01T20:41:54.469081+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mana-and-artifice-more-structures",
+   "title": "Mana and Artifice - More Structures",
+   "authors": [
+    "mattyd1977"
+   ],
+   "description": "Adds more MnA structures to the game. Currently there are 33 structures and council, undead and fey villages. Some of these structures are added to existing MnA structure pools, making the normal MnA structures common.",
+   "date_created": "2026-12-01T20:16:48.016551+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "reisenmatica",
+   "title": "ReisenMatica",
+   "authors": [
+    "Hhh_sni88839"
+   ],
+   "description": "Schematic mod for Beta 1.7.3(Babric), basically just copying and loading schems like projection on point for better building(if you have bad memory like me)",
+   "date_created": "2026-12-01T20:12:22.425718+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "flying-carpet",
+   "title": "Flying Carpet",
+   "authors": [
+    "darkstarworks"
+   ],
+   "description": "Turn Cushions into Flying Carpets",
+   "date_created": "2026-12-01T20:11:40.856645+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "sky-village-islands",
+   "title": "Sky Village - Islands",
+   "authors": [
+    "mattyd1977"
+   ],
+   "description": "A new take on sky villages - Village generation in the sky with houses and structures dynamically generated on islands connected by bridges.",
+   "date_created": "2026-12-01T20:02:40.378220+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mind-arrow",
+   "title": "Mind Arrow",
+   "authors": [
+    "w1tchcore"
+   ],
+   "description": "Take mental control of creatures using psychic arrows. Possess mobs, control their movement, utilize their unique abilities, and see through their eyes.",
+   "date_created": "2026-12-01T19:52:32.724058+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "dragonscorpse",
+   "title": "Dragon's Corpse",
+   "authors": [
+    "ikarus_0"
+   ],
+   "description": "Makes the dragon fight worth it with new armor, tools, and special items!",
+   "date_created": "2026-12-01T18:02:27.377707+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "alandlan-core",
+   "title": "Alandlan Core",
+   "authors": [
+    "Aland_"
+   ],
+   "description": "A shared framework library powering Alandlan's mod ecosystem.",
+   "date_created": "2026-12-01T17:45:19.780494+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "durability-alert-hasan.yavuz654321",
+   "title": "Durability Alert",
+   "authors": [
+    "hasan.yavuz654321"
+   ],
+   "description": "Never break your tools by accident again! Get a clear warning icon when durability drops to 15% or below.",
+   "date_created": "2026-12-01T17:44:45.140107+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "contryballs-mod",
+   "title": "Contryballs mod",
+   "authors": [
+    "Kapibarowy24"
+   ],
+   "description": "A mod that adds Countryballs to Minecraft as mobs.",
+   "date_created": "2026-12-01T17:33:38.942408+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "styhidden",
+   "title": "Styhidden",
+   "authors": [
+    "styonly"
+   ],
+   "description": "A lightweight client-side Fabric mod that lets you hide specific mods from the ModMenu list, F3 debug screen, and client logs.",
+   "date_created": "2026-12-01T17:32:28.295361+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "opengl-error-log-prevent",
+   "title": "OpenGL Error log prevent",
+   "authors": [
+    "MINGYUNTIANS"
+   ],
+   "description": "Blocked a large number of repeated OpenGL errors that may occur in each version log from 1.13.2 to 26.3, equivalent to preventing MC-148346 from flooding the screen log",
+   "date_created": "2026-12-01T15:45:18.670865+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "right-click-to-close-menu",
+   "title": "Right click to close menu",
+   "authors": [
+    "theoneand332"
+   ],
+   "description": "Closes the current menu on right-click. Doesn't when you are carrying or pointing at an item.",
+   "date_created": "2026-12-01T15:17:45.379011+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "rummage",
+   "title": "Rummage",
+   "authors": [
+    "JonnyP0g"
+   ],
+   "description": "a server/client side fabric mod that searches loaded chunks for storage container data which can be searched through by opening a menu.",
+   "date_created": "2026-12-01T15:15:42.184098+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "create-kinetic-grip",
+   "title": "KineticGrip",
+   "authors": [
+    "mumu17"
+   ],
+   "description": "A Mod That Adds a Useful Handle.",
+   "date_created": "2026-12-01T15:04:27.568609+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "hotbar-rebinder",
+   "title": "Hotbar Rebinder",
+   "authors": [
+    "tfourj"
+   ],
+   "description": "1.8.9 Forge mod that adds ability to add another set of keybinds for hotbar slots",
+   "date_created": "2026-12-01T15:02:03.585114+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "create-aeronautics-copycat-wing",
+   "title": "Create Aeronautics: Copycat Wing",
+   "authors": [
+    "mumu17"
+   ],
+   "description": "Added support for Copycats+ blocks as wing parts in Create Aeronautics.",
+   "date_created": "2026-12-01T14:55:11.644383+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "mod-list-packet-disabler",
+   "title": "Mod List Packet Disabler",
+   "authors": [
+    "DZultra"
+   ],
+   "description": "A lightweight Minecraft Fabric Client Mod that lets you toggle whether the newer mod list packet is sent to servers and allows you to modify its contents.",
+   "date_created": "2026-12-01T14:54:07.845029+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "cobblemon-size-cookies",
+   "title": "Cobblemon Size Cookies",
+   "authors": [
+    "Manikobunneh"
+   ],
+   "description": "This Mod adds Size-Changing cookies to Cobblemon, which can be fed to your pokemon to make them bigger!",
+   "date_created": "2026-12-01T14:53:21.141484+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "biotonnen-dumper",
+   "title": "Biotonnen-Dumper",
+   "authors": [
+    "Jo_L_123"
+   ],
+   "description": "A lightweight developer utility to instantly dump any focused entity's texture directly from the game's memory into a dedicated folder.",
+   "date_created": "2026-12-01T14:52:49.025345+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "pigcannonfix",
+   "title": "Pig Cannon Fix",
+   "authors": [
+    "Selestor"
+   ],
+   "description": "Reintroduces pig cannons by reverting entity changes made in 26.3-snapshot-10",
+   "date_created": "2026-12-01T14:43:25.781419+00:00"
+  },
+  {
+   "source": "modrinth",
+   "slug": "water-breathing-anata-no-boken-cursed-fate-addon",
+   "title": "Water Breathing (Anata no Boken) Cursed Fate Addon",
+   "authors": [
+    "VoidCrawler"
+   ],
+   "description": "This mod adds a custom technique to the Jujutsu Kaisen: Cursed Fate Mod, Inspired from another mod named Demon Slayer: Anata no Boken",
+   "date_created": "2026-12-01T14:38:57.519231+00:00"
+  },
+  {
+   "source": "curseforge",
+   "slug": "advanced-hotbars",
+   "title": "Advanced Hotbars",
+   "authors": [
+    "wiliantv"
+   ],
+   "description": "Curios-compatible virtual hotbar expansion with Tier 1-4 & Auto-Switch Hotbars, middle-click pick, and hold-to-show HUD.",
+   "date_created": "2026-12-05T08:42:11.263Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ailments-and-remedies",
+   "title": "Ailments and Remedies",
+   "authors": [
+    "Eldweave"
+   ],
+   "description": "Ailments and Remedies is a Fabric mod for Minecraft 26.3 that transforms health, survival, and healing into a living, world-driven medical system.",
+   "date_created": "2026-12-05T08:42:07.903Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "veylith-research-outpost",
+   "title": "Veylith Research Outpost",
+   "authors": [
+    "SkyArchitec"
+   ],
+   "description": "This datapack adds a unique structure belonging to the Veylith Scientists, bringing their distinctive style to your Minecraft world! Compatibility: versions 1.20 through 26.3",
+   "date_created": "2026-12-05T08:42:05.457Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "classic-squid-spawning",
+   "title": "Classic Squid Spawning",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Restores classic squid spawning in inland lakes and freshwater biomes, inspired by Minecraft 1.12.2.",
+   "date_created": "2026-12-05T08:42:02.47Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mtr-ai-passengers-mod",
+   "title": "MTR AI Passengers Mod",
+   "authors": [
+    "lucca_userminecraft"
+   ],
+   "description": "Brings Minecraft Transit Railway stations to life with AI-powered passengers that navigate stations, use lifts and escalators, travel between destinations, and board trains.",
+   "date_created": "2026-12-05T08:41:59.643Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "shawarma-legend",
+   "title": "Shawarma Legend",
+   "authors": [
+    "bay4lly"
+   ],
+   "description": "Run your own shawarma shop in Minecraft 1.20.1 (Fabric & Forge)! Carve sizzling spits, build custom wraps with sauces & fries, toast on the grill, serve cold drinks, and enjoy Freeplay RP or Shift Mode with an Auto Shop Builder & 17 upgrades!",
+   "date_created": "2026-12-05T08:41:56.213Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-mass-control",
+   "title": "Create: Mass Control",
+   "authors": [
+    "Temechka20xx"
+   ],
+   "description": "Sensible block masses for Create Aeronautics addons, editable in game.",
+   "date_created": "2026-12-05T08:41:53.327Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sbw-remoove-recipe-car",
+   "title": "[SBW] Remoove recipe car",
+   "authors": [
+    "Mozork"
+   ],
+   "description": "Removes the assembling recipes of Superb Warfare vehicles. Vehicles from addons are detected automatically.",
+   "date_created": "2026-12-05T08:41:43.697Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "moths-falling-stars",
+   "title": "Moth's Falling Stars",
+   "authors": [
+    "MothOfClouds"
+   ],
+   "description": "Falling stars to spice up your adventures, made with modpacks in mind!",
+   "date_created": "2026-12-05T08:41:33.927Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dynamic-combat",
+   "title": "Dynamic Combat",
+   "authors": [
+    "DevZain"
+   ],
+   "description": "A mod which changes the combat system to be more dynamic, especially for PVP.",
+   "date_created": "2026-12-05T08:41:24.597Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "flatlined-xp",
+   "title": "Flatlined XP",
+   "authors": [
+    "GMD_Bestboi"
+   ],
+   "description": "Changes the XP bar so each level requires the same amount of XP to increase.",
+   "date_created": "2026-12-05T08:40:49.633Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "better-mob-spawners",
+   "title": "better mob spawners",
+   "authors": [
+    "Mr_cheese756"
+   ],
+   "description": "Now you can make survival friendly spawners with mobs.",
+   "date_created": "2026-12-05T08:40:45.223Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mariuss-structure-compass",
+   "title": "Marius's Structure Compass",
+   "authors": [
+    "marius_xzy"
+   ],
+   "description": "Craft a compass that guides you to naturally generated structures.",
+   "date_created": "2026-12-05T08:40:41.24Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "shield-brace-brace-for-impact",
+   "title": "Shield Brace - Brace for impact!",
+   "authors": [
+    "Ignitium_Modpacks"
+   ],
+   "description": "A simple mod that allows you to stop fall damage entirely with your shield!",
+   "date_created": "2026-12-05T08:40:37.697Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "throwing-disk-most-featured",
+   "title": "Throwing Disk (most featured)",
+   "authors": [
+    "RED_BUNNY0"
+   ],
+   "description": "This mod add new announced Throwing disc in your game",
+   "date_created": "2026-12-05T08:40:23.553Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pocket-grimoire",
+   "title": "Pocket Grimoire",
+   "authors": [
+    "user_7axqs7rrj865d36n"
+   ],
+   "description": "Adds 33 utility spells to Iron’s Spells ’n Spellbooks, including Elytra boosts, portable crafting, ore detection, and magical waypoints",
+   "date_created": "2026-12-05T08:40:15.227Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "holostorage",
+   "title": "HoloStorage",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "Futuristic 3D Holographic Wireless Storage & Crafting Terminal! Unify all your chests into one searchable GUI with built-in 3x3 crafting, wireless chest nodes & handheld Holo-Tablet — zero dependencies!",
+   "date_created": "2026-12-05T08:39:16.477Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tensura-save-persistence-fix",
+   "title": "Tensura Save Persistence Fix",
+   "authors": [
+    "Itz_Meyer"
+   ],
+   "description": "Experimental NeoForge addon that supplements ManasCore player-data saving and loading for Tensura. Back up your world; persistence fixes are not yet fully validated.",
+   "date_created": "2026-12-05T08:39:11.447Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "kitsort",
+   "title": "KitSort",
+   "authors": [
+    "john_55"
+   ],
+   "description": "Sorts your kit onto the slots you chose.",
+   "date_created": "2026-12-05T08:39:08.567Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pocket-industry",
+   "title": "Pocket Industry",
+   "authors": [
+    "CalmingStorm"
+   ],
+   "description": "Build four reactors, from the 5 × 5 × 5 Pinch to the 35-block-wide Crown, store billions of FE, and grow a Workshop behind one hatch as your power grows.",
+   "date_created": "2026-12-05T08:38:55.203Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sbw-remoove-recipe-ammo",
+   "title": "[SBW] Remoove Recipe Ammo",
+   "authors": [
+    "Mozork"
+   ],
+   "description": "Removes the crafting recipes of Superb Warfare ammunition: weapon ammo, but also vehicle ammo (shells, machine-gun ammo, rockets, missiles, bombs...). Ammunition from addons is detected automatically.",
+   "date_created": "2026-12-05T08:38:52.613Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "bruhhbox-client",
+   "title": "BruhhBox Client",
+   "authors": [
+    "aestring",
+    "pepartugow"
+   ],
+   "description": "A client for BruhhBox.eu which adds QoL features",
+   "date_created": "2026-12-05T08:38:46.39Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tonis-battle-towers",
+   "title": "TONI's Battle Towers: Spawners, Loot & the Warlord",
+   "authors": [
+    "Froidd_"
+   ],
+   "description": "Battle towers rise across the overworld: climb a spiral stair floor by floor past spawners and loot to the warlord's hall, or dig into a sunken one.",
+   "date_created": "2026-12-05T08:38:36.593Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "kageborne-settlements",
+   "title": "Kageborne: Settlements",
+   "authors": [
+    "masterblasters"
+   ],
+   "description": "Living ninja villages for Kageborne: villagers with jobs, families and memories, mayors and towns to run, plus diplomacy, spying, crime and war between the hidden villages.",
+   "date_created": "2026-12-05T08:38:28.517Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "knowledge-barn-part-of-knowledge-countryside",
+   "title": "Knowledge Barn (Part of Knowledge Countryside Structures)",
+   "authors": [
+    "WorldBeAmazed"
+   ],
+   "description": "🐄 A red barn with a fenced pen, cows, sheep and a chicken, now and then on your plains, meadows and forests.",
+   "date_created": "2026-12-05T08:38:19.76Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "advanced-camping",
+   "title": "Advanced Camping",
+   "authors": [
+    "SiEmoli"
+   ],
+   "description": "Animated tents, camp furniture, cooking, storage and lanterns for offline singleplayer journeys.",
+   "date_created": "2026-12-05T08:36:50.423Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cartable-command-block",
+   "title": "cartable command block",
+   "authors": [
+    "The_wither_storm_fan"
+   ],
+   "description": "Adds crafting recipes for all three vanilla command blocks and a custom Minecraft: Story Mode Command Block.",
+   "date_created": "2026-12-05T08:36:37.75Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "campclient-1-2",
+   "title": "CampClient 1 & 2",
+   "authors": [
+    "Campeonsote01"
+   ],
+   "description": "CampClient is a lightweight Minecraft client-side mod featuring useful gameplay tools, including an FPS counter, screenshot functionality, and coordinate display. Designed to provide a simple and comfortable Minecraft experience.",
+   "date_created": "2026-12-05T08:36:34.897Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "femverity-autovoice-discord-vad",
+   "title": "FemVerity AutoVoice (Discord VAD)",
+   "authors": [
+    "lucasgamer469"
+   ],
+   "description": "Hands-free Discord-style voice activation (VAD) and fast STT add-on for FemVerity.",
+   "date_created": "2026-12-05T08:36:25.843Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "hephaestus-enchantments",
+   "title": "Hephaestus Enchantments",
+   "authors": [
+    "Bartiri"
+   ],
+   "description": "adds more combat realated enchantments to the game",
+   "date_created": "2026-12-05T08:36:22.14Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jaredadulto-s-armory",
+   "title": "Jaredadulto s armory",
+   "authors": [
+    "Jaredadulto"
+   ],
+   "description": "Cobblestone armor, wooden armor in 12 wood types and rare chainmail tools dropped only by hostile mobs. Vanilla style.",
+   "date_created": "2026-12-05T08:36:17.887Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "doc-ocks-arms",
+   "title": "Doc Ock's Arms",
+   "authors": [
+    "AnAutisticTrail"
+   ],
+   "description": "Wear Doc Ock's four mechanical arms.",
+   "date_created": "2026-12-05T08:34:39.183Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tint",
+   "title": "Tint",
+   "authors": [
+    "runel6857"
+   ],
+   "description": "Coloured light for vanilla Minecraft: torches, lava, glass and mobs tint their surroundings. Client-side, works with Sodium, Iris and shader packs.",
+   "date_created": "2026-12-05T08:34:36.473Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "smallville-bosses-and-weapons",
+   "title": "Smallville - bosses and weapons",
+   "authors": [
+    "clarkkent21"
+   ],
+   "description": "This is a mod that is comepletely based on smallville tv series, with clark kent , boss fights and much more",
+   "date_created": "2026-12-05T08:33:59.927Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sorting-pipes",
+   "title": "Sorting Pipes",
+   "authors": [
+    "FlakFall"
+   ],
+   "description": "Craftable copper pipes to move items, automate crafting, collection, and storage.",
+   "date_created": "2026-12-05T08:33:46.473Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dusk-circuit-cable-anchors",
+   "title": "Dusk Circuit Cable Anchors",
+   "authors": [
+    "Elinand"
+   ],
+   "description": "Attach Applied Energistics 2 cable anchors to pipes and cables from eight tech mod families.",
+   "date_created": "2026-12-05T08:33:42.713Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "easy-elytra-1-20-1",
+   "title": "easy_elytra",
+   "authors": [
+    "Cod_Ex"
+   ],
+   "description": "Adds a balanced survival crafting recipe for the Elytra using end-game materials like diamond and netherite.",
+   "date_created": "2026-12-05T08:33:38.537Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "easyvibranium",
+   "title": "EasyVibranium",
+   "authors": [
+    "VIP_Pechenka"
+   ],
+   "description": "A simple tweak mod that adds a crafting recipe for Vibranium.",
+   "date_created": "2026-12-05T08:33:21.783Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "thaumic-fracture",
+   "title": "Thaumic Fracture",
+   "authors": [
+    "IcarussOne",
+    "invadermonky"
+   ],
+   "description": "Thaumcraft 6 endgame mining dimension that requires Thaumic Augmentation.",
+   "date_created": "2026-12-05T08:33:17.73Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jojo-stands",
+   "title": "JoJo Stands",
+   "authors": [
+    "Mercilith"
+   ],
+   "description": "Unlock and master three Stands with unique combat, restoration, and scouting abilities.",
+   "date_created": "2026-12-05T08:33:13.543Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "gourmet-delight",
+   "title": "Gourmet Delight",
+   "authors": [
+    "daki_ru"
+   ],
+   "description": "A Farmer's Delight addon introducing 25 cold dishes, gourmet appetizers, fresh salads, and vegetable oil through simple, vanilla-friendly recipes.",
+   "date_created": "2026-12-05T08:33:03.247Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "domain-manifestation-a-iron-spells-and-spellbook",
+   "title": "Domain manifestation, a iron spells and spellbook addon",
+   "authors": [
+    "BdotCdot"
+   ],
+   "description": "Addon for Iron's Spells adding domain expansion mechanics Unlock, craft & bind spells to domains Counterplay: Domain clashes, Simple Domain, or Null-Mana Shackles Boundless Spell Book for endless upgrades",
+   "date_created": "2026-12-05T08:32:58.943Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pocket-guns-extreme-by-ripdev-yt",
+   "title": "Pocket Guns Extreme(By Ripdev_yt)",
+   "authors": [
+    "Ripdev_yt"
+   ],
+   "description": "A Minecraft 26.3 Fabric mod featuring 30+ weapons, custom sounds and reload animations, explosives, special ammo, military armor, automatic turrets, airstrikes, supply drops, and combat gadgets.",
+   "date_created": "2026-12-05T08:32:53.227Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "moduifixes-sb4",
+   "title": "ModUiFixes-SB4",
+   "authors": [
+    "_StrawberrySushi"
+   ],
+   "description": "Makes hardcoded English UI text in RFTools, XNet, Custom Machinery and Refined Types translatable, and fixes a few tooltip and JEI display issues. Made for StoneBlock4",
+   "date_created": "2026-12-05T08:32:49.677Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "the-beyond-c2me-compat",
+   "title": "The Beyond C2ME Compat",
+   "authors": [
+    "7Focus"
+   ],
+   "description": "NeoForge 1.21.1 compat mod: stops The Beyond's rising blocks from loading chunks synchronously, which clashes with C2ME",
+   "date_created": "2026-12-05T08:32:46.21Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "survival-helper-drones",
+   "title": "Survival Helper Drones",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "5 adorable 3D autonomous survival helper drones (Torch & Ore-Sonar, Crop Harvester, Chest-to-Chest Courier, Loot & XP Collector, Laser Sentry) with Charging Docks & zero dependencies!",
+   "date_created": "2026-12-05T08:32:39.497Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-cargo-control",
+   "title": "Create: Cargo Control",
+   "authors": [
+    "tomxsio"
+   ],
+   "description": "Expand your factory's logistics with smarter automation, advanced processing, and new machinery built for Create.",
+   "date_created": "2026-12-05T08:31:51.02Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ghostbys-blockle",
+   "title": "Ghostbys Blockle",
+   "authors": [
+    "GhostbyTMG"
+   ],
+   "description": "Wordle inside Minecraft. Guess the block, item, mob, biome, YouTuber or player slang word in six tries.",
+   "date_created": "2026-12-05T08:31:47.847Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "rgc-headlamp",
+   "title": "RGC Headlamp",
+   "authors": [
+    "Honor_RGC"
+   ],
+   "description": "Light your way with a craftable, wearable headlamp that keeps your hands free while mining, building, and exploring.",
+   "date_created": "2026-12-05T08:31:44.003Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "maftiy-visuals",
+   "title": "Maftiy Visuals",
+   "authors": [
+    "exsiting11"
+   ],
+   "description": "A sleek, customizable PvP and visual enhancement mod for Minecraft featuring World Tweaks, Target ESP, Hitbox Customizer, and team protection.",
+   "date_created": "2026-12-05T08:31:38.08Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "botwright",
+   "title": "Botwright",
+   "authors": [
+    "HooDoo_13"
+   ],
+   "description": "Build robots on a visible assembly line and put them to work on farms, mines, forests and more.",
+   "date_created": "2026-12-05T08:31:35.417Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "item-meta-copier-imc",
+   "title": "Item Meta Copier (IMC)",
+   "authors": [
+    "Worstek"
+   ],
+   "description": "Copy item names, lore, and IDs with full RGB color support at the press of a single key!",
+   "date_created": "2026-12-05T08:31:32.543Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "vanilla-elements-decor",
+   "title": "Vanilla Elements Decor",
+   "authors": [
+    "CATsightGK"
+   ],
+   "description": "Vanilla Elements Decor adds decorative blocks that fit into vanilla Minecraft builds. Use painted white bricks for walls and trim, patterned planks for floors and interiors, and lectern railings for balconies, walkways, and stair landings.",
+   "date_created": "2026-12-05T08:31:26.317Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jaredadultos-graves",
+   "title": "Jaredadulto's Graves",
+   "authors": [
+    "Jaredadulto"
+   ],
+   "description": "When you die, a grave with your head keeps all your items, armor, trinkets and XP.",
+   "date_created": "2026-12-05T08:30:29.043Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tonis-base-utils",
+   "title": "TONI's Base Utils",
+   "authors": [
+    "Toni_Carter"
+   ],
+   "description": "Safes, code and scanner chests, a bank vault, code and fingerprint doors, keypads, motion sensors, laser tripwires and sirens to keep intruders out of your base.",
+   "date_created": "2026-12-05T08:30:26.077Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "industrial-ultimate",
+   "title": "Industrial Ultimate",
+   "authors": [
+    "Bie_Animatiom"
+   ],
+   "description": "Industrial energy (EU) inspired by IndustrialCraft 2 for NeoForge, Fabric and Forge: cables, transformers, machines, generators, a nuclear reactor, nukes, radiation, jetpacks, nano/quantum armor and laser tools.",
+   "date_created": "2026-12-05T08:30:22.897Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "camol-gimbal",
+   "title": "Camol Gimbal",
+   "authors": [
+    "Plotinium"
+   ],
+   "description": "A tool that turns and reshapes Camol camouflages.",
+   "date_created": "2026-12-05T08:30:17.083Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "unendables",
+   "title": "Unendables",
+   "authors": [
+    "maartens2002"
+   ],
+   "description": "Infinite resources, powerful modules, and reusable utilities designed to reduce repetitive tasks without breaking progression.",
+   "date_created": "2026-12-05T08:30:13.797Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cliffhanger-hooks",
+   "title": "Cliffhanger Hooks",
+   "authors": [
+    "mr_star1"
+   ],
+   "description": "Shoot a hook into any wall or ceiling and get pulled to it: swing across canyons, climb cliffs, hang from ceilings. A normal hook and a long-range Ender hook.",
+   "date_created": "2026-12-05T08:30:11.107Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "diy-lib",
+   "title": "DIY Lib",
+   "authors": [
+    "mermagudyan"
+   ],
+   "description": "The mermagudyan library for user interfaces, rendering, and background tasks in Minecraft mods",
+   "date_created": "2026-12-05T08:29:55.137Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "keybind-hub",
+   "title": "Keybind Hub",
+   "authors": [
+    "mr_star1"
+   ],
+   "description": "Every key of every mod in one clean screen: grouped by mod, conflicts in red, and rebinding in two clicks.",
+   "date_created": "2026-12-05T08:29:50.067Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pehkui-pitch-shift-for-simple-voice-chat",
+   "title": "Pehkui Pitch Shift for Simple Voice Chat",
+   "authors": [
+    "Never_Update"
+   ],
+   "description": "Pitch-shifts the Simple Voice Chat audio of players resized with Pehkui. Works purely serverside.",
+   "date_created": "2026-12-05T08:29:47.117Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sewing-leatherworking",
+   "title": "Improved Backpack: Sewing & Leatherworking",
+   "authors": [
+    "KpSs111"
+   ],
+   "description": "An add-on for the \"Improved Backpacks\" mod that changes how upgrades work and how leather is obtained.",
+   "date_created": "2026-12-05T08:29:44.17Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "despawnings-neo",
+   "title": "Despawnings Neo",
+   "authors": [
+    "avectus_l"
+   ],
+   "description": "A neoforge 1.21.1 port of Misanthropy's Despawnings",
+   "date_created": "2026-12-05T08:29:40.457Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "real-world-cruise-missiles",
+   "title": "Real-World Cruise Missiles",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "Realistic real-world cruise missiles (SOM-B2, Tomahawk, Kalibr, Storm Shadow, Kh-101) with 3D unfolding wings, VLS/TEL launchers, TERCOM flight, laser target designator, early warning radar & true-to-life warhead destruction!",
+   "date_created": "2026-12-05T08:29:20.75Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "latex",
+   "title": "Latex",
+   "authors": [
+    "ModPeg"
+   ],
+   "description": "Adds rubber, new tools, armor, a biome, and more!",
+   "date_created": "2026-12-05T08:29:17.97Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "elemental-arts",
+   "title": "Elemental Arts",
+   "authors": [
+    "mr_star1"
+   ],
+   "description": "Four elements, 78 spells, each cast with its own body move: pick Ember, Tide, Stone or Gale, unlock spells with your XP levels and fight, dash and fly with simple keys.",
+   "date_created": "2026-12-05T08:29:14.203Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "irons-stash",
+   "title": "Iron's Stash",
+   "authors": [
+    "ironmonkeytail"
+   ],
+   "description": "Adds substances such as Herbs, Synthetics, Coca with visual effects. Also includes production machines, mobile phones, dealers and buyers, gambling tables and much more.",
+   "date_created": "2026-12-05T08:29:09.053Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "survival-extinction",
+   "title": "Survival Extinction",
+   "authors": [
+    "user_wl6duhm3i3t7y17h"
+   ],
+   "description": "Survive progressive zombie hordes every five days, with increasing difficulty and enemies scaling individually for each player.",
+   "date_created": "2026-12-05T08:29:04.333Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jujutsu-breaking-limits",
+   "title": "Jujutsu Breaking Limits",
+   "authors": [
+    "MRfloopp"
+   ],
+   "description": "Break beyond Special Grade with permanent upgrades, physical mastery, and a Binding Vow system that converts unwanted cursed tools into Technique Level.",
+   "date_created": "2026-12-05T08:28:16.2Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mca-gui",
+   "title": "MCA GUI+",
+   "authors": [
+    "Otectus"
+   ],
+   "description": "A modern, responsive overhaul of the MCA Reborn editor. MCA GUI+ is a purely client-side visual overhaul for MCA Reborn 7.7+ on Minecraft 1.20.1 (Forge), designed to match the clean, modular look and feel of Origins GUI+.",
+   "date_created": "2026-12-05T08:27:15.653Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "veilsight-probabilistic-block-filter",
+   "title": "VeilSight - Probabilistic Block Filter",
+   "authors": [
+    "MochiLinesStudio"
+   ],
+   "description": "A lightweight client-side Fabric mod with a 0%–100% block visibility slider—great for inspecting redstone and builds while keeping mining subtle and natural.",
+   "date_created": "2026-12-05T08:26:31.207Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ghostbys-fnaf-4",
+   "title": "Ghostbys FNAF 4",
+   "authors": [
+    "GhostbyTMG"
+   ],
+   "description": "An unofficial Five Nights at Freddy's 4 fan game inside Minecraft. Survive the nights in a blocky bedroom with doors, a flashlight and a closet.",
+   "date_created": "2026-12-05T08:26:19.59Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mchess",
+   "title": "MChess",
+   "authors": [
+    "bitlical"
+   ],
+   "description": "Real chess on board blocks: play friends or the computer, with clocks, Chess960, leagues, tournaments and wall screens for spectators.",
+   "date_created": "2026-12-05T08:25:46.29Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "resolution",
+   "title": "Resolution",
+   "authors": [
+    "bzpass"
+   ],
+   "description": "Horizontally stretch or tighten Minecraft rendering without altering window resolution or reloading framebuffers.",
+   "date_created": "2026-12-05T08:25:43.047Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "simple-graphics-presets",
+   "title": "Simple graphics presets",
+   "authors": [
+    "Ramiel0000"
+   ],
+   "description": "Mod that adds simple graphics presets possible. Useful for modpacks",
+   "date_created": "2026-12-05T08:25:25.283Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "survival-voice-chat",
+   "title": "survival voice chat",
+   "authors": [
+    "user_wl6duhm3i3t7y17h"
+   ],
+   "description": "Immersive proximity voice chat for Minecraft with distance-based audio, microphone toggle, and independent voice controls.",
+   "date_created": "2026-12-05T08:24:28.947Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "furry-festivities",
+   "title": "Furry Festivities",
+   "authors": [
+    "Kreezxil"
+   ],
+   "description": "Look cute to your friends and gain the power of the passive mobs that rule Minecraft. Craft and wear their features to gain their most notable attribute or ability.",
+   "date_created": "2026-12-05T08:24:23.463Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "from-the-death",
+   "title": "FROM THE DEATH",
+   "authors": [
+    "User_LsLs04"
+   ],
+   "description": "From the death is a new horror mod for java edition in this mod is there legend horror mods",
+   "date_created": "2026-12-05T08:22:57.54Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-interdiction",
+   "title": "Create: Interdiction",
+   "authors": [
+    "BlairMorningstar"
+   ],
+   "description": "Adds the rotational Interdiction Catalyst. repels hostile mobs with its range scaling with RPM, filtered with dye-crafted lenses. Ideal for farms or base protection!",
+   "date_created": "2026-12-05T08:22:21.097Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "villager-santa",
+   "title": "Villager Santa",
+   "authors": [
+    "Mudcroww"
+   ],
+   "description": "Santa flies down from the moon on a glowing golden sleigh, snows over your base, drops a huge OP gift and starts a Jingle Bells dance party with the mobs.",
+   "date_created": "2026-12-05T08:22:18.3Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "isometric-views",
+   "title": "Isometric Views",
+   "authors": [
+    "Mr_Unrealistic"
+   ],
+   "description": "This Neoforge/Fabric mod adds an Isometric camera to the game for that ARPG feel.",
+   "date_created": "2026-12-05T08:22:12.607Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "minecolonies-recipe-analogy-receitas-dinamicas",
+   "title": "MineColonies Recipe Analogy - Receitas Dinâmicas",
+   "authors": [
+    "Vingador2508"
+   ],
+   "description": "Unofficial NeoForge port of Learn by Analogy. Teach MineColonies workers dynamic recipes with compatible ingredients.",
+   "date_created": "2026-12-05T08:22:09.957Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "craftphone",
+   "title": "CraftPhone",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "3D Smartphone mod with 16 apps: multiplayer messaging, live calls, online games, CraftPay, CraftGram, GPS & more!",
+   "date_created": "2026-12-05T08:20:12.487Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "enchant-customize",
+   "title": "Enchant Customize",
+   "authors": [
+    "user_x9fi0tia0ddtjap6"
+   ],
+   "description": "Configure anvil and enchanting table costs, combine conflicting enchantments, and set level limits.",
+   "date_created": "2026-12-05T08:19:38.02Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "thermal-smoke-bridge-for-tacz",
+   "title": "Thermal Smoke Bridge for TaCZ",
+   "authors": [
+    "immse_"
+   ],
+   "description": "Allows TaCZ thermal scopes and PVS-7 goggles to see through Just Enough Grenades smoke while preserving normal vision.",
+   "date_created": "2026-12-05T08:19:32.267Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "daot-shifter-plus",
+   "title": "daot shifter plus",
+   "authors": [
+    "THEGRIM_HUNTER"
+   ],
+   "description": "shifter stacking and bunch of features!!",
+   "date_created": "2026-12-05T08:19:29.19Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "classic-baby-mobs",
+   "title": "Classic Baby Mobs",
+   "authors": [
+    "ZacMods"
+   ],
+   "description": "Brings back the big-headed baby mobs from before Tiny Takeover. Choose the classic or new look for each of 39 baby mobs, and switch instantly.",
+   "date_created": "2026-12-05T08:19:19.227Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "new-lights",
+   "title": "new lights",
+   "authors": [
+    "user_cqo3bqedm2vaztya"
+   ],
+   "description": "****just helps to optimize light, also give perfomance and reduce tweaks very good mod for some lights and servers, also its reduse some ram using, and gpu",
+   "date_created": "2026-12-05T08:19:16.04Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "placing-dispensers",
+   "title": "Placing Dispensers",
+   "authors": [
+    "emberbocor"
+   ],
+   "description": "Dispensers place blocks, plant crops and saplings, and keep items they cannot place, just like a player building.",
+   "date_created": "2026-12-05T08:19:01.27Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "neoforge-carpet",
+   "title": "NeoForge Carpet",
+   "authors": [
+    "CIR_Server"
+   ],
+   "description": "Full-Function Unofficial Fabric Carpet port for Minecraft 1.21.1 on NeoForge, with fake players, server diagnostics, farm testing tools, and Scarpet scripting.",
+   "date_created": "2026-12-05T08:18:29.583Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tacz-super-editor",
+   "title": "[TaCZ] Super Editor",
+   "authors": [
+    "FoxBr132"
+   ],
+   "description": "In-game TaCZ weapon logic & attachment tag unlocker. Pair with Blockbench (PC or Web/Mobile) to position all *_pos and *_view bones so incompatible attachments render visually.",
+   "date_created": "2026-12-05T08:18:24.86Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cauldron-dispenser",
+   "title": "Cauldron Dispenser",
+   "authors": [
+    "emberbocor"
+   ],
+   "description": "Dispensers fill and empty cauldrons with water, lava and powder snow buckets and water bottles, just like a player.",
+   "date_created": "2026-12-05T08:17:08.957Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tr-nightmare-epic-fight-compatibility",
+   "title": "TR Nightmare Epic Fight Compatibility",
+   "authors": [
+    "Itz_Meyer"
+   ],
+   "description": "Client-side addon that adapts TR: Nightmare's supported head cosmetics (faces, ears and horns) to Epic Fight's animated player renderer.",
+   "date_created": "2026-12-05T08:17:06.253Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ice-and-fire-legends",
+   "title": "Ice and Fire: Legends",
+   "authors": [
+    "7Focus"
+   ],
+   "description": "Ice and Fire: Legends - addon for Ice and Fire CE (NeoForge 1.21.1) adding the upcoming wiki content: Dread Queen, Dreadlands, Unicorn and more",
+   "date_created": "2026-12-05T08:15:32.76Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "trade-post-brazilian-portuguese-traducao-pt-br",
+   "title": "Trade Post for MineColonies - Tradução PT-BR",
+   "authors": [
+    "Vingador2508"
+   ],
+   "description": "Brazilian Portuguese translations for Trade Post for MineColonies, including marketplace screens, research, items, and messages.",
+   "date_created": "2026-12-05T08:15:25.067Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tensura-epic-fight-compatibility",
+   "title": "Tensura Epic Fight Compatibility",
+   "authors": [
+    "Itz_Meyer"
+   ],
+   "description": "Tensura Epic Fight Compatibility Client-side addon that adapts Tensura's humanoid visual effects to Epic Fight's animated player renderer, helping supported arm-based auras stay aligned during combat.",
+   "date_created": "2026-12-05T08:15:18.887Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "yujie-delight",
+   "title": "Yujie Delight",
+   "authors": [
+    "Cyangj"
+   ],
+   "description": "**Yujie's Delight** is an add-on mod that links both *Yard of Yujie* and *Farmer's Delight* together",
+   "date_created": "2026-12-05T08:15:15.497Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "combat-support",
+   "title": "Combat Support",
+   "authors": [
+    "zhhy"
+   ],
+   "description": "A client-side combat optimization mod featuring auto-switching, HUDs, and stats.",
+   "date_created": "2026-12-05T08:15:12.493Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mandalorian-z-6-jetpack",
+   "title": "Mandalorian Z-6 Jetpack",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "Iconic 3D Mandalorian Z-6 Beskar Jetpack with Hover, Boost, Coal/Blaze Fuel, Standard & Rocket editions.",
+   "date_created": "2026-12-05T08:15:07.113Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "extra-skeleton-horse",
+   "title": "Extra Skeleton Horse",
+   "authors": [
+    "Puren"
+   ],
+   "description": "Added many skeleton horse variants and a zombie polar bear.",
+   "date_created": "2026-12-05T08:14:59.297Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "bloons-invasion",
+   "title": "Bloons Invasion",
+   "authors": [
+    "Taubey",
+    "XDesolationX"
+   ],
+   "description": "Bloons TD 6 in Minecraft! Place real BTD6 monkeys and heroes, upgrade them to tier 5 and pop bloons on real BTD6 maps, from Easy to CHIMPS. Needs your own Bloons TD 6 on Steam. Unofficial fan project, not affiliated with Ninja Kiwi.",
+   "date_created": "2026-12-05T08:14:21.183Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "gravity-tether",
+   "title": "Gravity Tether",
+   "authors": [
+    "s1nex23"
+   ],
+   "description": "Physics-based gravity gun, Just Cause-style grappling hook, 3D tech armor, and plasma weapons for Minecraft Fabric 1.20.1.",
+   "date_created": "2026-12-05T08:13:58.94Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "trident-cooldown-assist",
+   "title": "Trident Cooldown Assist",
+   "authors": [
+    "9000schraubengreutze"
+   ],
+   "description": "A client-side Fabric mod that automatically reuses a Riptide trident in water or rain, with adjustable timing and durability protection.",
+   "date_created": "2026-12-05T08:13:22.2Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "flame-and-fang",
+   "title": "Flame & Fang",
+   "authors": [
+    "SHORTandWHITE"
+   ],
+   "description": "Discover, tame, breed and ride powerful dragons in an immersive medieval fantasy adventure featuring dragon combat, fire breathing, growth, genetics, dragon-scale armor and ancient treasures.",
+   "date_created": "2026-12-05T08:13:15.103Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jujutsu-cursed-keys-plus",
+   "title": "Jujutsu Cursed Keys+",
+   "authors": [
+    "soni0f",
+    "rols_z"
+   ],
+   "description": "An unofficial addon for JJCK (JuJutsu Cursed Keys) with configurable cooldown HUD and fixes for original JJCK.",
+   "date_created": "2026-12-05T08:13:11.947Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mirnaw-ui",
+   "title": "Mirnaw UI",
+   "authors": [
+    "gahmett"
+   ],
+   "description": "Dark, cat-themed UI overhaul for NeoForge 1.21.1: themed early loading window, loading screen, title screen and inner menus. Built for modpack authors, configured from one folder.",
+   "date_created": "2026-12-05T08:13:04.19Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "protected-bed",
+   "title": "Protected Bed",
+   "authors": [
+    "MCdestined"
+   ],
+   "description": "Sleep safely anywhere by adding a Protected Bed that lets you rest even when hostile monsters are nearby.",
+   "date_created": "2026-12-05T08:13:01.03Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-hevea",
+   "title": "Create: Hevea",
+   "authors": [
+    "Guardian_50"
+   ],
+   "description": "Add a touch of good old Industrial Craft 2 to the Create mod.",
+   "date_created": "2026-12-05T08:12:36.947Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "christmify",
+   "title": "christmify",
+   "authors": [
+    "Fyrix9197"
+   ],
+   "description": "This mod adds Sleighs,reindeer,elf's,candy canes,a magic hat,Christmas costume, Christmas sadel The perfect Christmas mod",
+   "date_created": "2026-12-05T08:12:31.737Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ponds-cobblemon-qol",
+   "title": "Pond's Cobblemon QOL",
+   "authors": [
+    "PonDuck"
+   ],
+   "description": "Battle info for Cobblemon: Hidden Ability checker, move effectiveness, switch advice and more.",
+   "date_created": "2026-12-05T08:12:21.403Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-solartech",
+   "title": "Create: SolarTech",
+   "authors": [
+    "wolfi_35"
+   ],
+   "description": "Solar panels, batteries and an electric motor for Create, running on Forge Energy.",
+   "date_created": "2026-12-05T08:12:07.607Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "samosbor-project-podjezd",
+   "title": "Samosbor: Project Podjezd",
+   "authors": [
+    "yoursAniki"
+   ],
+   "description": "Explore abandoned corridors, fight monsters, get a job at a factory, earn money, buy equipment, upgrade skills, climb the corporate ladder in the world of an endless building in the universe of the Soviet creepypasta Samosbor",
+   "date_created": "2026-12-05T08:12:04.803Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pokespawn",
+   "title": "PokeSpawn",
+   "authors": [
+    "user_kzbxdrb0h7zc1byx"
+   ],
+   "description": "Start your Cobblemon adventure in a biome-themed village with a Pokémon Center, starter homes, and custom NPCs.",
+   "date_created": "2026-12-05T08:12:01.297Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "apex-backpacks",
+   "title": "Apex Backpacks",
+   "authors": [
+    "ArDaDaaW"
+   ],
+   "description": "Balanced, lag-free 3D tiered backpacks (Leather to fireproof Netherite) with item-preserving upgrades, anti-nesting protection, one-click sorting, and 3D back rendering!",
+   "date_created": "2026-12-05T08:11:57.727Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "mcphone-modernui",
+   "title": "MCPhone Modern UI",
+   "authors": [
+    "250325"
+   ],
+   "description": "Material 3 Expressive & Aero frosted-glass UI library and non-invasive chrome engine for MCphone add-ons.",
+   "date_created": "2026-12-05T08:11:54.817Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "item-entity",
+   "title": "Item Entity +",
+   "authors": [
+    "user_zsv7yx193k25dh16"
+   ],
+   "description": "Item Hider Plus lets you choose which dropped items you want to hide in Minecraft. and hide them and improves FPS. You can also change your selections whenever you want. Hidden items will still be there and can still be picked up.",
+   "date_created": "2026-12-05T08:11:51.207Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "morethingsvanilla",
+   "title": "MoreThingsVanilla",
+   "authors": [
+    "XstarRelight"
+   ],
+   "description": "MoreThingsVanilla is a Fabric mod for Minecraft: adding more useful things to vanilla.",
+   "date_created": "2026-12-05T08:11:30.523Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "immersive-clouds-cloudkeeping",
+   "title": "Immersive clouds: Cloudkeeping",
+   "authors": [
+    "Jesars"
+   ],
+   "description": "Catch, bottle, sculpt and dye clouds, and build steam-powered contraptions. Cloudkeeping is a Vanilla+ addon for Immersive Clouds that puts the atmosphere in your hands.",
+   "date_created": "2026-12-05T08:11:26.357Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "slime-foundry",
+   "title": "Slime Foundry",
+   "authors": [
+    "wiliantv"
+   ],
+   "description": "Roost-style resource generation with translucent slimes housing 3D material cores, catalyst breeding, EXP leveling, stat training, and 10+ tech mod integrations.",
+   "date_created": "2026-12-05T08:10:04.86Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "living-wind-client-edition",
+   "title": "Living Wind: Client Edition",
+   "authors": [
+    "MacatMovie"
+   ],
+   "description": "A fully client-side version of Living Wind, featuring realistic wind behavior, immersive atmospheric effects, and visual integration with other mods.",
+   "date_created": "2026-12-05T08:10:01.94Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ipc",
+   "title": "Immersive Portals Continued",
+   "authors": [
+    "TIGXR"
+   ],
+   "description": "See-through portals and seamless cross-dimension travel for Minecraft 26.x",
+   "date_created": "2026-12-05T08:09:57.593Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "fix-for-signs",
+   "title": "Fix for Signs",
+   "authors": [
+    "0Conan"
+   ],
+   "description": "Fix for Signs from Twilight Forest with Amendments",
+   "date_created": "2026-12-05T08:09:54.95Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "skaterm",
+   "title": "SkaterM",
+   "authors": [
+    "Sluckk"
+   ],
+   "description": "Skates and Tricks",
+   "date_created": "2026-12-05T08:08:22.627Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "schematic-lookup-boost",
+   "title": "Schematic Lookup Boost",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Reduce repeated Litematica schematic entity lookups.",
+   "date_created": "2026-12-05T08:08:13.337Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "fluid-check-boost",
+   "title": "Fluid Check Boost",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Reuse repeat fluid eligibility checks during random ticks.",
+   "date_created": "2026-12-05T08:08:09.477Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "background-fps",
+   "title": "Background FPS",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Keep normal frame rates when Minecraft is unfocused or idle.",
+   "date_created": "2026-12-05T08:08:03.83Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "slot-lock-inventory",
+   "title": "Slot Lock Inventory",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Lock inventory and hotbar slots against accidental moves and drops.",
+   "date_created": "2026-12-05T08:07:59.313Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "silkbound",
+   "title": "Silkbound",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Collect more blocks and plants with Silk Touch.",
+   "date_created": "2026-12-05T08:07:55.677Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "loot-keeper",
+   "title": "Loot Keeper",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Choose which dropped items you pick up with allowlists and blocklists.",
+   "date_created": "2026-12-05T08:07:53.207Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "storage-helper",
+   "title": "Storage Helper",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Fill nearby sorter hoppers with configurable named items.",
+   "date_created": "2026-12-05T08:07:49.17Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "harvest-halo",
+   "title": "Harvest Halo",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Right-click to harvest and replant mature crops.",
+   "date_created": "2026-12-05T08:07:37.71Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tide-law",
+   "title": "Tide Law",
+   "authors": [
+    "MaJony"
+   ],
+   "description": "Rescue the castaways the tide brings in, feed them, assign seven trades, and let them mine, farm, fish and haul for you.",
+   "date_created": "2026-12-05T08:07:33.81Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-chunk-cannons",
+   "title": "Create: Chunk Cannons",
+   "authors": [
+    "user_wjuwxtg8fe6g4p7h"
+   ],
+   "description": "Allows shells from CBC to load chunks so they don't freeze in flight",
+   "date_created": "2026-12-05T08:07:30.853Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "shatterpoint",
+   "title": "SHATTERPOINT!",
+   "authors": [
+    "aquextheseal"
+   ],
+   "description": "A combat experience overhaul mod! The official remake of the blessfulled mod.",
+   "date_created": "2026-12-05T08:07:22.99Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "jaredadulto-s-timber",
+   "title": "Jaredadulto s timber",
+   "authors": [
+    "Jaredadulto"
+   ],
+   "description": "Chop whole trees with an axe and mine full ore veins with a pickaxe. Sneak to break one block.",
+   "date_created": "2026-12-05T08:07:06.54Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cloud-cushion",
+   "title": "Cloud Cushion",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Place floating cushions, stack them directly, and share their space with other blocks.",
+   "date_created": "2026-12-05T08:07:02.517Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "quick-grass",
+   "title": "Quick Grass",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Make grass spread quickly to nearby dirt, including indoors under artificial light.",
+   "date_created": "2026-12-05T08:06:50.997Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "bible-study",
+   "title": "Bible Study",
+   "authors": [
+    "Pirut"
+   ],
+   "description": "Craft a Holy Bible and read it in game: 98 free translations in 41 languages, reading plans, classic Bible studies, highlights and notes.",
+   "date_created": "2026-12-05T08:04:30.76Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wintery-atmosphere-frost-workaround",
+   "title": "Wintery Atmosphere Frost Workaround",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Disable the incompatible frost overlay in Wintery Atmosphere 2.0.0.",
+   "date_created": "2026-12-05T08:04:27.207Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "snowy-leaves",
+   "title": "Snowy Leaves",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "See frost spread across exposed leaves and lower tree canopies during snowfall.",
+   "date_created": "2026-12-05T08:04:21.32Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "snow-clear",
+   "title": "Snow Clear",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Automatically clears snow layers within two chunks of each player.",
+   "date_created": "2026-12-05T08:04:17.75Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "beacon-bloom",
+   "title": "Beacon Bloom",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Triple beacon range, extend effects to 30 seconds, and see customizable range borders.",
+   "date_created": "2026-12-05T08:04:14.473Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "opencomputers-fluid-meter",
+   "title": "OpenComputers: Fluid Meter",
+   "authors": [
+    "AdamDeBeers"
+   ],
+   "description": "An inline fluid meter with a live LCD, adjustable flow limits, prepaid shutoff, and optional OpenComputers integration.",
+   "date_created": "2026-12-05T08:04:11.337Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "turntable-jukebox",
+   "title": "Turntable Jukebox",
+   "authors": [
+    "Wang_Le_Mao"
+   ],
+   "description": "A real turntable for Minecraft 1.18.2: variable RPM, pause/resume, per-disc artwork, disc duplicator, handheld jukebox, record bag and an in-game guide book.",
+   "date_created": "2026-12-05T08:02:05.517Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "the-clean-sink",
+   "title": "The Clean Sink",
+   "authors": [
+    "Marinho1210"
+   ],
+   "description": "Adds various optimizations for the modpack The Dirty Sink",
+   "date_created": "2026-12-05T08:02:02.133Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "ownmusic",
+   "title": "OwnMusic",
+   "authors": [
+    "user_wxwzkmc9hh36wijx"
+   ],
+   "description": "Play your own music in Minecraft: drop tracks into a folder and replace menu, world and biome music. Supports Fabric, Forge and NeoForge.",
+   "date_created": "2026-12-05T08:01:58.793Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "loot-lasso",
+   "title": "Loot Lasso",
+   "authors": [
+    "vzacnaplacinka"
+   ],
+   "description": "Extend item pickup range up to 32 blocks with configurable settings.",
+   "date_created": "2026-12-05T08:01:55.9Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "eden-weapon",
+   "title": "eden:weapon",
+   "authors": [
+    "yuyc9222"
+   ],
+   "description": "Eden: Weapon adds scythe and blade appearances, weapon progression, devouring and special upgrades.",
+   "date_created": "2026-12-05T08:01:51.74Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dinoepoch",
+   "title": "DinoEpoch",
+   "authors": [
+    "HTKoss"
+   ],
+   "description": "Explore Primeval Valley, tame & ride 9 animated dinosaurs including flyers, and build mobile bases on giant Argentinosaurus!",
+   "date_created": "2026-12-05T08:01:47.78Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "nickel",
+   "title": "Nickel",
+   "authors": [
+    "QiguaiAAAA"
+   ],
+   "description": "A new fluent modern Command API, specially designed for Minecraft 1.12.2",
+   "date_created": "2026-12-05T08:01:39.313Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cubismextended",
+   "title": "CubismExtended",
+   "authors": [
+    "SAED2906"
+   ],
+   "description": "Fly beyond your cube world, land on an orbiting Moon, and explore a solar system where Earth, the Moon, and the Sun each exert gravity.",
+   "date_created": "2026-12-05T08:01:30.683Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "achievementjournal",
+   "title": "AchievementJournal",
+   "authors": [
+    "Anipar"
+   ],
+   "description": "A beautiful new advancements screen with rarities, glowing frames, a zoomable star map tree and rarity-coloured toasts — works with any mod or datapack.",
+   "date_created": "2026-12-05T08:01:23.33Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dragonminez-customizable-player-models-compat",
+   "title": "DragonMineZ / Customizable Player Models Compat",
+   "authors": [
+    "dbees2"
+   ],
+   "description": "Allows Customizable Player Models models to be used with DragonMineZ animations",
+   "date_created": "2026-12-05T08:00:48.187Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dragon-morph-a-unofficial-ice-and-fire-ce-addon",
+   "title": "Dragon Morph [A Unofficial Ice and Fire CE Addon]",
+   "authors": [
+    "A_ChaoticModder"
+   ],
+   "description": "Stop riding dragons and become one. Possess a wild Ice and Fire dragon, fly and fight as it, save your favourites as forms, and morph between them at the press of a key.",
+   "date_created": "2026-12-05T08:00:44.403Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "salvage-fishing-minigame",
+   "title": "Salvage Fishing Minigame",
+   "authors": [
+    "IGoByJake"
+   ],
+   "description": "A new fishing minigame based on Phantom Hourglass salvage minigame! Choose your catch more easily with a little finesse!",
+   "date_created": "2026-12-05T08:00:24.1Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "simple-lib",
+   "title": "Simple Lib",
+   "authors": [
+    "user_jqkn2mzzmgvw974k"
+   ],
+   "description": "Shared base of the Simple family: modpack guide, warm food, shared materials, rarity tiers and UI building blocks.",
+   "date_created": "2026-12-05T08:00:17.367Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pepenotes",
+   "title": "PepeNotes",
+   "authors": [
+    "FomKaBY"
+   ],
+   "description": "PepeNotes is a client-side Minecraft mod that lets you save notes, store coordinates, and share in-game information through Discord. Belarusian is the only supported language.",
+   "date_created": "2026-12-05T07:59:55.253Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "resource-warning-silencer",
+   "title": "Resource Warning Silencer",
+   "authors": [
+    "Mago006"
+   ],
+   "description": "Hides Forge's \"failed to load a valid ResourcePackInfo\" warning screen, only for the mods you list. Every other warning still shows. Client-side, no dependencies.",
+   "date_created": "2026-12-05T07:57:24.24Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "trader-stand-villager-market-stall",
+   "title": "Trader Stand - Villager Market Stall",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Keep your best villagers at a market stall: sign one onto a contract, seat them on a Trader Stand and trade any time.",
+   "date_created": "2026-12-05T07:57:15.197Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cozy-restaurant",
+   "title": "Cozy restaurant",
+   "authors": [
+    "ilovecola"
+   ],
+   "description": "The ultimate cozy restaurant management mod with seamless compatibility! Craft and sell any food from vanilla or other mods, scan tables & registers, run solo or co-op shops, and enjoy daily random ingredient markets and VIP customers!",
+   "date_created": "2026-12-05T07:57:12.027Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "camp-cartographer",
+   "title": "Camp Cartographer",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Turns 26.3 abandoned camps into an expedition: a Scout's Logbook of all 18 kinds, a Camp Compass to the next one, and rewards.",
+   "date_created": "2026-12-05T07:57:03.067Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tooltip-tamer",
+   "title": "Tooltip Tamer",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Tooltips never leave the screen: long lines wrap, the tooltip picks the roomier side, and tall ones shrink to fit.",
+   "date_created": "2026-12-05T07:57:00.163Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "stockpile-crates",
+   "title": "Stockpile Crates",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Crates and barrels from copper (45 slots) to netherite (135), upgraded in place, with a scrolling, sortable, searchable screen.",
+   "date_created": "2026-12-05T07:56:20.577Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "hourglass-backups",
+   "title": "Hourglass Backups",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Safe automatic world backups for servers and single player: timed zips, smart retention, backup on stop and one-command restore.",
+   "date_created": "2026-12-05T07:56:17.763Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wheelchair-zyh",
+   "title": "Wheelchair-zyh",
+   "authors": [
+    "ZhouYuhan"
+   ],
+   "description": "Wheelchair: a fun Minecraft 1.21.10 (Fabric) automation mod. Press the hotkey to spawn virtual mice with 3D foreshortening & spin animations. They auto complete the full run from punching trees to beating the Ender Dragon.",
+   "date_created": "2026-12-05T07:56:14.483Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "tidy-hands",
+   "title": "Tidy Hands",
+   "authors": [
+    "Lining345"
+   ],
+   "description": "Quick stack for 26.3: one key sends everything you carry into nearby chests that already hold it, and restocks your hotbar.",
+   "date_created": "2026-12-05T07:56:07.857Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "pre-load-screen",
+   "title": "Pre-load Screen",
+   "authors": [
+    "dermif1"
+   ],
+   "description": "Adds pre-load screen(Splash screen) while initialization.",
+   "date_created": "2026-12-05T07:55:31.25Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "preset-guard",
+   "title": "Preset Guard",
+   "authors": [
+    "RickCode"
+   ],
+   "description": "Asks before you overwrite one of your saved Creative hotbar presets.",
+   "date_created": "2026-12-05T07:55:26.037Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wormholes-warp-pearls",
+   "title": "Wormholes: Warp Pearls",
+   "authors": [
+    "Quidszo"
+   ],
+   "description": "Charge and throw Warp Pearls to open temporary wormholes.",
+   "date_created": "2026-12-05T07:53:41.373Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "luckyblock-doenerroeschen",
+   "title": "LuckyBlock Doenerroeschen",
+   "authors": [
+    "LostNix"
+   ],
+   "description": "A Döner & Sleeping Beauty themed Lucky Block with 11 swords, 5 armor sets, 18 amulets, ice creams and Döner food.",
+   "date_created": "2026-12-05T07:53:37.247Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wormholes-rifts-in-space",
+   "title": "Wormholes: Rifts In Space",
+   "authors": [
+    "Quidszo"
+   ],
+   "description": "Discover natural wormholes linking distant places, with rare giant rifts and configurable generation.",
+   "date_created": "2026-12-05T07:53:32.127Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "aero-arms",
+   "title": "Aero Arms",
+   "authors": [
+    "Caseohpolisz"
+   ],
+   "description": "Create aeronautics mod for building fighter jets using machine guns or rocket launchers!",
+   "date_created": "2026-12-05T07:53:22.507Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "camera-sable",
+   "title": "Camera Sable",
+   "authors": [
+    "_nafi"
+   ],
+   "description": "Improves third-person camera behavior in Sable sub-levels",
+   "date_created": "2026-12-05T07:52:50.237Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wormholes-library",
+   "title": "Wormholes Library",
+   "authors": [
+    "Quidszo"
+   ],
+   "description": "Look and travel through accurate wormholes, with bending light and a shared foundation for Wormholes addons.",
+   "date_created": "2026-12-05T07:52:02.473Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "easy-skyblock-island",
+   "title": "Easy Skyblock Island",
+   "authors": [
+    "IGoByJake"
+   ],
+   "description": "Customizable Skyblock style islands, with dimensional, biome, and structure specific configs.",
+   "date_created": "2026-12-05T07:51:25.027Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "endless-hunt-revenge-maids",
+   "title": "[EH] 车万女仆:不死不休 (Endless Hunt)",
+   "authors": [
+    "biles8"
+   ],
+   "description": "Hostile raid maids hunt players across the world. An addon for Touhou Little Maid focused on relentless survival raids.",
+   "date_created": "2026-12-05T07:51:20.383Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "control-flex-x-spooky-doors",
+   "title": "Control Flex x Spooky Doors",
+   "authors": [
+    "ifels"
+   ],
+   "description": "A compatibility bridge between Control Flex and Spooky Doors",
+   "date_created": "2026-12-05T07:51:16.627Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "nastias-expanded",
+   "title": "Nastia's Expanded",
+   "authors": [
+    "alonevf"
+   ],
+   "description": "Expands Nastia's Miracle Stones with sentiplayer akumatization, advanced AI, and Peacock and Butterfly management systems.",
+   "date_created": "2026-12-05T07:48:11.487Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "cobblemon-stat-draft",
+   "title": "Cobblemon Stat Draft",
+   "authors": [
+    "Naiidi"
+   ],
+   "description": "Draft 6 random Pokémon, pick one hidden stat for each, then test your Pokédex skills in 4 mini-games: guess the cry, the silhouette, the number and the true shiny!",
+   "date_created": "2026-12-05T07:47:15.883Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "syrette",
+   "title": "Syrette",
+   "authors": [
+    "Deekeo"
+   ],
+   "description": "Auto-injector syringes and medicine for NeoForge 1.21.1 (beta)",
+   "date_created": "2026-12-05T07:47:12.857Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "skyblock-better-safari-sbbs",
+   "title": "SkyBlock Better Safari (SBBS)",
+   "authors": [
+    "GPreixy"
+   ],
+   "description": "Guided routes, a clean HUD and run stats for Hypixel SkyBlock's Critter Safari.",
+   "date_created": "2026-12-05T07:47:06.617Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "brazilial-food",
+   "title": "Brazilian Food",
+   "authors": [
+    "camirqs"
+   ],
+   "description": "Brazilian Food adds 7 Brazilian dishes to Minecraft. All recipes are shapeless and use vanilla ingredients. Requires Fabric API. Free to use in modpacks.",
+   "date_created": "2026-12-05T07:46:51.423Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dojitraegmon",
+   "title": "Dojitraegmon",
+   "authors": [
+    "ReverOfDemanu"
+   ],
+   "description": "Adds some 3d weapons",
+   "date_created": "2026-12-05T07:46:40.133Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "storage-o-crates",
+   "title": "Storage O' Crates",
+   "authors": [
+    "HiddenYT"
+   ],
+   "description": "A mod that adds extra storage options, such as crates, along with many more features and additions.",
+   "date_created": "2026-12-05T07:46:35.547Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "revers-addition",
+   "title": "Rever's addition",
+   "authors": [
+    "ReverOfDemanu"
+   ],
+   "description": "Adds some stuff, biomes and boss + weapons",
+   "date_created": "2026-12-05T07:46:16.72Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "wrath-of-the-gods",
+   "title": "Wrath of The Gods",
+   "authors": [
+    "XEternalGamesX"
+   ],
+   "description": "Become Gods and uncover the mysteries of the previous ones",
+   "date_created": "2026-12-05T07:46:11.887Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "snowbreak-blade",
+   "title": "[尘白拔刀剑:伴身之刃]Companion Edge: Blades of Snow",
+   "authors": [
+    "PigpigTao"
+   ],
+   "description": "Four Snowbreak-themed katana for SlashBlade, each with a unique slash art, three special effects and kill-count growth.",
+   "date_created": "2026-12-05T07:46:06.607Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "item-shuffler",
+   "title": "Item Shuffler",
+   "authors": [
+    "Nirex_Studios"
+   ],
+   "description": "A chaotic survival challenge where random inventory items transform every minute with suspenseful reveal animations and multiplayer support.",
+   "date_created": "2026-12-05T07:46:01.397Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "farmers-respite-fly",
+   "title": "Farmer's Respite Fly",
+   "authors": [
+    "RichyXD"
+   ],
+   "description": "An unofficial Fabric port of Farmer's Respite, updated for Minecraft 26.3.",
+   "date_created": "2026-12-05T07:45:51.35Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "gunsmith-editor-tacz-lrtactical",
+   "title": "Gunsmith Editor [TACZ- LRTactical]",
+   "authors": [
+    "darksoul8128"
+   ],
+   "description": "Customize within a complete editing space for applying colors, camouflages, and charms to Tacz weapons and attachments, as well as to the melee weapons, throwables, and consumables from LRTactical.",
+   "date_created": "2026-12-05T07:44:28.37Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "boomerang-level",
+   "title": "Boomerang level",
+   "authors": [
+    "user_adlkr7m760p1l8v4"
+   ],
+   "description": "Adds 9 tiers of throwable boomerangs that level up by defeating mobs and gain automatic enchantments.",
+   "date_created": "2026-12-05T07:43:26.18Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "raftcraft",
+   "title": "RaftCraft",
+   "authors": [
+    "kandomc"
+   ],
+   "description": "Survive on a floating raft across endless oceans, hook drifting debris, purify seawater, fend off sharks, and discover new islands after sleeping.",
+   "date_created": "2026-12-05T07:40:38.58Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "dyeable-cushion",
+   "title": "Dyeable Cushion",
+   "authors": [
+    "mpPABLO39"
+   ],
+   "description": "5,7 milion Cushion variant",
+   "date_created": "2026-12-05T07:40:35.023Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "customizable-x-ray",
+   "title": "Customizable X-Ray",
+   "authors": [
+    "Kaiku_NYO"
+   ],
+   "description": "A customizable X-Ray mod for Minecraft! Press B to open the menu and choose which mobs,ores, blocks, chests and extra, you want to reveal through walls. Press X to toggle X-Ray on or off!",
+   "date_created": "2026-12-05T07:40:28.127Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "colonies-rivals-for-minecolonies",
+   "title": "Colonies Rivals For Minecolonies",
+   "authors": [
+    "Seynaaaaaaa"
+   ],
+   "description": "MineColonies addon adding AI-run rival colonies: real towns led by AI chiefs that build, upgrade, mine and forge their own gear, negotiate alliances, accept your donations, and launch visible raids against you and each other.",
+   "date_created": "2026-12-05T07:40:23.533Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sharpsharp-keystone-runes",
+   "title": "sharpsharp keystone runes",
+   "authors": [
+    "sharpsharp"
+   ],
+   "description": "Adds three keystone runes: Electrocute, Conqueror and Deathfire Touch. Runes come from augment choices or rune items, and the mod works on its own without any other mod.",
+   "date_created": "2026-12-05T07:40:20.117Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "create-crafting-dungeons",
+   "title": "Create: Crafting Dungeons",
+   "authors": [
+    "user_7qy074cwx2dnp9rs"
+   ],
+   "description": "Expands the Create mod with realistic metallurgy, complex crafting chains, and endgame uranium technologies.",
+   "date_created": "2026-12-05T07:40:10.863Z"
+  },
+  {
+   "source": "curseforge",
+   "slug": "sebtech-base",
+   "title": "SebTech - Base",
+   "authors": [
+    "CreamySeb"
+   ],
+   "description": "Five food groups, thirst with canteens and water purification, and a stamina bar that runs on your diet. Works with Farmer's Delight and Pam's HarvestCraft 2.",
+   "date_created": "2026-12-05T07:40:06.503Z"
+  }
+ ]
+}

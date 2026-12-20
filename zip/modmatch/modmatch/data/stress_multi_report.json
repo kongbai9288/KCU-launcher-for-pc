@@ -1,0 +1,57 @@
+[
+ {
+  "topic": "optimization",
+  "mr": 99,
+  "cf": 100,
+  "clusters": 164,
+  "merged": 35,
+  "model_made": 3,
+  "suspect": 0,
+  "max_leftover_score": 0.112,
+  "sec": 0.235
+ },
+ {
+  "topic": "library",
+  "mr": 100,
+  "cf": 100,
+  "clusters": 194,
+  "merged": 6,
+  "model_made": 0,
+  "suspect": 0,
+  "max_leftover_score": 0.061,
+  "sec": 0.218
+ },
+ {
+  "topic": "adventure",
+  "mr": 100,
+  "cf": 100,
+  "clusters": 185,
+  "merged": 15,
+  "model_made": 1,
+  "suspect": 0,
+  "max_leftover_score": 0.186,
+  "sec": 0.439
+ },
+ {
+  "topic": "technology",
+  "mr": 100,
+  "cf": 100,
+  "clusters": 167,
+  "merged": 33,
+  "model_made": 2,
+  "suspect": 0,
+  "max_leftover_score": 0.066,
+  "sec": 0.155
+ },
+ {
+  "topic": "storage",
+  "mr": 100,
+  "cf": 100,
+  "clusters": 173,
+  "merged": 27,
+  "model_made": 1,
+  "suspect": 0,
+  "max_leftover_score": 0.21,
+  "sec": 1.061
+ }
+]

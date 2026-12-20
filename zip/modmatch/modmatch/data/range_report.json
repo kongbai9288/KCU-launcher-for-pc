@@ -1,0 +1,128 @@
+[
+ {
+  "src": "curseforge",
+  "pid": "263420",
+  "title": "Xaero's Minimap",
+  "size": 2180990,
+  "read": 161499,
+  "sec": 17.2,
+  "ids": [
+   "xaerominimap"
+  ],
+  "err": null,
+  "entries": 992
+ },
+ {
+  "src": "curseforge",
+  "pid": "328085",
+  "title": "Create",
+  "size": 19123767,
+  "read": null,
+  "sec": 27.2,
+  "ids": [],
+  "err": "RemoteDisconnected:Remote end closed connection without response",
+  "entries": null
+ },
+ {
+  "src": "curseforge",
+  "pid": "439890",
+  "title": "Create Crafts & Additions",
+  "size": 1772844,
+  "read": null,
+  "sec": 44.9,
+  "ids": [],
+  "err": "RemoteDisconnected:Remote end closed connection without response",
+  "entries": null
+ },
+ {
+  "src": "curseforge",
+  "pid": "968398",
+  "title": "Create: Copycats+",
+  "size": 1805121,
+  "read": 172253,
+  "sec": 18.3,
+  "ids": [
+   "copycats"
+  ],
+  "err": null,
+  "entries": 997
+ },
+ {
+  "src": "curseforge",
+  "pid": "817423",
+  "title": "AzureLib",
+  "size": 1430991,
+  "read": 159827,
+  "sec": 12.0,
+  "ids": [
+   "azurelib"
+  ],
+  "err": null,
+  "entries": 919
+ },
+ {
+  "src": "curseforge",
+  "pid": "688768",
+  "title": "Create: Enchantment Industry",
+  "size": 1687005,
+  "read": 204748,
+  "sec": 13.8,
+  "ids": [
+   "create_enchantment_industry"
+  ],
+  "err": null,
+  "entries": 1083
+ },
+ {
+  "src": "modrinth",
+  "pid": "AANobbMI",
+  "title": "Sodium",
+  "size": 1298413,
+  "read": 65536,
+  "sec": 3.3,
+  "ids": [
+   "sodium"
+  ],
+  "err": null,
+  "entries": 113
+ },
+ {
+  "src": "modrinth",
+  "pid": "PtjYWJkn",
+  "title": "Sodium Extra",
+  "size": 492978,
+  "read": 65536,
+  "sec": 1.8,
+  "ids": [
+   "sodium-extra"
+  ],
+  "err": null,
+  "entries": 217
+ },
+ {
+  "src": "modrinth",
+  "pid": "Bh37bMuy",
+  "title": "Reese's Sodium Options",
+  "size": 265096,
+  "read": 65536,
+  "sec": 3.5,
+  "ids": [
+   "reeses-sodium-options"
+  ],
+  "err": null,
+  "entries": 153
+ },
+ {
+  "src": "modrinth",
+  "pid": "EIa1eiMm",
+  "title": "Sodium Shadowy Path Blocks (SSPB)",
+  "size": 70015,
+  "read": 65536,
+  "sec": 3.5,
+  "ids": [
+   "sspb"
+  ],
+  "err": null,
+  "entries": 45
+ }
+]

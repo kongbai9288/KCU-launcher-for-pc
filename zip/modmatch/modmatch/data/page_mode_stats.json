@@ -1,0 +1,53 @@
+{
+ "_comment": "第二十轮实测：--stats 的口径（下行=brotli/gzip 压缩后字节，解压后=JSON 原文）",
+ "note": "同一请求在沙箱里耗时抖动大（4–16s），请求数与字节数才是稳定指标",
+ "rows": [
+  {
+   "query": "iris",
+   "page": "search",
+   "requests": 6,
+   "wire_kb": 125.0,
+   "decoded_kb": 841.9
+  },
+  {
+   "query": "iris",
+   "page": "download",
+   "requests": 4,
+   "wire_kb": 95.7,
+   "decoded_kb": 632.6
+  },
+  {
+   "query": "sodium",
+   "page": "search",
+   "requests": 5,
+   "wire_kb": 54.2,
+   "decoded_kb": 369.1
+  },
+  {
+   "query": "sodium",
+   "page": "download",
+   "requests": 4,
+   "wire_kb": 41.2,
+   "decoded_kb": 273.5
+  },
+  {
+   "query": "create",
+   "page": "search",
+   "requests": 6,
+   "wire_kb": null,
+   "decoded_kb": 508.3
+  },
+  {
+   "query": "create",
+   "page": "download",
+   "requests": 4,
+   "wire_kb": null,
+   "decoded_kb": 339.6
+  }
+ ],
+ "gzip_ratio": "125.0/841.9 = 6.7x（iris）；54.2/369.1 = 6.8x（sodium）",
+ "tests": {
+  "before": 218,
+  "after": 220
+ }
+}

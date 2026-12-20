@@ -1,0 +1,66 @@
+{
+ "cross": {
+  "days": 7,
+  "mr_pool": 393,
+  "cf_pool": 441,
+  "above_suspect": 2,
+  "pairs": [
+   {
+    "score": 1.0,
+    "kind": "slug",
+    "a": "Veylith Research Outpost",
+    "b": "Veylith Research Outpost"
+   },
+   {
+    "score": 1.0,
+    "kind": "slug",
+    "a": "Veylith Research Outpost",
+    "b": "Veylith Research Outpost"
+   }
+  ]
+ },
+ "new_vs_popular": {
+  "new_items": 399,
+  "popular": 200,
+  "above_suspect": 0,
+  "pairs": []
+ },
+ "fetched_at": "2026-12-05T16:50:43+0800",
+ "counts": {
+  "modrinth": 200,
+  "curseforge": 199
+ },
+ "date_range": {
+  "modrinth": [
+   "2026-12-01",
+   "2026-12-05"
+  ],
+  "curseforge": [
+   "2026-12-05",
+   "2026-12-05"
+  ]
+ },
+ "candidates": 152,
+ "all_pairs": 39800,
+ "candidate_rate": 0.0038,
+ "merged": 1,
+ "merged_by_kind": {
+  "hash": 0,
+  "slug": 1,
+  "model": 0
+ },
+ "suspect": 0,
+ "edge_candidates": 0,
+ "sec_match": 0.228,
+ "sec_aggregate": 0.252,
+ "merged_titles": [
+  {
+   "title": "Veylith Research Outpost",
+   "kind": "slug",
+   "sources": [
+    "modrinth:veylith-research-outpost",
+    "curseforge:veylith-research-outpost"
+   ]
+  }
+ ]
+}

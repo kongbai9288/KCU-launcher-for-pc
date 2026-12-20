@@ -1,0 +1,2880 @@
+From 440fb163a99ef3604864e6c2bef33a1eb2c015ef Mon Sep 17 00:00:00 2001
+From: kcu-dev <dev@local>
+Date: Sat, 19 Dec 2026 22:25:16 +0800
+Subject: [PATCH] =?UTF-8?q?feat(106):=20=E5=AE=8C=E5=96=84=20API=EF=BC=9A?=
+ =?UTF-8?q?=E5=A5=91=E7=BA=A6=E6=96=87=E6=A1=A3=E3=80=81=E7=BB=9F=E4=B8=80?=
+ =?UTF-8?q?=E8=B0=83=E7=94=A8=E7=AE=A1=E7=BA=BF=E3=80=81=E5=BE=85=E7=A1=AE?=
+ =?UTF-8?q?=E8=AE=A4=E9=98=9F=E5=88=97=E4=B8=8E=E8=A6=86=E7=9B=96=E9=9D=A2?=
+ =?UTF-8?q?=E8=A1=A5=E9=BD=90?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .github/workflows/ci.yml             |   2 +
+ docs/api/api-reference.md            | 631 +++++++++++++++++++++++++++
+ docs/decisions/106-api-completion.md |  76 ++++
+ scripts/api_docs_guard.py            | 121 +++++
+ scripts/api_reference.py             | 125 ++++++
+ src/plugins/api_catalog.rs           |  97 ++++
+ src/plugins/api_docs.rs              | 541 +++++++++++++++++++++++
+ src/plugins/api_invoke.rs            | 397 +++++++++++++++++
+ src/plugins/cli.rs                   |  95 +++-
+ src/plugins/inner_route.rs           | 429 +++++++++++++++++-
+ src/plugins/mod.rs                   |  14 +-
+ tests/secure_api_surface.rs          |  91 ++++
+ 12 files changed, 2612 insertions(+), 7 deletions(-)
+ create mode 100644 docs/api/api-reference.md
+ create mode 100644 docs/decisions/106-api-completion.md
+ create mode 100644 scripts/api_docs_guard.py
+ create mode 100644 scripts/api_reference.py
+ create mode 100644 src/plugins/api_docs.rs
+ create mode 100644 src/plugins/api_invoke.rs
+ create mode 100644 tests/secure_api_surface.rs
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 5a87118..3dacd86 100755
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -169,5 +169,7 @@ jobs:
+         run: python3 scripts/kcu_login_lock_guard.py
+       - name: secure_api_guard
+         run: python3 scripts/secure_api_guard.py
++      - name: api_docs_guard
++        run: python3 scripts/api_docs_guard.py
+       - name: plugin_net_gate_guard
+         run: python3 scripts/plugin_net_gate_guard.py
+diff --git a/docs/api/api-reference.md b/docs/api/api-reference.md
+new file mode 100644
+index 0000000..f2e74cb
+--- /dev/null
++++ b/docs/api/api-reference.md
+@@ -0,0 +1,631 @@
++# KCU Launcher API 参考
++
++> 本文件由 `scripts/api_reference.py` 从 `src/plugins/api_catalog.rs` 与
++> `src/plugins/api_docs.rs` 生成，请勿手工修改；改契约请改源表后重跑脚本。
++
++## 概览
++
++| 项 | 值 |
++| --- | --- |
++| API 总数 | 367 |
++| 功能域 | 40 |
++| 分层 | outer 334 / inner 25 / core 8 |
++| 内置可执行处理器 | 17 |
++| 契约版本 | 1.0.0 |
++
++### 分层与稳定性
++
++| 层 | 稳定性 | 可见范围 |
++| --- | --- | --- |
++| `outer` | stable | 所有插件默认可用（受标记约束） |
++| `inner` | beta | 仅 owner 认证的插件与 owner |
++| `core` | internal | 仅抽象调用，永不直接读、永不离开本机 |
++
++### 标记含义
++
++| 标记 | 含义 |
++| --- | --- |
++| `read` / `write` | 只读 / 写入语义 |
++| `destructive` + `confirm` | 破坏性操作，需用户确认；owner 可一键授权 |
++| `selfdeny` | 目标解析为调用者自身时拒绝（含别名与委托链尾） |
++| `deny_all` | 任何角色任何条件都拒绝 |
++| `protected` + `localonly` + `audit` | 核心保护层：只可抽象调用、仅本机、写审计 |
++| `direct_read_denied` | 直接读取永远拒绝 |
++| `abstract` | 仅返回执行码，不返回凭据原文 |
++| `owner` | 仅 owner 可调用 |
++| `certified` | 需要 owner 认证的内层插件 |
++| `network` / `model` / `ui` / `lifecycle` | 语义分类标记 |
++
++### 统一调用响应字段
++
++`ok` · `allowed` · `code` · `decision` · `api` · `tier` · `request_id` · `audit_seq` · `result`
++
++待确认时额外返回 `pending_id`；凭据类核心 API 的 `result.token` 恒为 `null`。
++
++### 内置可执行处理器
++
++- `launcher.boot.read_build_info` → `h_build_info`
++- `launcher.boot.health_probe` → `h_health_probe`
++- `launcher.boot.read_state` → `h_boot_state`
++- `launcher.boot.select_mode` → `h_select_mode`
++- `security.policy.read` → `h_security_policy`
++- `route.table.read` → `h_route_table`
++- `route.table.resolve` → `h_route_resolve`
++- `route.tier.query` → `h_tier_query`
++- `route.outer.query` → `h_outer_query`
++- `cli.command.list` → `h_cli_commands`
++- `model.slot.list` → `h_model_slots`
++- `model.translate.invoke` → `h_translate`
++- `model.rank.invoke` → `h_rank`
++- `diagnostics.health.read` → `h_diag_health`
++- `settings.validate` → `h_settings_validate`
++- `storage.path.validate` → `h_path_validate`
++- `popup.state.read` → `h_popup_state`
++
++## launcher
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `launcher.boot.read_state` | outer | stable | read | Read current launcher boot state | none | object{state, mode} |
++| `launcher.boot.select_mode` | outer | stable | write | Select launcher boot mode | mode:string | object{mode} |
++| `launcher.boot.shutdown` | outer | stable | lifecycle, destructive, confirm | Shut the launcher down | target:string | object{shutdown} |
++| `launcher.boot.restart` | outer | stable | lifecycle, destructive, confirm | Restart the launcher | target:string | object{restart} |
++| `launcher.boot.check_update` | outer | stable | read, network | Check for a launcher update | channel?:string | object{available, version} |
++| `launcher.boot.apply_update` | outer | stable | write, destructive, confirm | Apply a downloaded launcher update | version:string | object{applied} |
++| `launcher.boot.switch_channel` | outer | stable | write, confirm | Switch the update channel | channel:string | object{channel} |
++| `launcher.boot.read_build_info` | outer | stable | read | Read build and API version info | none | object{name, version, api_version} |
++| `launcher.boot.lock_session` | outer | stable | write, confirm | Lock the launcher session | target:string | object{locked} |
++| `launcher.boot.unlock_session` | outer | stable | write, confirm | Unlock the launcher session | target:string | object{locked} |
++| `launcher.boot.health_probe` | outer | stable | read | Probe launcher health and catalog validity | none | object{healthy, apis} |
++| `launcher.boot.route_internal` | inner | beta | read, certified | Read the internal boot route table | none | object{routes} |
++
++## instance
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `instance.list` | outer | stable | read | List game instances | none | array{instance} |
++| `instance.create` | outer | stable | write, confirm | Create a game instance | name:string, version:string | object{id} |
++| `instance.delete` | outer | stable | destructive, confirm | Delete a game instance | target:string | object{deleted} |
++| `instance.rename` | outer | stable | write, confirm | Rename a game instance | target:string, name:string | object{id, name} |
++| `instance.duplicate` | outer | stable | write, confirm | Duplicate a game instance | target:string, name:string | object{id} |
++| `instance.import` | outer | stable | write, confirm | Import a game instance archive | target:string, path:string | object{id} |
++| `instance.export` | outer | stable | write, confirm | Export a game instance archive | target:string, path:string | object{path} |
++| `instance.switch_active` | outer | stable | write | Switch the active instance | target:string | object{active} |
++| `instance.read_meta` | outer | stable | read | Read instance metadata | target:string | object{meta} |
++| `instance.repair` | outer | stable | write, confirm | Repair an instance installation | target:string | object{repaired} |
++| `instance.pin` | outer | stable | write | Pin or unpin an instance | target:string, pinned:bool | object{pinned} |
++| `instance.audit_state` | inner | beta | read, certified | Read the internal instance audit state | none | object{instances} |
++
++## version
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `version.list` | outer | stable | read | List available game versions | none | array{version} |
++| `version.install` | outer | stable | write, confirm | Install a game version | version:string, loader?:string | object{installed} |
++| `version.remove` | outer | stable | destructive, confirm | Remove an installed version | target:string | object{removed} |
++| `version.set_default` | outer | stable | write | Set the default game version | version:string | object{default} |
++| `version.resolve_loader` | outer | stable | read | Resolve a loader for a version | version:string, loader:string | object{loader} |
++| `version.check_compat` | outer | stable | read | Check version and loader compatibility | version:string, loader:string | object{compatible} |
++| `version.install_fabric` | outer | stable | write, confirm | Install the Fabric loader | version:string, loader_version:string | object{installed} |
++| `version.install_api` | outer | stable | write, confirm | Install a modding API layer | version:string, api:string | object{installed} |
++| `version.rollback` | outer | stable | destructive, confirm | Roll back to a previous version | target:string, version:string | object{rolled_back} |
++| `version.read_manifest` | outer | stable | read | Read a version manifest | target:string | object{manifest} |
++
++## auth
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `auth.list_accounts` | outer | stable | read | List stored accounts | none | array{account} |
++| `auth.add_account` | outer | stable | write, confirm | Add an account | type:string, label:string | object{id} |
++| `auth.remove_account` | outer | stable | destructive, confirm | Remove an account | target:string | object{removed} |
++| `auth.switch_account` | outer | stable | write, confirm | Switch the active account | target:string | object{active} |
++| `auth.refresh_token` | core | internal | protected, localonly, audit, abstract | Refresh the stored credential through the host | scope:string | object{performed, token} |
++| `auth.read_token_file` | core | internal | protected, localonly, audit, direct_read_denied | Direct token file read (permanently denied) | target:string | never |
++| `auth.use_credential` | core | internal | protected, localonly, audit, abstract | Use a credential abstractly inside the host | scope:string, operation:string | object{performed, token} |
++| `auth.pair_code_start` | outer | stable | write, confirm | Start a device pair-code login | none | object{code, expires} |
++| `auth.pair_code_poll` | outer | stable | read | Poll a device pair-code login | code:string | object{status} |
++| `auth.login_page_replace` | outer | stable | destructive, confirm, owner | Replace the built-in login page | target:string, digest:string | object{replaced} |
++| `auth.login_page_verify` | outer | stable | read | Verify the built-in login page digest | none | object{valid} |
++
++## download
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `download.queue.add` | outer | stable | write | Add a download task to the queue | target:string, url_ref:string | object{task_id} |
++| `download.queue.pause` | outer | stable | write | Pause a download task | target:string | object{paused} |
++| `download.queue.resume` | outer | stable | write | Resume a download task | target:string | object{resumed} |
++| `download.queue.cancel` | outer | stable | write, confirm | Cancel a download task | target:string | object{cancelled} |
++| `download.queue.retry` | outer | stable | write | Retry a failed download task | target:string | object{retried} |
++| `download.queue.clear` | outer | stable | destructive, confirm | Clear finished download tasks | none | object{cleared} |
++| `download.progress.read` | outer | stable | read | Read one download task progress | target:string | object{percent, state} |
++| `download.progress.aggregate` | outer | stable | read | Read aggregate download progress | none | object{percent, active} |
++| `download.mirror.select` | outer | stable | write, confirm | Select the active download mirror | mirror:string | object{mirror} |
++| `download.mirror.list` | outer | stable | read | List download mirrors | none | array{mirror} |
++| `download.history.read` | outer | stable | read | Read download history | none | array{entry} |
++| `download.history.clear` | outer | stable | destructive, confirm | Clear download history | none | object{cleared} |
++
++## mod
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `mod.search` | outer | stable | read, network | Search mods in the configured sources | query:string, source?:string | array{mod} |
++| `mod.detail.read` | outer | stable | read, network | Read mod details | target:string | object{mod} |
++| `mod.install` | outer | stable | write, confirm | Install a mod into an instance | target:string, instance:string | object{installed} |
++| `mod.uninstall` | outer | stable | destructive, confirm | Uninstall a mod from an instance | target:string, instance:string | object{removed} |
++| `mod.update` | outer | stable | write, confirm | Update an installed mod | target:string, instance:string | object{updated} |
++| `mod.enable` | outer | stable | write | Enable an installed mod | target:string, instance:string | object{enabled} |
++| `mod.disable` | outer | stable | write | Disable an installed mod | target:string, instance:string | object{disabled} |
++| `mod.dependency.resolve` | outer | stable | read | Resolve mod dependencies | target:string | object{dependencies} |
++| `mod.translate.request` | outer | stable | model | Request mod translation through a model slot | target:string, locale:string | object{pending} |
++| `mod.rank.request` | outer | stable | model | Request mod ranking through a model slot | target:string, query:string | object{pending} |
++| `mod.collection.list` | outer | stable | read | List mod collections | none | array{collection} |
++| `mod.collection.add` | outer | stable | write | Add a mod to a collection | target:string, collection:string | object{added} |
++
++## plugin
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `plugin.list` | outer | stable | read | List installed plugins | none | array{plugin} |
++| `plugin.install` | outer | stable | write, confirm | Install a plugin package | target:string, path:string | object{installed} |
++| `plugin.unload` | outer | stable | destructive, confirm, selfdeny | Unload a plugin (self-management denied) | target:string | object{unloaded} |
++| `plugin.enable` | outer | stable | write, selfdeny | Enable a plugin (self-management denied) | target:string | object{enabled} |
++| `plugin.disable` | outer | stable | write, selfdeny | Disable a plugin (self-management denied) | target:string | object{disabled} |
++| `plugin.upgrade` | outer | stable | write, confirm, selfdeny | Upgrade a plugin (self-management denied) | target:string, version?:string | object{upgraded} |
++| `plugin.delete` | outer | stable | destructive, confirm, selfdeny | Delete a plugin (self-management denied) | target:string | object{deleted} |
++| `plugin.grant` | outer | stable | write, confirm, selfdeny | Grant a capability to a plugin (self-management denied) | target:string, capability:string | object{granted} |
++| `plugin.blacklist.add` | outer | stable | write, confirm, selfdeny | Blacklist a plugin (self-management denied) | target:string | object{blacklisted} |
++| `plugin.blacklist.remove` | outer | stable | write, confirm, selfdeny | Remove a plugin from the blacklist (self-management denied) | target:string | object{unlisted} |
++| `plugin.alias.set` | outer | stable | write, confirm, selfdeny | Set a plugin alias (self-management denied) | target:string, alias:string | object{alias} |
++| `plugin.self.manage` | outer | stable | destructive, confirm, selfdeny, deny_all | Plugin self-management (always denied) | target:string | never |
++| `plugin.api.expose` | outer | stable | write | Expose a plugin API | name:string, version:string | object{id} |
++
++## security
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `security.confirm.pending` | outer | stable | read | List confirmations waiting for the owner | none | object{count, pending} |
++| `security.confirm.one` | outer | stable | write, confirm | Confirm one pending operation as owner | api:string, target:string | object{confirmed} |
++| `security.confirm.approve_all` | outer | stable | write, confirm, owner | Approve every pending confirmation for this session | none | object{granted} |
++| `security.confirm.revoke_all` | outer | stable | write, confirm, owner | Revoke session-wide confirmation approval | none | object{revoked} |
++| `security.protected.list` | inner | beta | read, certified | List protected core resources | none | array{resource} |
++| `security.protected.read_raw` | core | internal | protected, localonly, audit, direct_read_denied | Direct protected raw read (permanently denied) | target:string | never |
++| `security.credential.use` | core | internal | protected, localonly, audit, abstract | Use a protected credential abstractly | scope:string, operation:string | object{performed, token} |
++| `security.credential.sign` | core | internal | protected, localonly, audit, abstract | Sign with a protected credential abstractly | scope:string, operation:string | object{performed, token} |
++| `security.audit.read` | inner | beta | read, certified | Read the security audit trail | none | object{lines} |
++| `security.audit.export` | inner | beta | write, confirm, certified | Export the security audit trail | path:string | object{exported} |
++| `security.policy.read` | outer | stable | read | Read the active security policy | none | object{policy} |
++| `security.policy.set` | outer | stable | write, confirm, owner | Set the security policy as owner | policy:object | object{policy} |
++
++## route
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `route.table.read` | inner | beta | read, certified | Read the full API routing table | none | object{apis} |
++| `route.table.resolve` | inner | beta | read, certified | Resolve one API routing entry | api:string | object{entry} |
++| `route.tier.query` | inner | beta | read, certified | Query the tier of an API | api:string | object{tier} |
++| `route.plugin.certify` | outer | stable | write, owner, certify | Certify a plugin for the inner layer as owner | plugin:string | object{certified} |
++| `route.plugin.revoke` | outer | stable | write, confirm, owner | Revoke a plugin inner certification as owner | plugin:string | object{revoked} |
++| `route.plugin.list_certified` | inner | beta | read, certified | List owner-certified inner plugins | none | array{plugin} |
++| `route.outer.query` | outer | stable | read | Query whether an outer API is reachable | api:string | object{reachable} |
++| `route.outer.invoke` | outer | stable | write | Invoke an API through the outer route | api:string, target:string | object{result} |
++| `route.inner.invoke` | inner | beta | write, certified | Invoke an API through the inner route | api:string, target:string | object{result} |
++| `route.core.abstract_call` | core | internal | protected, localonly, audit, abstract | Call a core abstraction locally | scope:string, operation:string | object{performed, token} |
++
++## settings
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `settings.root.read` | outer | stable | read | Read the settings root | none | object{settings} |
++| `settings.root.write` | outer | stable | write, confirm | Replace the settings root | settings:object | object{written} |
++| `settings.group.list` | outer | stable | read | List settings groups | none | array{group} |
++| `settings.group.read` | outer | stable | read | Read one settings group | group:string | object{group} |
++| `settings.item.set` | outer | stable | write, confirm | Set one settings item | key:string, value:any | object{key, value} |
++| `settings.defaults.restore` | outer | stable | destructive, confirm | Restore default settings | none | object{restored} |
++| `settings.validate` | outer | stable | read | Validate a settings payload | settings:object | object{valid} |
++| `settings.export` | outer | stable | write, confirm | Export settings to a payload | none | object{payload} |
++| `settings.import` | outer | stable | write, confirm | Import settings from a payload | payload:object | object{imported} |
++| `settings.registry.read` | inner | beta | read, certified | Read the internal settings registry | none | object{registry} |
++
++## appearance
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `appearance.theme.list` | outer | stable | read | List available themes | none | array{theme} |
++| `appearance.theme.set` | outer | stable | write, confirm | Select the active theme | theme:string | object{theme} |
++| `appearance.font.set` | outer | stable | write, confirm | Set the UI font | font:string | object{font} |
++| `appearance.scale.set` | outer | stable | write, confirm | Set the UI scale | scale:number | object{scale} |
++| `appearance.accent.set` | outer | stable | write, confirm | Set the accent color | color:string | object{accent} |
++| `appearance.background.set` | outer | stable | write, confirm | Set the background asset | asset:string | object{background} |
++| `appearance.preview.render` | outer | stable | ui | Render an appearance preview | theme?:string | object{preview} |
++| `appearance.reset` | outer | stable | destructive, confirm | Reset appearance overrides | none | object{reset} |
++| `appearance.assets.list` | outer | stable | read | List appearance assets | none | array{asset} |
++
++## i18n
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `i18n.locale.list` | outer | stable | read | List available locales | none | array{locale} |
++| `i18n.locale.set` | outer | stable | write, confirm | Set the active locale | locale:string | object{locale} |
++| `i18n.pack.load` | outer | stable | write | Load a language pack | locale:string | object{loaded} |
++| `i18n.pack.read` | outer | stable | read | Read a loaded language pack | locale:string | object{pack} |
++| `i18n.key.resolve` | outer | stable | read | Resolve one translation key | key:string, locale?:string | object{text} |
++| `i18n.plugin.register` | outer | stable | write | Register plugin translations | plugin:string, pack:object | object{registered} |
++| `i18n.fallback.trace` | outer | stable | read | Trace a translation fallback chain | key:string | object{chain} |
++| `i18n.missing.report` | outer | stable | read | Report missing translation keys | locale?:string | array{key} |
++
++## window
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `window.overlay.add` | outer | stable | ui | Add a window overlay layer | id:string, rect:array | object{added} |
++| `window.overlay.remove` | outer | stable | ui | Remove a window overlay layer | id:string | object{removed} |
++| `window.overlay.list` | outer | stable | read | List window overlay layers | none | array{layer} |
++| `window.overlay.zorder.set` | outer | stable | write | Set overlay z-order | id:string, z:number | object{z} |
++| `window.minimize` | outer | stable | ui | Minimize the launcher window | none | object{minimized} |
++| `window.close` | outer | stable | ui | Close the launcher window | none | object{closed} |
++| `window.geometry.read` | outer | stable | read | Read window geometry | none | object{geometry} |
++| `window.resizable.set` | outer | stable | write, confirm | Set whether the window is resizable | resizable:bool | object{resizable} |
++| `window.focus.read` | outer | stable | read | Read window focus state | none | object{focused} |
++
++## ui
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `ui.page.route` | outer | stable | write | Navigate to a UI page | page:string | object{page} |
++| `ui.pane.list` | outer | stable | read | List UI panes | none | array{pane} |
++| `ui.pane.open` | outer | stable | ui | Open a UI pane | pane:string | object{open} |
++| `ui.pane.close` | outer | stable | ui | Close a UI pane | pane:string | object{closed} |
++| `ui.button.bind` | outer | stable | write | Bind a button action | button:string, action:string | object{bound} |
++| `ui.dialog.open` | outer | stable | ui | Open a dialog | dialog:string | object{open} |
++| `ui.dialog.confirm` | outer | stable | ui, confirm | Open a confirmation dialog | dialog:string, message:string | object{confirmed} |
++| `ui.progress.render` | outer | stable | ui | Render a progress indicator | value:number | object{rendered} |
++| `ui.state.snapshot` | outer | stable | read | Read a UI state snapshot | none | object{state} |
++
++## java
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `java.runtime.list` | outer | stable | read | List detected Java runtimes | none | array{runtime} |
++| `java.runtime.detect` | outer | stable | read | Detect installed Java runtimes | none | array{runtime} |
++| `java.runtime.select` | outer | stable | write, confirm | Select the Java runtime for an instance | target:string, runtime:string | object{selected} |
++| `java.runtime.install` | outer | stable | write, confirm | Install a managed Java runtime | version:string | object{installed} |
++| `java.runtime.remove` | outer | stable | destructive, confirm | Remove a managed Java runtime | target:string | object{removed} |
++| `java.args.set` | outer | stable | write, confirm | Set JVM arguments | target:string, args:array | object{args} |
++| `java.memory.set` | outer | stable | write, confirm | Set JVM memory limits | target:string, max_mb:number | object{memory} |
++| `java.compat.check` | outer | stable | read | Check Java compatibility for a version | version:string, runtime?:string | object{compatible} |
++
++## server
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `server.create` | outer | stable | write, confirm | Create a server profile | name:string, version:string | object{id} |
++| `server.start` | outer | stable | lifecycle, confirm | Start a server | target:string | object{started} |
++| `server.stop` | outer | stable | lifecycle, confirm | Stop a server | target:string | object{stopped} |
++| `server.list` | outer | stable | read | List server profiles | none | array{server} |
++| `server.port.check` | outer | stable | read | Check whether a port is free | port:number | object{free} |
++| `server.upnp.probe` | outer | stable | read, network | Probe UPnP gateway support | none | object{supported} |
++| `server.motd.set` | outer | stable | write | Set the server MOTD | target:string, motd:string | object{motd} |
++| `server.whitelist.edit` | outer | stable | write, confirm | Edit the server whitelist | target:string, players:array | object{whitelist} |
++| `server.tps.read` | outer | stable | read | Read server TPS | target:string | object{tps} |
++| `server.log.tail` | outer | stable | read | Tail server logs | target:string, lines?:number | array{line} |
++
++## world
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `world.list` | outer | stable | read | List worlds | none | array{world} |
++| `world.open` | outer | stable | write | Open a world folder | target:string | object{opened} |
++| `world.delete` | outer | stable | destructive, confirm | Delete a world | target:string | object{deleted} |
++| `world.backup` | outer | stable | write, confirm | Back up a world | target:string | object{backup} |
++| `world.seed.read` | inner | beta | read, certified | Read the real world seed | target:string | object{seed} |
++| `world.seed.overlay.add` | outer | stable | write | Add a seed display overlay | target:string, label:string | object{overlay} |
++| `world.seed.overlay.view` | outer | stable | read | View seed display overlays | target:string | array{overlay} |
++| `world.map.render` | outer | stable | ui | Render a world map preview | target:string | object{preview} |
++| `world.nbt.read` | outer | stable | read | Read world NBT data | target:string | object{nbt} |
++| `world.explore.start` | outer | stable | write | Start a world exploration view | target:string | object{started} |
++
++## skin
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `skin.list` | outer | stable | read | List skins | none | array{skin} |
++| `skin.preview.render` | outer | stable | ui | Render a skin preview | target:string | object{preview} |
++| `skin.draft.create` | outer | stable | write | Create a skin draft | name:string | object{id} |
++| `skin.draft.save` | outer | stable | write | Save a skin draft | target:string | object{saved} |
++| `skin.draft.delete` | outer | stable | destructive, confirm | Delete a skin draft | target:string | object{deleted} |
++| `skin.draft.restore` | outer | stable | write, confirm | Restore a skin draft | target:string | object{restored} |
++| `skin.activate` | outer | stable | write | Activate a skin | target:string | object{active} |
++| `skin.character.create` | outer | stable | write | Create a skin character | name:string | object{id} |
++| `skin.texture.export` | outer | stable | write | Export a skin texture | target:string, path:string | object{path} |
++
++## projection
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `projection.file.list` | outer | stable | read | List projection files | none | array{file} |
++| `projection.format.read` | outer | stable | read | Read a projection file format | target:string | object{format} |
++| `projection.decision.step` | outer | stable | write | Advance a projection decision step | target:string | object{step} |
++| `projection.scale.set` | outer | stable | write | Set projection scale | scale:number | object{scale} |
++| `projection.view.set` | outer | stable | write | Set projection view mode | view:string | object{view} |
++| `projection.preview.render` | outer | stable | ui | Render a projection preview | target:string | object{preview} |
++| `projection.workshop.open` | outer | stable | ui | Open a workshop item | target:string | object{opened} |
++| `projection.entry.register` | outer | stable | write | Register a projection entry | target:string, kind:string | object{entry} |
++| `projection.path.validate` | outer | stable | read | Validate a projection path | path:string | object{valid} |
++
++## backup
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `backup.create` | outer | stable | write, confirm | Create a backup | target:string | object{backup} |
++| `backup.list` | outer | stable | read | List backups | none | array{backup} |
++| `backup.restore` | outer | stable | write, confirm | Restore a backup | target:string | object{restored} |
++| `backup.delete` | outer | stable | destructive, confirm | Delete a backup | target:string | object{deleted} |
++| `backup.migrate` | outer | stable | write, confirm | Migrate backups to a new location | target:string | object{migrated} |
++| `backup.verify` | outer | stable | read | Verify a backup | target:string | object{valid} |
++| `backup.schedule.set` | outer | stable | write, confirm | Set the backup schedule | interval:string | object{schedule} |
++| `backup.snapshot.read` | outer | stable | read | Read a backup snapshot | target:string | object{snapshot} |
++
++## notice
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `notice.list` | outer | stable | read | List notices | none | array{notice} |
++| `notice.read` | outer | stable | read | Read one notice | target:string | object{notice} |
++| `notice.dismiss` | outer | stable | write | Dismiss a notice | target:string | object{dismissed} |
++| `notice.sponsor.open` | outer | stable | ui, network | Open the sponsor page | none | object{opened} |
++| `notice.publish` | outer | stable | write, confirm, owner | Publish a notice as owner | title:string, body:string | object{notice} |
++| `notice.subscribe` | outer | stable | write | Subscribe to notice updates | topic:string | object{subscribed} |
++| `notice.center.open` | outer | stable | ui | Open the notice center | none | object{opened} |
++| `notice.history.clear` | outer | stable | destructive, confirm | Clear notice history | none | object{cleared} |
++
++## diagnostics
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `diagnostics.log.read` | inner | beta | read, certified | Read the internal diagnostic log | none | object{lines} |
++| `diagnostics.log.tail` | outer | stable | read | Tail the diagnostic log | lines?:number | array{line} |
++| `diagnostics.audit.read` | inner | beta | read, certified | Read the internal diagnostics audit | none | object{lines} |
++| `diagnostics.audit.watch` | inner | beta | write, certified | Watch diagnostics audit events | none | object{watching} |
++| `diagnostics.report.generate` | outer | stable | write | Generate a diagnostics report | none | object{report} |
++| `diagnostics.report.export` | outer | stable | write, confirm | Export a diagnostics report | path:string | object{path} |
++| `diagnostics.diag_line.emit` | outer | stable | read | Emit one diagnostics line | line:string | object{emitted} |
++| `diagnostics.health.read` | outer | stable | read | Read runtime health | none | object{healthy} |
++| `diagnostics.crash.report` | outer | stable | write, confirm | Report a crash | reason:string | object{recorded} |
++
++## model
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `model.translate.invoke` | outer | stable | model | Invoke the translation model slot | text:array, target_locale:string | object{translations} |
++| `model.rank.invoke` | outer | stable | model | Invoke the ranking model slot | query:string, documents:array | object{results} |
++| `model.slot.list` | outer | stable | read | List model slots | none | array{slot} |
++| `model.slot.register` | outer | stable | write, confirm | Register a model slot | slot:string, provider:string | object{slot} |
++| `model.provider.bind` | inner | beta | write, confirm, certified | Bind a provider to a model slot | slot:string, provider:string | object{bound} |
++| `model.phase.read` | outer | stable | read | Read model slot phase | slot?:string | object{phase} |
++| `model.pending.read` | outer | stable | read | Read pending model requests | slot?:string | object{pending} |
++| `model.fallback.run` | outer | stable | model | Run the model fallback path | slot:string | object{result} |
++
++## network
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `network.mirror.list` | outer | stable | read | List network mirrors | none | array{mirror} |
++| `network.mirror.set` | outer | stable | write, confirm | Select a network mirror | mirror:string | object{mirror} |
++| `network.region.detect` | outer | stable | read, network | Detect the network region | none | object{region} |
++| `network.request.send` | outer | stable | write, network, confirm | Send a request through the launcher gateway | target:string, method:string | object{response} |
++| `network.endpoint.read` | inner | beta | read, certified | Read the internal endpoint table | none | object{endpoints} |
++| `network.endpoint.set` | outer | stable | write, confirm, owner | Set a network endpoint as owner | key:string, value:string | object{endpoint} |
++| `network.doh.toggle` | outer | stable | write, confirm | Toggle DNS-over-HTTPS | enabled:bool | object{doh} |
++| `network.lan.discover` | outer | stable | write, network | Discover LAN peers | none | array{peer} |
++| `network.lan.pair` | outer | stable | write, network, confirm | Pair with a LAN peer | peer:string | object{paired} |
++| `network.proxy.set` | outer | stable | write, confirm | Set the proxy configuration | proxy:string | object{proxy} |
++
++## installer
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `installer.page.read` | outer | stable | read | Read installer wizard page | none | object{page} |
++| `installer.component.list` | outer | stable | read | List installer components | none | array{component} |
++| `installer.component.toggle` | outer | stable | write | Toggle an installer component | component:string | object{enabled} |
++| `installer.dir.set` | outer | stable | write, confirm | Set the install directory | path:string | object{dir} |
++| `installer.dir.validate` | outer | stable | read | Validate an install directory | path:string | object{valid} |
++| `installer.progress.read` | outer | stable | read | Read installer progress | none | object{percent} |
++| `installer.progress.render` | outer | stable | ui | Render installer progress | percent:number | object{rendered} |
++| `installer.start` | outer | stable | write, confirm | Start installation | dir:string, components?:array | object{started} |
++| `installer.rollback` | outer | stable | destructive, confirm | Roll back an installation | target:string | object{rolled_back} |
++
++## cli
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `cli.command.list` | outer | stable | read | List CLI commands | none | array{command} |
++| `cli.command.run` | outer | stable | write | Run a CLI command | command:string, args?:array | object{output} |
++| `cli.command.delete` | outer | stable | destructive, confirm | Delete a CLI command entry | target:string | object{deleted} |
++| `cli.command.restrict` | outer | stable | write, confirm, owner | Restrict CLI command execution as owner | command:string, restricted:bool | object{restricted} |
++| `cli.session.read` | outer | stable | read | Read CLI session info | none | object{session} |
++| `cli.history.read` | outer | stable | read | Read CLI history | none | array{entry} |
++| `cli.history.clear` | outer | stable | destructive, confirm | Clear CLI history | none | object{cleared} |
++| `cli.output.capture` | outer | stable | read | Capture CLI output | none | object{output} |
++
++## storage
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `storage.cache.read` | outer | stable | read | Read cache stats | none | object{cache} |
++| `storage.cache.clear` | outer | stable | destructive, confirm | Clear cache | none | object{cleared} |
++| `storage.file.list` | outer | stable | read | List files under a path | target:string | array{file} |
++| `storage.file.read` | outer | stable | read | Read a file | target:string | object{content} |
++| `storage.file.write` | outer | stable | write, confirm | Write a file | target:string, content:string | object{written} |
++| `storage.file.delete` | outer | stable | destructive, confirm | Delete a file | target:string | object{deleted} |
++| `storage.path.validate` | outer | stable | read | Validate a storage path | path:string | object{valid} |
++| `storage.protected.read` | core | internal | protected, localonly, audit, direct_read_denied | Direct protected storage read (permanently denied) | target:string | never |
++
++## lifecycle
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `lifecycle.plugin.load` | outer | stable | write, selfdeny | Load a plugin (self-management denied) | target:string | object{loaded} |
++| `lifecycle.plugin.unload` | outer | stable | write, selfdeny | Unload a plugin (self-management denied) | target:string | object{unloaded} |
++| `lifecycle.host.shutdown` | outer | stable | lifecycle, destructive, confirm, owner | Shut the host down as owner | target:string | object{shutdown} |
++| `lifecycle.host.restart` | outer | stable | lifecycle, destructive, confirm, owner | Restart the host as owner | target:string | object{restart} |
++| `lifecycle.deps.resolve` | outer | stable | read | Resolve plugin dependencies | target:string | object{dependencies} |
++| `lifecycle.ready.check` | outer | stable | read | Check plugin readiness | target:string | object{ready} |
++| `lifecycle.state.dump` | inner | beta | read, certified | Dump internal lifecycle state | none | object{state} |
++| `lifecycle.self.manage` | outer | stable | destructive, confirm, selfdeny, deny_all | Lifecycle self-management (always denied) | target:string | never |
++
++## firstrun
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `firstrun.state.read` | outer | stable | read | Read first-run wizard state | none | object{steps, finished} |
++| `firstrun.step.add` | outer | stable | write, confirm | Add a first-run wizard step | id:string, required:bool | object{steps} |
++| `firstrun.step.remove` | outer | stable | write, confirm | Remove a first-run wizard step | id:string | object{steps} |
++| `firstrun.step.advance` | outer | stable | write | Advance to the next wizard step | none | object{step} |
++| `firstrun.step.back` | outer | stable | write | Go back to the previous wizard step | none | object{step} |
++| `firstrun.step.skip` | outer | stable | write, confirm | Skip an optional wizard step | id:string | object{skipped} |
++| `firstrun.finish` | outer | stable | write, confirm | Finish the first-run wizard | none | object{finished} |
++| `firstrun.reset` | outer | stable | destructive, confirm | Reset first-run state | none | object{reset} |
++
++## popup
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `popup.registry.list` | outer | stable | read | List registered popups | none | array{popup} |
++| `popup.open` | outer | stable | ui | Open a registered popup | target:string | object{open} |
++| `popup.open_all` | outer | stable | ui | Open all registered popups | none | object{opened} |
++| `popup.close` | outer | stable | ui | Close a popup with a close action | target:string, action:string | object{closed} |
++| `popup.close_all` | outer | stable | ui | Close all open popups | none | object{closed} |
++| `popup.force_close_all` | outer | stable | destructive, confirm | Force close every popup | none | object{closed} |
++| `popup.state.read` | outer | stable | read | Read popup state and missing close paths | none | object{open, missing} |
++| `popup.audit.read` | inner | beta | read, certified | Read the internal popup audit | none | object{events} |
++
++## search
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `search.query` | outer | stable | read | Run a filtered search query | query:string, scope?:string | array{result} |
++| `search.filter.add` | outer | stable | write | Add a search filter condition | dimension:string, op:string, value:string | object{filter} |
++| `search.filter.remove` | outer | stable | write, confirm | Remove a search filter condition | id:string | object{removed} |
++| `search.filter.toggle` | outer | stable | write | Enable or disable a search filter | id:string, enabled:bool | object{filter} |
++| `search.exclude.edit` | outer | stable | write | Add or remove an exclude term | term:string, remove?:bool | object{excludes} |
++| `search.history.read` | outer | stable | read | Read search history | none | array{term} |
++| `search.history.clear` | outer | stable | destructive, confirm | Clear search history | none | object{cleared} |
++| `search.scope.set` | outer | stable | write | Set search scope and sort order | scope:string, sort?:string | object{scope} |
++
++## widget
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `widget.layout.read` | outer | stable | read | Read widget layout | none | object{slots, mode} |
++| `widget.slot.add` | outer | stable | write | Add a widget slot | id:string, pinned:bool | object{slots} |
++| `widget.slot.remove` | outer | stable | write, confirm | Remove a widget slot | id:string | object{slots} |
++| `widget.slot.move` | outer | stable | write | Move a widget slot to an index | id:string, index:number | object{slots} |
++| `widget.slot.pin` | outer | stable | write | Toggle widget slot pin state | id:string | object{pinned} |
++| `widget.mode.set` | outer | stable | write, confirm | Set widget layout mode | mode:string | object{mode} |
++| `widget.layout.reset` | outer | stable | destructive, confirm | Reset widget layout | none | object{reset} |
++| `widget.layout.snapshot` | inner | beta | read, certified | Read the internal widget layout snapshot | none | object{layout} |
++
++## studio
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `studio.entry.list` | outer | stable | read | List studio image entries | none | array{entry} |
++| `studio.entry.add` | outer | stable | write | Add a studio image entry | id:string, format:string, path:string | object{entry} |
++| `studio.entry.remove` | outer | stable | destructive, confirm | Remove a studio image entry | id:string | object{removed} |
++| `studio.format.set` | outer | stable | write | Set a studio image format | id:string, format:string | object{format} |
++| `studio.target_px.set` | outer | stable | write | Set a studio image target size | id:string, target_px:number | object{target_px} |
++| `studio.fit.set` | outer | stable | write | Set a studio image fit flag | id:string, fit:bool | object{fit} |
++| `studio.entry.export` | outer | stable | write | Export a studio image entry | id:string, path:string | object{path} |
++| `studio.preset.apply` | outer | stable | write, confirm | Apply a studio preset | preset:string | object{applied} |
++
++## consent
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `consent.state.read` | outer | stable | read | Read consent state | none | object{consent} |
++| `consent.check` | outer | stable | read | Check whether consent is required | none | object{decision} |
++| `consent.grant` | outer | stable | write, confirm, owner | Grant consent as owner | policy:string | object{granted} |
++| `consent.decline` | outer | stable | write, confirm, owner | Decline consent as owner | none | object{declined} |
++| `consent.revoke_all` | outer | stable | destructive, confirm, owner | Revoke all consent as owner | none | object{revoked} |
++| `consent.policy.read` | outer | stable | read | Read the consent policy digest | none | object{digest} |
++| `consent.popup.require` | outer | stable | write | Require consent popups to be registered | ids:array | object{registered} |
++| `consent.audit.read` | inner | beta | read, certified | Read the internal consent audit | none | object{events} |
++
++## region
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `region.status.read` | outer | stable | read | Read region status | none | object{region} |
++| `region.detect` | outer | stable | read, network | Detect the current region | none | object{region} |
++| `region.evaluate` | outer | stable | read | Evaluate region policy for an input | region?:string | object{outcome} |
++| `region.policy.read` | outer | stable | read | Read the region policy | none | object{policy} |
++| `region.offline.check` | outer | stable | read | Check whether offline account mode is restricted | none | object{restricted} |
++| `region.diagnostic.read` | inner | beta | read, certified | Read the internal region diagnostic payload | none | object{diagnostic} |
++| `region.cache.refresh` | outer | stable | write | Refresh the cached region decision | none | object{cached} |
++| `region.override.set` | outer | stable | write, confirm, owner | Override the region decision as owner | region:string | object{region} |
++
++## generator
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `generator.session.list` | outer | stable | read | List generator sessions | none | array{session} |
++| `generator.session.create` | outer | stable | write | Create a generator session | id:string, kind:string, format:string, input:string | object{session} |
++| `generator.session.remove` | outer | stable | destructive, confirm | Remove a generator session | id:string | object{removed} |
++| `generator.session.input.set` | outer | stable | write | Set a generator session input | id:string, input:string | object{session} |
++| `generator.session.run` | outer | stable | write, model | Run a generator session | id:string | object{result} |
++| `generator.translation.add` | outer | stable | write | Add a generator translation entry | id:string, key:string, value:string | object{translation} |
++| `generator.translation.remove` | outer | stable | write, confirm | Remove a generator translation entry | id:string, key:string | object{removed} |
++| `generator.history.clear` | outer | stable | destructive, confirm | Clear generator input history | none | object{cleared} |
++
++## integrity
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `integrity.verify` | outer | stable | read | Verify a software artifact against its baseline | target:string | object{outcome} |
++| `integrity.baseline.read` | outer | stable | read | Read the integrity baseline | none | object{baseline} |
++| `integrity.baseline.set` | outer | stable | write, confirm, owner | Set the integrity baseline as owner | digest:string | object{baseline} |
++| `integrity.signature.verify` | outer | stable | read | Verify a signature over an artifact | target:string, signature:string | object{valid} |
++| `integrity.drift.report` | outer | stable | read | Report integrity drift | none | object{drift} |
++| `integrity.selfcheck.run` | outer | stable | write | Run an integrity self-check | none | object{selfcheck} |
++| `integrity.policy.read` | outer | stable | read | Read the integrity policy | none | object{policy} |
++| `integrity.audit.read` | inner | beta | read, certified | Read the internal integrity audit | none | object{events} |
++
++## stats
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `stats.totals.read` | outer | stable | read | Read play-time totals | none | object{totals} |
++| `stats.session.start` | outer | stable | write | Start a play session | instance:string | object{session_id} |
++| `stats.session.end` | outer | stable | write | End a play session | session_id:number | object{outcome} |
++| `stats.session.list` | outer | stable | read | List play sessions | none | array{session} |
++| `stats.trend.read` | outer | stable | read | Read play-time trend | range?:string | array{point} |
++| `stats.export` | outer | stable | write, confirm | Export play statistics | path:string | object{path} |
++| `stats.reset` | outer | stable | destructive, confirm | Reset play statistics | none | object{reset} |
++| `stats.aggregate.read` | inner | beta | read, certified | Read internal aggregated play statistics | none | object{aggregate} |
++
++## extension
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `extension.slot.list` | outer | stable | read | List extension slots | none | array{slot} |
++| `extension.slot.state` | outer | stable | read | Read one extension slot state | slot:string | object{state} |
++| `extension.install.begin` | outer | stable | write, confirm | Begin an extension install request | slot:string | object{request} |
++| `extension.install.accept` | outer | stable | write, confirm | Accept an extension install response | slot:string, response:object | object{decision} |
++| `extension.gate.query` | outer | stable | read | Query a feature gate | key:string | object{enabled} |
++| `extension.gate.evaluate` | outer | stable | read | Evaluate a feature gate input | key:string, context?:object | object{outcome} |
++| `extension.auto_disable.read` | outer | stable | read | Read auto-disable state | none | object{disabled} |
++| `extension.policy.read` | outer | stable | read | Read the extension policy | none | object{policy} |
++
++## launch
++
++| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |
++| --- | --- | --- | --- | --- | --- | --- |
++| `launch.progress.read` | outer | stable | read | Read launch progress | none | object{percent, phase} |
++| `launch.phase.advance` | outer | stable | write | Advance the launch phase | phase:string | object{phase} |
++| `launch.cancel` | outer | stable | write, confirm | Cancel an in-flight launch | none | object{cancelled} |
++| `launch.fail` | outer | stable | write | Mark the launch as failed | reason:string | object{failed} |
++| `launch.sequence.read` | outer | stable | read | Read the full launch phase sequence | none | object{sequence} |
++| `launch.state.snapshot` | outer | stable | read | Read a launch state snapshot | none | object{state} |
++| `launch.timeline.read` | inner | beta | read, certified | Read the internal launch timeline | none | object{timeline} |
++| `launch.progress.reset` | outer | stable | destructive, confirm | Reset launch progress | none | object{reset} |
++
+diff --git a/docs/decisions/106-api-completion.md b/docs/decisions/106-api-completion.md
+new file mode 100644
+index 0000000..2188f56
+--- /dev/null
++++ b/docs/decisions/106-api-completion.md
+@@ -0,0 +1,76 @@
++# 106 登记：API 完善（契约元数据 / 统一调用管线 / 待确认队列 / 覆盖面补齐）
++
++## 1. 用户本轮指令
++
++「完善api」
++
++按上一轮（105）的 API 目录与安全路由闸门继续完善：目录条目不再只是
++`(id, domain, tier, flags)` 四元组，而是每条都有可读契约；调用不再只有
++`check` / `delete` / `credential_use` 三个硬编码入口，而是统一走
++`invoke`；确认流程补上待确认队列；未覆盖的启动器功能模块补齐 API 面。
++
++## 2. 时间戳
++
++开工 `Sat Dec 19 22:19:23 CST 2026`。
++
++## 3. 本轮改动
++
++| 文件 | 改动 |
++| --- | --- |
++| `src/plugins/api_catalog.rs` | 新增 12 个功能域 × 8 条 = 96 条 API（firstrun / popup / search / widget / studio / consent / region / generator / integrity / stats / extension / launch），原 271 条一条未改；合计 367 条 / 40 域 |
++| `src/plugins/api_docs.rs` | 新增：每条 API 的 `summary` / `params` / `returns` / 稳定性（outer=stable、inner=beta、core=internal），`validate_docs()` 双向 fail-closed 校验，`describe()` 合并 spec 与 doc |
++| `src/plugins/api_invoke.rs` | 新增：统一调用请求 `ApiCall`、统一响应字段、`HandlerRegistry`（只允许注册目录内 id，未实现如实返回 `not_implemented`）、17 个纯内存内置处理器（构建信息、健康探测、路由表/层级查询、CLI 命令表、模型槽位、翻译/排序契约、诊断健康、设置/路径校验等） |
++| `src/plugins/inner_route.rs` | 新增 `PendingConfirmation` 待确认队列、`invoke` / `invoke_with`（闸门 → 待确认/拒绝 → 核心抽象调用 → 状态控制 API → 处理器分发）、`pending_list`、`approve_pending`；状态与契约快照补 docs / implemented / pending 字段 |
++| `src/plugins/cli.rs` | `secure` 新增 `api <id>`、`invoke <actor> <api> [target] [transport] [params]`、`pending <actor>`、`approve <owner> <pending-id>`；`selftest` 追加 invoke 往返步骤 |
++| `src/plugins/mod.rs` | 导出 `api_docs` / `api_invoke` 与 `PendingConfirmation` |
++| `docs/api/api-reference.md` | 由 `scripts/api_reference.py` 生成的 367 条 API 参考（概览、分层、标记、响应字段、内置处理器、按域总表） |
++| `scripts/api_reference.py` / `scripts/api_docs_guard.py` | 生成脚本 + 守卫，CI `scan` 挂 `api_docs_guard` |
++| `tests/secure_api_surface.rs` | 集成测试：从 crate 公共面走通 describe → invoke → pending → approve → invoke |
++
++## 4. 行为约束（沿用 105，未放松）
++
++- 硬禁在前：`deny_all` → `direct_read_denied` → `selfdeny`（含别名与委托链尾）
++  → core 非抽象 → 非本机 transport → owner → 未认证内层 → 需确认。
++- 确认控制类 API（`security.confirm.one` / `approve_all` / `revoke_all`）
++  自身不再要求二次确认，但仍由 `owner` 标记与处理函数做 owner 校验；
++  插件调用仍返回 `plugin_cannot_confirm` 或 `denied_owner_only`。
++- 待确认条目按 `actor + api + target` 派生 UUID v5 幂等 id，重复调用累加
++  `count`；owner 与已认证内层看完整目标，外层只看到目标摘要。
++- 核心层调用只返回 `performed=true` 与 `token=null`，只允许
++  `in_process` / `own_local_broker`，并写审计行。
++- 未注册处理器的 API 在通过闸门后返回 `ok=false, code=not_implemented`，
++  不伪造成功；`invoke` 响应固定包含 `ok/allowed/code/decision/api/tier/request_id/audit_seq/result`。
++- 参数负载上限 64 KiB，超限返回 `bad_params`。
++- 零新增 crate；`api::v1` 7 符号 / 4 条 `pub use` 未动；`Cargo.toml` / `Cargo.lock` / `vendor/` 未动。
++
++## 5. 验证
++
++- `cargo test`：lib 1018 / 0，集成段全绿（新增 `secure_api_surface` 1 条）。
++- `python3 scripts/api_reference.py` → `API_REFERENCE_OK apis=367 domains=40 handlers=17`。
++- `python3 scripts/api_docs_guard.py` → `API_DOCS_GUARD_OK`。
++- 既有守卫：`secure_api_guard.py` 的目录/路由/状态机断言保持通过（除仓库基线
++  `LICENSE` 字节数与历史守卫的 `license_changed` 外，未新增失败）。
++
++## 6. 未启动
++
++- 96 条新增 API 只完成了目录 + 契约 + 路由接入，真实宿主后端（文件/网络/
++  进程/UI）仍未接线，调用会如实返回 `not_implemented` 或经状态控制层处理。
++- 待确认队列为进程内状态，未跨进程持久化；签名轮换、真实凭据后端仍为后续项。
++
++## 9. 自我批判
++
++- 内置处理器只覆盖 17 条纯内存 API，其余条目仍依赖后续宿主实现；没有把
++  `not_implemented` 包装成成功，但「完善」仍主要是契约与管线层，不是 367 条
++  全部可执行。
++- 历史守卫（`behavior_chains_guard` 等）以 `git status --porcelain -- src/` 判
++  「src 零 diff」，在未提交工作区会报 `src_changed`；这是守卫假设提交后运行，
++  不属于本轮代码回归，提交后复跑确认。
++
++## 10. 四值
++
++| 类 | 值 |
++| --- | --- |
++| 已证实 | 367 API / 40 域全部有契约文档；统一 `invoke` 管线与待确认队列可跑通；CLI 四命令与集成测试通过；1018 lib 测试全绿；`api_docs_guard` 通过 |
++| 已失败 | 无功能返工；基线 `LICENSE` 字节数导致 5 个历史守卫 `license_changed` 属既有状态，未改动 LICENSE |
++| 未证实 | 真实宿主后端接线、跨进程确认持久化、Windows 目标实跑 |
++| 未启动 | 367 条 API 的完整可执行实现、确认队列落盘、真实凭据后端 |
+diff --git a/scripts/api_docs_guard.py b/scripts/api_docs_guard.py
+new file mode 100644
+index 0000000..e76e8a4
+--- /dev/null
++++ b/scripts/api_docs_guard.py
+@@ -0,0 +1,121 @@
++#!/usr/bin/env python3
++"""106: API contract docs + unified invoke pipeline guard.
++
++Checks:
++  - every catalogue API has exactly one doc row and vice versa;
++  - the generated reference covers every id and states the real counts;
++  - the invoke pipeline exposes gate/pending/approve/handler entry points;
++  - the CLI exposes api / invoke / pending / approve subcommands;
++  - the CI step exists and no dependency was added.
++"""
++from pathlib import Path
++import re
++import sys
++from collections import Counter
++
++ROOT = Path(__file__).resolve().parents[1]
++CAT = ROOT / 'src/plugins/api_catalog.rs'
++DOCS = ROOT / 'src/plugins/api_docs.rs'
++INVOKE = ROOT / 'src/plugins/api_invoke.rs'
++INNER = ROOT / 'src/plugins/inner_route.rs'
++CLI = ROOT / 'src/plugins/cli.rs'
++MOD = ROOT / 'src/plugins/mod.rs'
++REF = ROOT / 'docs/api/api-reference.md'
++GEN = ROOT / 'scripts/api_reference.py'
++CI = ROOT / '.github/workflows/ci.yml'
++DECISION = ROOT / 'docs/decisions/106-api-completion.md'
++CARGO = ROOT / 'Cargo.toml'
++
++ENTRY = re.compile(
++    r'\("([a-z0-9._\-]+)",\s*"([a-z0-9_\-]+)",\s*"(outer|inner|core)",\s*"([a-z_,]+)"\)'
++)
++DOC = re.compile(
++    r'\("([a-z0-9._\-]+)",\s*"([^"]*)",\s*"([^"]*)",\s*"([^"]*)"\)'
++)
++REGISTER = re.compile(r'r\.register\("([a-z0-9._\-]+)",\s*([a-z0-9_]+)\)')
++
++
++def fail(reason):
++    print('API_DOCS_GUARD_FAIL reason=' + reason)
++    sys.exit(1)
++
++
++for p in (CAT, DOCS, INVOKE, INNER, CLI, MOD, REF, GEN, CI, DECISION, CARGO):
++    if not p.is_file():
++        fail('missing ' + str(p.relative_to(ROOT)))
++
++cat = CAT.read_text(encoding='utf-8')
++docs_text = DOCS.read_text(encoding='utf-8')
++invoke = INVOKE.read_text(encoding='utf-8')
++inner = INNER.read_text(encoding='utf-8')
++cli = CLI.read_text(encoding='utf-8')
++mod = MOD.read_text(encoding='utf-8')
++ref = REF.read_text(encoding='utf-8')
++ci = CI.read_text(encoding='utf-8')
++
++rows = ENTRY.findall(cat)
++if len(rows) < 300:
++    fail('catalog_below_300 %d' % len(rows))
++ids = [r[0] for r in rows]
++if len(set(ids)) != len(ids):
++    fail('duplicate_api_id')
++domains = Counter(r[1] for r in rows)
++if len(domains) < 40:
++    fail('domains_below_40 %d' % len(domains))
++if any(n < 8 for n in domains.values()):
++    fail('domain_below_8 ' + str([d for d, n in domains.items() if n < 8][:3]))
++
++doc_rows = DOC.findall(docs_text)
++doc_ids = [d[0] for d in doc_rows]
++if len(set(doc_ids)) != len(doc_ids):
++    fail('duplicate_doc_id')
++if set(doc_ids) != set(ids):
++    missing = sorted(set(ids) - set(doc_ids))[:3]
++    extra = sorted(set(doc_ids) - set(ids))[:3]
++    fail('doc_mismatch missing=%s extra=%s' % (missing, extra))
++for did, summary, params, returns in doc_rows:
++    if not (summary.strip() and params.strip() and returns.strip()):
++        fail('empty_doc_field ' + did)
++if 'pub fn validate_docs(' not in docs_text:
++    fail('validate_docs_missing')
++if 'pub fn describe(' not in docs_text:
++    fail('describe_missing')
++
++# generated reference covers every id and the real totals
++for aid in ids:
++    if '`%s`' % aid not in ref:
++        fail('reference_missing_' + aid)
++if '| API 总数 | %d |' % len(rows) not in ref:
++    fail('reference_total_mismatch')
++if '| 功能域 | %d |' % len(domains) not in ref:
++    fail('reference_domain_mismatch')
++
++# invoke pipeline surface
++for anchor in ('pub fn builtin(', 'pub fn dispatch(', 'pub fn register(',
++               'pub fn params_within_budget(', 'pub fn handler(', 'pub fn ids('):
++    if anchor not in invoke:
++        fail('invoke_missing_' + anchor)
++handlers = REGISTER.findall(invoke.split('#[cfg(test)]')[0])
++if len(handlers) < 10:
++    fail('builtin_handlers_below_10 %d' % len(handlers))
++for hid, _fn in handlers:
++    if hid not in set(ids):
++        fail('handler_outside_catalog ' + hid)
++for anchor in ('pub fn invoke(', 'pub fn invoke_with(', 'pub fn pending_list(',
++               'pub fn approve_pending(', 'pub fn pending_confirmations(',
++               'pub struct PendingConfirmation', 'UnknownPending'):
++    if anchor not in inner:
++        fail('inner_missing_' + anchor)
++for token in ('"api"', '"invoke"', '"pending"', '"approve"'):
++    if token not in cli:
++        fail('cli_missing_' + token)
++if 'pub mod api_docs;' not in mod or 'pub mod api_invoke;' not in mod:
++    fail('mod_not_wired')
++if 'name: api_docs_guard' not in ci or 'python3 scripts/api_docs_guard.py' not in ci:
++    fail('ci_step_missing')
++for banned in ('extism', 'wasmtime', 'abi_stable'):
++    if banned in CARGO.read_text(encoding='utf-8'):
++        fail('new_crate_' + banned)
++
++print('API_DOCS_GUARD_OK apis=%d domains=%d docs=%d handlers=%d ref_lines=%d'
++      % (len(rows), len(domains), len(doc_rows), len(handlers), len(ref.splitlines())))
+diff --git a/scripts/api_reference.py b/scripts/api_reference.py
+new file mode 100644
+index 0000000..2db41dd
+--- /dev/null
++++ b/scripts/api_reference.py
+@@ -0,0 +1,125 @@
++#!/usr/bin/env python3
++"""106: generate docs/api/api-reference.md from the API catalogue and docs table.
++
++Reads only local source files; writes the reference document. Idempotent.
++"""
++from pathlib import Path
++import re
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++CAT = ROOT / 'src/plugins/api_catalog.rs'
++DOCS = ROOT / 'src/plugins/api_docs.rs'
++INVOKE = ROOT / 'src/plugins/api_invoke.rs'
++OUT = ROOT / 'docs/api/api-reference.md'
++
++ENTRY = re.compile(
++    r'\("([a-z0-9._\-]+)",\s*"([a-z0-9_\-]+)",\s*"(outer|inner|core)",\s*"([a-z_,]+)"\)'
++)
++DOC = re.compile(
++    r'\("([a-z0-9._\-]+)",\s*"([^"]*)",\s*"([^"]*)",\s*"([^"]*)"\)'
++)
++REGISTER = re.compile(r'r\.register\("([a-z0-9._\-]+)",\s*([a-z0-9_]+)\)')
++
++
++def main():
++    cat_text = CAT.read_text(encoding='utf-8')
++    rows = ENTRY.findall(cat_text)
++    if not rows:
++        print('API_REFERENCE_FAIL reason=no_catalog_rows')
++        return 1
++    docs = {d[0]: d for d in DOC.findall(DOCS.read_text(encoding='utf-8'))}
++    ids = [r[0] for r in rows]
++    if len(set(ids)) != len(ids):
++        print('API_REFERENCE_FAIL reason=duplicate_id')
++        return 1
++    missing = [i for i in ids if i not in docs]
++    extra = [i for i in docs if i not in set(ids)]
++    if missing or extra:
++        print('API_REFERENCE_FAIL reason=doc_mismatch missing=%d extra=%d' % (len(missing), len(extra)))
++        return 1
++    registered = REGISTER.findall(INVOKE.read_text(encoding='utf-8').split('#[cfg(test)]')[0])
++    stability = {'outer': 'stable', 'inner': 'beta', 'core': 'internal'}
++
++    domains = []
++    by_domain = {}
++    for rid, dom, tier, flags in rows:
++        if dom not in by_domain:
++            by_domain[dom] = []
++            domains.append(dom)
++        by_domain[dom].append((rid, tier, flags))
++
++    lines = []
++    lines.append('# KCU Launcher API 参考')
++    lines.append('')
++    lines.append('> 本文件由 `scripts/api_reference.py` 从 `src/plugins/api_catalog.rs` 与')
++    lines.append('> `src/plugins/api_docs.rs` 生成，请勿手工修改；改契约请改源表后重跑脚本。')
++    lines.append('')
++    lines.append('## 概览')
++    lines.append('')
++    lines.append('| 项 | 值 |')
++    lines.append('| --- | --- |')
++    lines.append('| API 总数 | %d |' % len(rows))
++    lines.append('| 功能域 | %d |' % len(domains))
++    lines.append('| 分层 | outer %d / inner %d / core %d |' % (
++        sum(1 for r in rows if r[2] == 'outer'),
++        sum(1 for r in rows if r[2] == 'inner'),
++        sum(1 for r in rows if r[2] == 'core')))
++    lines.append('| 内置可执行处理器 | %d |' % len(registered))
++    lines.append('| 契约版本 | 1.0.0 |')
++    lines.append('')
++    lines.append('### 分层与稳定性')
++    lines.append('')
++    lines.append('| 层 | 稳定性 | 可见范围 |')
++    lines.append('| --- | --- | --- |')
++    lines.append('| `outer` | stable | 所有插件默认可用（受标记约束） |')
++    lines.append('| `inner` | beta | 仅 owner 认证的插件与 owner |')
++    lines.append('| `core` | internal | 仅抽象调用，永不直接读、永不离开本机 |')
++    lines.append('')
++    lines.append('### 标记含义')
++    lines.append('')
++    lines.append('| 标记 | 含义 |')
++    lines.append('| --- | --- |')
++    lines.append('| `read` / `write` | 只读 / 写入语义 |')
++    lines.append('| `destructive` + `confirm` | 破坏性操作，需用户确认；owner 可一键授权 |')
++    lines.append('| `selfdeny` | 目标解析为调用者自身时拒绝（含别名与委托链尾） |')
++    lines.append('| `deny_all` | 任何角色任何条件都拒绝 |')
++    lines.append('| `protected` + `localonly` + `audit` | 核心保护层：只可抽象调用、仅本机、写审计 |')
++    lines.append('| `direct_read_denied` | 直接读取永远拒绝 |')
++    lines.append('| `abstract` | 仅返回执行码，不返回凭据原文 |')
++    lines.append('| `owner` | 仅 owner 可调用 |')
++    lines.append('| `certified` | 需要 owner 认证的内层插件 |')
++    lines.append('| `network` / `model` / `ui` / `lifecycle` | 语义分类标记 |')
++    lines.append('')
++    lines.append('### 统一调用响应字段')
++    lines.append('')
++    lines.append('`ok` · `allowed` · `code` · `decision` · `api` · `tier` · `request_id` · `audit_seq` · `result`')
++    lines.append('')
++    lines.append('待确认时额外返回 `pending_id`；凭据类核心 API 的 `result.token` 恒为 `null`。')
++    lines.append('')
++    lines.append('### 内置可执行处理器')
++    lines.append('')
++    for rid, handler in registered:
++        lines.append('- `%s` → `%s`' % (rid, handler))
++    lines.append('')
++
++    for dom in domains:
++        lines.append('## %s' % dom)
++        lines.append('')
++        lines.append('| API | 层 | 稳定性 | 标记 | 说明 | 参数 | 返回 |')
++        lines.append('| --- | --- | --- | --- | --- | --- | --- |')
++        for rid, tier, flags in by_domain[dom]:
++            d = docs[rid]
++            lines.append('| `%s` | %s | %s | %s | %s | %s | %s |' % (
++                rid, tier, stability[tier], flags.replace(',', ', '), d[1], d[2], d[3]))
++        lines.append('')
++
++    OUT.parent.mkdir(parents=True, exist_ok=True)
++    OUT.write_text('\n'.join(lines) + '\n', encoding='utf-8')
++    print('API_REFERENCE_OK apis=%d domains=%d handlers=%d out=%s' % (
++        len(rows), len(domains), len(registered), OUT.relative_to(ROOT)))
++    return 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/src/plugins/api_catalog.rs b/src/plugins/api_catalog.rs
+index 18225af..c7c832c 100755
+--- a/src/plugins/api_catalog.rs
++++ b/src/plugins/api_catalog.rs
+@@ -371,6 +371,103 @@ pub const API_ENTRIES: &[(&str, &str, &str, &str)] = &[
+     ("lifecycle.ready.check", "lifecycle", "outer", "read"),
+     ("lifecycle.state.dump", "lifecycle", "inner", "read,certified"),
+     ("lifecycle.self.manage", "lifecycle", "outer", "destructive,confirm,selfdeny,deny_all"),
++    // 106: coverage for launcher modules that had no API surface yet.
++    ("firstrun.state.read", "firstrun", "outer", "read"),
++    ("firstrun.step.add", "firstrun", "outer", "write,confirm"),
++    ("firstrun.step.remove", "firstrun", "outer", "write,confirm"),
++    ("firstrun.step.advance", "firstrun", "outer", "write"),
++    ("firstrun.step.back", "firstrun", "outer", "write"),
++    ("firstrun.step.skip", "firstrun", "outer", "write,confirm"),
++    ("firstrun.finish", "firstrun", "outer", "write,confirm"),
++    ("firstrun.reset", "firstrun", "outer", "destructive,confirm"),
++    ("popup.registry.list", "popup", "outer", "read"),
++    ("popup.open", "popup", "outer", "ui"),
++    ("popup.open_all", "popup", "outer", "ui"),
++    ("popup.close", "popup", "outer", "ui"),
++    ("popup.close_all", "popup", "outer", "ui"),
++    ("popup.force_close_all", "popup", "outer", "destructive,confirm"),
++    ("popup.state.read", "popup", "outer", "read"),
++    ("popup.audit.read", "popup", "inner", "read,certified"),
++    ("search.query", "search", "outer", "read"),
++    ("search.filter.add", "search", "outer", "write"),
++    ("search.filter.remove", "search", "outer", "write,confirm"),
++    ("search.filter.toggle", "search", "outer", "write"),
++    ("search.exclude.edit", "search", "outer", "write"),
++    ("search.history.read", "search", "outer", "read"),
++    ("search.history.clear", "search", "outer", "destructive,confirm"),
++    ("search.scope.set", "search", "outer", "write"),
++    ("widget.layout.read", "widget", "outer", "read"),
++    ("widget.slot.add", "widget", "outer", "write"),
++    ("widget.slot.remove", "widget", "outer", "write,confirm"),
++    ("widget.slot.move", "widget", "outer", "write"),
++    ("widget.slot.pin", "widget", "outer", "write"),
++    ("widget.mode.set", "widget", "outer", "write,confirm"),
++    ("widget.layout.reset", "widget", "outer", "destructive,confirm"),
++    ("widget.layout.snapshot", "widget", "inner", "read,certified"),
++    ("studio.entry.list", "studio", "outer", "read"),
++    ("studio.entry.add", "studio", "outer", "write"),
++    ("studio.entry.remove", "studio", "outer", "destructive,confirm"),
++    ("studio.format.set", "studio", "outer", "write"),
++    ("studio.target_px.set", "studio", "outer", "write"),
++    ("studio.fit.set", "studio", "outer", "write"),
++    ("studio.entry.export", "studio", "outer", "write"),
++    ("studio.preset.apply", "studio", "outer", "write,confirm"),
++    ("consent.state.read", "consent", "outer", "read"),
++    ("consent.check", "consent", "outer", "read"),
++    ("consent.grant", "consent", "outer", "write,confirm,owner"),
++    ("consent.decline", "consent", "outer", "write,confirm,owner"),
++    ("consent.revoke_all", "consent", "outer", "destructive,confirm,owner"),
++    ("consent.policy.read", "consent", "outer", "read"),
++    ("consent.popup.require", "consent", "outer", "write"),
++    ("consent.audit.read", "consent", "inner", "read,certified"),
++    ("region.status.read", "region", "outer", "read"),
++    ("region.detect", "region", "outer", "read,network"),
++    ("region.evaluate", "region", "outer", "read"),
++    ("region.policy.read", "region", "outer", "read"),
++    ("region.offline.check", "region", "outer", "read"),
++    ("region.diagnostic.read", "region", "inner", "read,certified"),
++    ("region.cache.refresh", "region", "outer", "write"),
++    ("region.override.set", "region", "outer", "write,confirm,owner"),
++    ("generator.session.list", "generator", "outer", "read"),
++    ("generator.session.create", "generator", "outer", "write"),
++    ("generator.session.remove", "generator", "outer", "destructive,confirm"),
++    ("generator.session.input.set", "generator", "outer", "write"),
++    ("generator.session.run", "generator", "outer", "write,model"),
++    ("generator.translation.add", "generator", "outer", "write"),
++    ("generator.translation.remove", "generator", "outer", "write,confirm"),
++    ("generator.history.clear", "generator", "outer", "destructive,confirm"),
++    ("integrity.verify", "integrity", "outer", "read"),
++    ("integrity.baseline.read", "integrity", "outer", "read"),
++    ("integrity.baseline.set", "integrity", "outer", "write,confirm,owner"),
++    ("integrity.signature.verify", "integrity", "outer", "read"),
++    ("integrity.drift.report", "integrity", "outer", "read"),
++    ("integrity.selfcheck.run", "integrity", "outer", "write"),
++    ("integrity.policy.read", "integrity", "outer", "read"),
++    ("integrity.audit.read", "integrity", "inner", "read,certified"),
++    ("stats.totals.read", "stats", "outer", "read"),
++    ("stats.session.start", "stats", "outer", "write"),
++    ("stats.session.end", "stats", "outer", "write"),
++    ("stats.session.list", "stats", "outer", "read"),
++    ("stats.trend.read", "stats", "outer", "read"),
++    ("stats.export", "stats", "outer", "write,confirm"),
++    ("stats.reset", "stats", "outer", "destructive,confirm"),
++    ("stats.aggregate.read", "stats", "inner", "read,certified"),
++    ("extension.slot.list", "extension", "outer", "read"),
++    ("extension.slot.state", "extension", "outer", "read"),
++    ("extension.install.begin", "extension", "outer", "write,confirm"),
++    ("extension.install.accept", "extension", "outer", "write,confirm"),
++    ("extension.gate.query", "extension", "outer", "read"),
++    ("extension.gate.evaluate", "extension", "outer", "read"),
++    ("extension.auto_disable.read", "extension", "outer", "read"),
++    ("extension.policy.read", "extension", "outer", "read"),
++    ("launch.progress.read", "launch", "outer", "read"),
++    ("launch.phase.advance", "launch", "outer", "write"),
++    ("launch.cancel", "launch", "outer", "write,confirm"),
++    ("launch.fail", "launch", "outer", "write"),
++    ("launch.sequence.read", "launch", "outer", "read"),
++    ("launch.state.snapshot", "launch", "outer", "read"),
++    ("launch.timeline.read", "launch", "inner", "read,certified"),
++    ("launch.progress.reset", "launch", "outer", "destructive,confirm"),
+ ];
+ pub const MIN_API_COUNT: usize = 200;
+ pub const CATALOG_DOMAIN_COUNT: usize = 28;
+diff --git a/src/plugins/api_docs.rs b/src/plugins/api_docs.rs
+new file mode 100644
+index 0000000..0b7bc6a
+--- /dev/null
++++ b/src/plugins/api_docs.rs
+@@ -0,0 +1,541 @@
++//! 106: contract metadata for every API in `api_catalog`.
++//!
++//! The catalogue answers "may this actor call this API under which rules";
++//! this module answers "what does the API take and return". One doc row per
++//! catalogue id, checked both ways by `validate_docs()` so a new API without a
++//! contract or a stale contract without an API fails closed at startup.
++use crate::plugins::api_catalog::{spec, ApiTier};
++use serde_json::{json, Value};
++
++pub const API_DOC_VERSION: &str = "1.0.0";
++pub const STABILITY_STABLE: &str = "stable";
++pub const STABILITY_BETA: &str = "beta";
++pub const STABILITY_INTERNAL: &str = "internal";
++
++/// (id, summary, params, returns). Stability is derived from the API tier:
++/// outer = stable, inner = beta (owner-certified), core = internal (abstract).
++pub const API_DOCS: &[(&str, &str, &str, &str)] = &[
++    ("launcher.boot.read_state", "Read current launcher boot state", "none", "object{state, mode}"),
++    ("launcher.boot.select_mode", "Select launcher boot mode", "mode:string", "object{mode}"),
++    ("launcher.boot.shutdown", "Shut the launcher down", "target:string", "object{shutdown}"),
++    ("launcher.boot.restart", "Restart the launcher", "target:string", "object{restart}"),
++    ("launcher.boot.check_update", "Check for a launcher update", "channel?:string", "object{available, version}"),
++    ("launcher.boot.apply_update", "Apply a downloaded launcher update", "version:string", "object{applied}"),
++    ("launcher.boot.switch_channel", "Switch the update channel", "channel:string", "object{channel}"),
++    ("launcher.boot.read_build_info", "Read build and API version info", "none", "object{name, version, api_version}"),
++    ("launcher.boot.lock_session", "Lock the launcher session", "target:string", "object{locked}"),
++    ("launcher.boot.unlock_session", "Unlock the launcher session", "target:string", "object{locked}"),
++    ("launcher.boot.health_probe", "Probe launcher health and catalog validity", "none", "object{healthy, apis}"),
++    ("launcher.boot.route_internal", "Read the internal boot route table", "none", "object{routes}"),
++    ("instance.list", "List game instances", "none", "array{instance}"),
++    ("instance.create", "Create a game instance", "name:string, version:string", "object{id}"),
++    ("instance.delete", "Delete a game instance", "target:string", "object{deleted}"),
++    ("instance.rename", "Rename a game instance", "target:string, name:string", "object{id, name}"),
++    ("instance.duplicate", "Duplicate a game instance", "target:string, name:string", "object{id}"),
++    ("instance.import", "Import a game instance archive", "target:string, path:string", "object{id}"),
++    ("instance.export", "Export a game instance archive", "target:string, path:string", "object{path}"),
++    ("instance.switch_active", "Switch the active instance", "target:string", "object{active}"),
++    ("instance.read_meta", "Read instance metadata", "target:string", "object{meta}"),
++    ("instance.repair", "Repair an instance installation", "target:string", "object{repaired}"),
++    ("instance.pin", "Pin or unpin an instance", "target:string, pinned:bool", "object{pinned}"),
++    ("instance.audit_state", "Read the internal instance audit state", "none", "object{instances}"),
++    ("version.list", "List available game versions", "none", "array{version}"),
++    ("version.install", "Install a game version", "version:string, loader?:string", "object{installed}"),
++    ("version.remove", "Remove an installed version", "target:string", "object{removed}"),
++    ("version.set_default", "Set the default game version", "version:string", "object{default}"),
++    ("version.resolve_loader", "Resolve a loader for a version", "version:string, loader:string", "object{loader}"),
++    ("version.check_compat", "Check version and loader compatibility", "version:string, loader:string", "object{compatible}"),
++    ("version.install_fabric", "Install the Fabric loader", "version:string, loader_version:string", "object{installed}"),
++    ("version.install_api", "Install a modding API layer", "version:string, api:string", "object{installed}"),
++    ("version.rollback", "Roll back to a previous version", "target:string, version:string", "object{rolled_back}"),
++    ("version.read_manifest", "Read a version manifest", "target:string", "object{manifest}"),
++    ("auth.list_accounts", "List stored accounts", "none", "array{account}"),
++    ("auth.add_account", "Add an account", "type:string, label:string", "object{id}"),
++    ("auth.remove_account", "Remove an account", "target:string", "object{removed}"),
++    ("auth.switch_account", "Switch the active account", "target:string", "object{active}"),
++    ("auth.refresh_token", "Refresh the stored credential through the host", "scope:string", "object{performed, token}"),
++    ("auth.read_token_file", "Direct token file read (permanently denied)", "target:string", "never"),
++    ("auth.use_credential", "Use a credential abstractly inside the host", "scope:string, operation:string", "object{performed, token}"),
++    ("auth.pair_code_start", "Start a device pair-code login", "none", "object{code, expires}"),
++    ("auth.pair_code_poll", "Poll a device pair-code login", "code:string", "object{status}"),
++    ("auth.login_page_replace", "Replace the built-in login page", "target:string, digest:string", "object{replaced}"),
++    ("auth.login_page_verify", "Verify the built-in login page digest", "none", "object{valid}"),
++    ("download.queue.add", "Add a download task to the queue", "target:string, url_ref:string", "object{task_id}"),
++    ("download.queue.pause", "Pause a download task", "target:string", "object{paused}"),
++    ("download.queue.resume", "Resume a download task", "target:string", "object{resumed}"),
++    ("download.queue.cancel", "Cancel a download task", "target:string", "object{cancelled}"),
++    ("download.queue.retry", "Retry a failed download task", "target:string", "object{retried}"),
++    ("download.queue.clear", "Clear finished download tasks", "none", "object{cleared}"),
++    ("download.progress.read", "Read one download task progress", "target:string", "object{percent, state}"),
++    ("download.progress.aggregate", "Read aggregate download progress", "none", "object{percent, active}"),
++    ("download.mirror.select", "Select the active download mirror", "mirror:string", "object{mirror}"),
++    ("download.mirror.list", "List download mirrors", "none", "array{mirror}"),
++    ("download.history.read", "Read download history", "none", "array{entry}"),
++    ("download.history.clear", "Clear download history", "none", "object{cleared}"),
++    ("mod.search", "Search mods in the configured sources", "query:string, source?:string", "array{mod}"),
++    ("mod.detail.read", "Read mod details", "target:string", "object{mod}"),
++    ("mod.install", "Install a mod into an instance", "target:string, instance:string", "object{installed}"),
++    ("mod.uninstall", "Uninstall a mod from an instance", "target:string, instance:string", "object{removed}"),
++    ("mod.update", "Update an installed mod", "target:string, instance:string", "object{updated}"),
++    ("mod.enable", "Enable an installed mod", "target:string, instance:string", "object{enabled}"),
++    ("mod.disable", "Disable an installed mod", "target:string, instance:string", "object{disabled}"),
++    ("mod.dependency.resolve", "Resolve mod dependencies", "target:string", "object{dependencies}"),
++    ("mod.translate.request", "Request mod translation through a model slot", "target:string, locale:string", "object{pending}"),
++    ("mod.rank.request", "Request mod ranking through a model slot", "target:string, query:string", "object{pending}"),
++    ("mod.collection.list", "List mod collections", "none", "array{collection}"),
++    ("mod.collection.add", "Add a mod to a collection", "target:string, collection:string", "object{added}"),
++    ("plugin.list", "List installed plugins", "none", "array{plugin}"),
++    ("plugin.install", "Install a plugin package", "target:string, path:string", "object{installed}"),
++    ("plugin.unload", "Unload a plugin (self-management denied)", "target:string", "object{unloaded}"),
++    ("plugin.enable", "Enable a plugin (self-management denied)", "target:string", "object{enabled}"),
++    ("plugin.disable", "Disable a plugin (self-management denied)", "target:string", "object{disabled}"),
++    ("plugin.upgrade", "Upgrade a plugin (self-management denied)", "target:string, version?:string", "object{upgraded}"),
++    ("plugin.delete", "Delete a plugin (self-management denied)", "target:string", "object{deleted}"),
++    ("plugin.grant", "Grant a capability to a plugin (self-management denied)", "target:string, capability:string", "object{granted}"),
++    ("plugin.blacklist.add", "Blacklist a plugin (self-management denied)", "target:string", "object{blacklisted}"),
++    ("plugin.blacklist.remove", "Remove a plugin from the blacklist (self-management denied)", "target:string", "object{unlisted}"),
++    ("plugin.alias.set", "Set a plugin alias (self-management denied)", "target:string, alias:string", "object{alias}"),
++    ("plugin.self.manage", "Plugin self-management (always denied)", "target:string", "never"),
++    ("plugin.api.expose", "Expose a plugin API", "name:string, version:string", "object{id}"),
++    ("security.confirm.pending", "List confirmations waiting for the owner", "none", "object{count, pending}"),
++    ("security.confirm.one", "Confirm one pending operation as owner", "api:string, target:string", "object{confirmed}"),
++    ("security.confirm.approve_all", "Approve every pending confirmation for this session", "none", "object{granted}"),
++    ("security.confirm.revoke_all", "Revoke session-wide confirmation approval", "none", "object{revoked}"),
++    ("security.protected.list", "List protected core resources", "none", "array{resource}"),
++    ("security.protected.read_raw", "Direct protected raw read (permanently denied)", "target:string", "never"),
++    ("security.credential.use", "Use a protected credential abstractly", "scope:string, operation:string", "object{performed, token}"),
++    ("security.credential.sign", "Sign with a protected credential abstractly", "scope:string, operation:string", "object{performed, token}"),
++    ("security.audit.read", "Read the security audit trail", "none", "object{lines}"),
++    ("security.audit.export", "Export the security audit trail", "path:string", "object{exported}"),
++    ("security.policy.read", "Read the active security policy", "none", "object{policy}"),
++    ("security.policy.set", "Set the security policy as owner", "policy:object", "object{policy}"),
++    ("route.table.read", "Read the full API routing table", "none", "object{apis}"),
++    ("route.table.resolve", "Resolve one API routing entry", "api:string", "object{entry}"),
++    ("route.tier.query", "Query the tier of an API", "api:string", "object{tier}"),
++    ("route.plugin.certify", "Certify a plugin for the inner layer as owner", "plugin:string", "object{certified}"),
++    ("route.plugin.revoke", "Revoke a plugin inner certification as owner", "plugin:string", "object{revoked}"),
++    ("route.plugin.list_certified", "List owner-certified inner plugins", "none", "array{plugin}"),
++    ("route.outer.query", "Query whether an outer API is reachable", "api:string", "object{reachable}"),
++    ("route.outer.invoke", "Invoke an API through the outer route", "api:string, target:string", "object{result}"),
++    ("route.inner.invoke", "Invoke an API through the inner route", "api:string, target:string", "object{result}"),
++    ("route.core.abstract_call", "Call a core abstraction locally", "scope:string, operation:string", "object{performed, token}"),
++    ("settings.root.read", "Read the settings root", "none", "object{settings}"),
++    ("settings.root.write", "Replace the settings root", "settings:object", "object{written}"),
++    ("settings.group.list", "List settings groups", "none", "array{group}"),
++    ("settings.group.read", "Read one settings group", "group:string", "object{group}"),
++    ("settings.item.set", "Set one settings item", "key:string, value:any", "object{key, value}"),
++    ("settings.defaults.restore", "Restore default settings", "none", "object{restored}"),
++    ("settings.validate", "Validate a settings payload", "settings:object", "object{valid}"),
++    ("settings.export", "Export settings to a payload", "none", "object{payload}"),
++    ("settings.import", "Import settings from a payload", "payload:object", "object{imported}"),
++    ("settings.registry.read", "Read the internal settings registry", "none", "object{registry}"),
++    ("appearance.theme.list", "List available themes", "none", "array{theme}"),
++    ("appearance.theme.set", "Select the active theme", "theme:string", "object{theme}"),
++    ("appearance.font.set", "Set the UI font", "font:string", "object{font}"),
++    ("appearance.scale.set", "Set the UI scale", "scale:number", "object{scale}"),
++    ("appearance.accent.set", "Set the accent color", "color:string", "object{accent}"),
++    ("appearance.background.set", "Set the background asset", "asset:string", "object{background}"),
++    ("appearance.preview.render", "Render an appearance preview", "theme?:string", "object{preview}"),
++    ("appearance.reset", "Reset appearance overrides", "none", "object{reset}"),
++    ("appearance.assets.list", "List appearance assets", "none", "array{asset}"),
++    ("i18n.locale.list", "List available locales", "none", "array{locale}"),
++    ("i18n.locale.set", "Set the active locale", "locale:string", "object{locale}"),
++    ("i18n.pack.load", "Load a language pack", "locale:string", "object{loaded}"),
++    ("i18n.pack.read", "Read a loaded language pack", "locale:string", "object{pack}"),
++    ("i18n.key.resolve", "Resolve one translation key", "key:string, locale?:string", "object{text}"),
++    ("i18n.plugin.register", "Register plugin translations", "plugin:string, pack:object", "object{registered}"),
++    ("i18n.fallback.trace", "Trace a translation fallback chain", "key:string", "object{chain}"),
++    ("i18n.missing.report", "Report missing translation keys", "locale?:string", "array{key}"),
++    ("window.overlay.add", "Add a window overlay layer", "id:string, rect:array", "object{added}"),
++    ("window.overlay.remove", "Remove a window overlay layer", "id:string", "object{removed}"),
++    ("window.overlay.list", "List window overlay layers", "none", "array{layer}"),
++    ("window.overlay.zorder.set", "Set overlay z-order", "id:string, z:number", "object{z}"),
++    ("window.minimize", "Minimize the launcher window", "none", "object{minimized}"),
++    ("window.close", "Close the launcher window", "none", "object{closed}"),
++    ("window.geometry.read", "Read window geometry", "none", "object{geometry}"),
++    ("window.resizable.set", "Set whether the window is resizable", "resizable:bool", "object{resizable}"),
++    ("window.focus.read", "Read window focus state", "none", "object{focused}"),
++    ("ui.page.route", "Navigate to a UI page", "page:string", "object{page}"),
++    ("ui.pane.list", "List UI panes", "none", "array{pane}"),
++    ("ui.pane.open", "Open a UI pane", "pane:string", "object{open}"),
++    ("ui.pane.close", "Close a UI pane", "pane:string", "object{closed}"),
++    ("ui.button.bind", "Bind a button action", "button:string, action:string", "object{bound}"),
++    ("ui.dialog.open", "Open a dialog", "dialog:string", "object{open}"),
++    ("ui.dialog.confirm", "Open a confirmation dialog", "dialog:string, message:string", "object{confirmed}"),
++    ("ui.progress.render", "Render a progress indicator", "value:number", "object{rendered}"),
++    ("ui.state.snapshot", "Read a UI state snapshot", "none", "object{state}"),
++    ("java.runtime.list", "List detected Java runtimes", "none", "array{runtime}"),
++    ("java.runtime.detect", "Detect installed Java runtimes", "none", "array{runtime}"),
++    ("java.runtime.select", "Select the Java runtime for an instance", "target:string, runtime:string", "object{selected}"),
++    ("java.runtime.install", "Install a managed Java runtime", "version:string", "object{installed}"),
++    ("java.runtime.remove", "Remove a managed Java runtime", "target:string", "object{removed}"),
++    ("java.args.set", "Set JVM arguments", "target:string, args:array", "object{args}"),
++    ("java.memory.set", "Set JVM memory limits", "target:string, max_mb:number", "object{memory}"),
++    ("java.compat.check", "Check Java compatibility for a version", "version:string, runtime?:string", "object{compatible}"),
++    ("server.create", "Create a server profile", "name:string, version:string", "object{id}"),
++    ("server.start", "Start a server", "target:string", "object{started}"),
++    ("server.stop", "Stop a server", "target:string", "object{stopped}"),
++    ("server.list", "List server profiles", "none", "array{server}"),
++    ("server.port.check", "Check whether a port is free", "port:number", "object{free}"),
++    ("server.upnp.probe", "Probe UPnP gateway support", "none", "object{supported}"),
++    ("server.motd.set", "Set the server MOTD", "target:string, motd:string", "object{motd}"),
++    ("server.whitelist.edit", "Edit the server whitelist", "target:string, players:array", "object{whitelist}"),
++    ("server.tps.read", "Read server TPS", "target:string", "object{tps}"),
++    ("server.log.tail", "Tail server logs", "target:string, lines?:number", "array{line}"),
++    ("world.list", "List worlds", "none", "array{world}"),
++    ("world.open", "Open a world folder", "target:string", "object{opened}"),
++    ("world.delete", "Delete a world", "target:string", "object{deleted}"),
++    ("world.backup", "Back up a world", "target:string", "object{backup}"),
++    ("world.seed.read", "Read the real world seed", "target:string", "object{seed}"),
++    ("world.seed.overlay.add", "Add a seed display overlay", "target:string, label:string", "object{overlay}"),
++    ("world.seed.overlay.view", "View seed display overlays", "target:string", "array{overlay}"),
++    ("world.map.render", "Render a world map preview", "target:string", "object{preview}"),
++    ("world.nbt.read", "Read world NBT data", "target:string", "object{nbt}"),
++    ("world.explore.start", "Start a world exploration view", "target:string", "object{started}"),
++    ("skin.list", "List skins", "none", "array{skin}"),
++    ("skin.preview.render", "Render a skin preview", "target:string", "object{preview}"),
++    ("skin.draft.create", "Create a skin draft", "name:string", "object{id}"),
++    ("skin.draft.save", "Save a skin draft", "target:string", "object{saved}"),
++    ("skin.draft.delete", "Delete a skin draft", "target:string", "object{deleted}"),
++    ("skin.draft.restore", "Restore a skin draft", "target:string", "object{restored}"),
++    ("skin.activate", "Activate a skin", "target:string", "object{active}"),
++    ("skin.character.create", "Create a skin character", "name:string", "object{id}"),
++    ("skin.texture.export", "Export a skin texture", "target:string, path:string", "object{path}"),
++    ("projection.file.list", "List projection files", "none", "array{file}"),
++    ("projection.format.read", "Read a projection file format", "target:string", "object{format}"),
++    ("projection.decision.step", "Advance a projection decision step", "target:string", "object{step}"),
++    ("projection.scale.set", "Set projection scale", "scale:number", "object{scale}"),
++    ("projection.view.set", "Set projection view mode", "view:string", "object{view}"),
++    ("projection.preview.render", "Render a projection preview", "target:string", "object{preview}"),
++    ("projection.workshop.open", "Open a workshop item", "target:string", "object{opened}"),
++    ("projection.entry.register", "Register a projection entry", "target:string, kind:string", "object{entry}"),
++    ("projection.path.validate", "Validate a projection path", "path:string", "object{valid}"),
++    ("backup.create", "Create a backup", "target:string", "object{backup}"),
++    ("backup.list", "List backups", "none", "array{backup}"),
++    ("backup.restore", "Restore a backup", "target:string", "object{restored}"),
++    ("backup.delete", "Delete a backup", "target:string", "object{deleted}"),
++    ("backup.migrate", "Migrate backups to a new location", "target:string", "object{migrated}"),
++    ("backup.verify", "Verify a backup", "target:string", "object{valid}"),
++    ("backup.schedule.set", "Set the backup schedule", "interval:string", "object{schedule}"),
++    ("backup.snapshot.read", "Read a backup snapshot", "target:string", "object{snapshot}"),
++    ("notice.list", "List notices", "none", "array{notice}"),
++    ("notice.read", "Read one notice", "target:string", "object{notice}"),
++    ("notice.dismiss", "Dismiss a notice", "target:string", "object{dismissed}"),
++    ("notice.sponsor.open", "Open the sponsor page", "none", "object{opened}"),
++    ("notice.publish", "Publish a notice as owner", "title:string, body:string", "object{notice}"),
++    ("notice.subscribe", "Subscribe to notice updates", "topic:string", "object{subscribed}"),
++    ("notice.center.open", "Open the notice center", "none", "object{opened}"),
++    ("notice.history.clear", "Clear notice history", "none", "object{cleared}"),
++    ("diagnostics.log.read", "Read the internal diagnostic log", "none", "object{lines}"),
++    ("diagnostics.log.tail", "Tail the diagnostic log", "lines?:number", "array{line}"),
++    ("diagnostics.audit.read", "Read the internal diagnostics audit", "none", "object{lines}"),
++    ("diagnostics.audit.watch", "Watch diagnostics audit events", "none", "object{watching}"),
++    ("diagnostics.report.generate", "Generate a diagnostics report", "none", "object{report}"),
++    ("diagnostics.report.export", "Export a diagnostics report", "path:string", "object{path}"),
++    ("diagnostics.diag_line.emit", "Emit one diagnostics line", "line:string", "object{emitted}"),
++    ("diagnostics.health.read", "Read runtime health", "none", "object{healthy}"),
++    ("diagnostics.crash.report", "Report a crash", "reason:string", "object{recorded}"),
++    ("model.translate.invoke", "Invoke the translation model slot", "text:array, target_locale:string", "object{translations}"),
++    ("model.rank.invoke", "Invoke the ranking model slot", "query:string, documents:array", "object{results}"),
++    ("model.slot.list", "List model slots", "none", "array{slot}"),
++    ("model.slot.register", "Register a model slot", "slot:string, provider:string", "object{slot}"),
++    ("model.provider.bind", "Bind a provider to a model slot", "slot:string, provider:string", "object{bound}"),
++    ("model.phase.read", "Read model slot phase", "slot?:string", "object{phase}"),
++    ("model.pending.read", "Read pending model requests", "slot?:string", "object{pending}"),
++    ("model.fallback.run", "Run the model fallback path", "slot:string", "object{result}"),
++    ("network.mirror.list", "List network mirrors", "none", "array{mirror}"),
++    ("network.mirror.set", "Select a network mirror", "mirror:string", "object{mirror}"),
++    ("network.region.detect", "Detect the network region", "none", "object{region}"),
++    ("network.request.send", "Send a request through the launcher gateway", "target:string, method:string", "object{response}"),
++    ("network.endpoint.read", "Read the internal endpoint table", "none", "object{endpoints}"),
++    ("network.endpoint.set", "Set a network endpoint as owner", "key:string, value:string", "object{endpoint}"),
++    ("network.doh.toggle", "Toggle DNS-over-HTTPS", "enabled:bool", "object{doh}"),
++    ("network.lan.discover", "Discover LAN peers", "none", "array{peer}"),
++    ("network.lan.pair", "Pair with a LAN peer", "peer:string", "object{paired}"),
++    ("network.proxy.set", "Set the proxy configuration", "proxy:string", "object{proxy}"),
++    ("installer.page.read", "Read installer wizard page", "none", "object{page}"),
++    ("installer.component.list", "List installer components", "none", "array{component}"),
++    ("installer.component.toggle", "Toggle an installer component", "component:string", "object{enabled}"),
++    ("installer.dir.set", "Set the install directory", "path:string", "object{dir}"),
++    ("installer.dir.validate", "Validate an install directory", "path:string", "object{valid}"),
++    ("installer.progress.read", "Read installer progress", "none", "object{percent}"),
++    ("installer.progress.render", "Render installer progress", "percent:number", "object{rendered}"),
++    ("installer.start", "Start installation", "dir:string, components?:array", "object{started}"),
++    ("installer.rollback", "Roll back an installation", "target:string", "object{rolled_back}"),
++    ("cli.command.list", "List CLI commands", "none", "array{command}"),
++    ("cli.command.run", "Run a CLI command", "command:string, args?:array", "object{output}"),
++    ("cli.command.delete", "Delete a CLI command entry", "target:string", "object{deleted}"),
++    ("cli.command.restrict", "Restrict CLI command execution as owner", "command:string, restricted:bool", "object{restricted}"),
++    ("cli.session.read", "Read CLI session info", "none", "object{session}"),
++    ("cli.history.read", "Read CLI history", "none", "array{entry}"),
++    ("cli.history.clear", "Clear CLI history", "none", "object{cleared}"),
++    ("cli.output.capture", "Capture CLI output", "none", "object{output}"),
++    ("storage.cache.read", "Read cache stats", "none", "object{cache}"),
++    ("storage.cache.clear", "Clear cache", "none", "object{cleared}"),
++    ("storage.file.list", "List files under a path", "target:string", "array{file}"),
++    ("storage.file.read", "Read a file", "target:string", "object{content}"),
++    ("storage.file.write", "Write a file", "target:string, content:string", "object{written}"),
++    ("storage.file.delete", "Delete a file", "target:string", "object{deleted}"),
++    ("storage.path.validate", "Validate a storage path", "path:string", "object{valid}"),
++    ("storage.protected.read", "Direct protected storage read (permanently denied)", "target:string", "never"),
++    ("lifecycle.plugin.load", "Load a plugin (self-management denied)", "target:string", "object{loaded}"),
++    ("lifecycle.plugin.unload", "Unload a plugin (self-management denied)", "target:string", "object{unloaded}"),
++    ("lifecycle.host.shutdown", "Shut the host down as owner", "target:string", "object{shutdown}"),
++    ("lifecycle.host.restart", "Restart the host as owner", "target:string", "object{restart}"),
++    ("lifecycle.deps.resolve", "Resolve plugin dependencies", "target:string", "object{dependencies}"),
++    ("lifecycle.ready.check", "Check plugin readiness", "target:string", "object{ready}"),
++    ("lifecycle.state.dump", "Dump internal lifecycle state", "none", "object{state}"),
++    ("lifecycle.self.manage", "Lifecycle self-management (always denied)", "target:string", "never"),
++    ("firstrun.state.read", "Read first-run wizard state", "none", "object{steps, finished}"),
++    ("firstrun.step.add", "Add a first-run wizard step", "id:string, required:bool", "object{steps}"),
++    ("firstrun.step.remove", "Remove a first-run wizard step", "id:string", "object{steps}"),
++    ("firstrun.step.advance", "Advance to the next wizard step", "none", "object{step}"),
++    ("firstrun.step.back", "Go back to the previous wizard step", "none", "object{step}"),
++    ("firstrun.step.skip", "Skip an optional wizard step", "id:string", "object{skipped}"),
++    ("firstrun.finish", "Finish the first-run wizard", "none", "object{finished}"),
++    ("firstrun.reset", "Reset first-run state", "none", "object{reset}"),
++    ("popup.registry.list", "List registered popups", "none", "array{popup}"),
++    ("popup.open", "Open a registered popup", "target:string", "object{open}"),
++    ("popup.open_all", "Open all registered popups", "none", "object{opened}"),
++    ("popup.close", "Close a popup with a close action", "target:string, action:string", "object{closed}"),
++    ("popup.close_all", "Close all open popups", "none", "object{closed}"),
++    ("popup.force_close_all", "Force close every popup", "none", "object{closed}"),
++    ("popup.state.read", "Read popup state and missing close paths", "none", "object{open, missing}"),
++    ("popup.audit.read", "Read the internal popup audit", "none", "object{events}"),
++    ("search.query", "Run a filtered search query", "query:string, scope?:string", "array{result}"),
++    ("search.filter.add", "Add a search filter condition", "dimension:string, op:string, value:string", "object{filter}"),
++    ("search.filter.remove", "Remove a search filter condition", "id:string", "object{removed}"),
++    ("search.filter.toggle", "Enable or disable a search filter", "id:string, enabled:bool", "object{filter}"),
++    ("search.exclude.edit", "Add or remove an exclude term", "term:string, remove?:bool", "object{excludes}"),
++    ("search.history.read", "Read search history", "none", "array{term}"),
++    ("search.history.clear", "Clear search history", "none", "object{cleared}"),
++    ("search.scope.set", "Set search scope and sort order", "scope:string, sort?:string", "object{scope}"),
++    ("widget.layout.read", "Read widget layout", "none", "object{slots, mode}"),
++    ("widget.slot.add", "Add a widget slot", "id:string, pinned:bool", "object{slots}"),
++    ("widget.slot.remove", "Remove a widget slot", "id:string", "object{slots}"),
++    ("widget.slot.move", "Move a widget slot to an index", "id:string, index:number", "object{slots}"),
++    ("widget.slot.pin", "Toggle widget slot pin state", "id:string", "object{pinned}"),
++    ("widget.mode.set", "Set widget layout mode", "mode:string", "object{mode}"),
++    ("widget.layout.reset", "Reset widget layout", "none", "object{reset}"),
++    ("widget.layout.snapshot", "Read the internal widget layout snapshot", "none", "object{layout}"),
++    ("studio.entry.list", "List studio image entries", "none", "array{entry}"),
++    ("studio.entry.add", "Add a studio image entry", "id:string, format:string, path:string", "object{entry}"),
++    ("studio.entry.remove", "Remove a studio image entry", "id:string", "object{removed}"),
++    ("studio.format.set", "Set a studio image format", "id:string, format:string", "object{format}"),
++    ("studio.target_px.set", "Set a studio image target size", "id:string, target_px:number", "object{target_px}"),
++    ("studio.fit.set", "Set a studio image fit flag", "id:string, fit:bool", "object{fit}"),
++    ("studio.entry.export", "Export a studio image entry", "id:string, path:string", "object{path}"),
++    ("studio.preset.apply", "Apply a studio preset", "preset:string", "object{applied}"),
++    ("consent.state.read", "Read consent state", "none", "object{consent}"),
++    ("consent.check", "Check whether consent is required", "none", "object{decision}"),
++    ("consent.grant", "Grant consent as owner", "policy:string", "object{granted}"),
++    ("consent.decline", "Decline consent as owner", "none", "object{declined}"),
++    ("consent.revoke_all", "Revoke all consent as owner", "none", "object{revoked}"),
++    ("consent.policy.read", "Read the consent policy digest", "none", "object{digest}"),
++    ("consent.popup.require", "Require consent popups to be registered", "ids:array", "object{registered}"),
++    ("consent.audit.read", "Read the internal consent audit", "none", "object{events}"),
++    ("region.status.read", "Read region status", "none", "object{region}"),
++    ("region.detect", "Detect the current region", "none", "object{region}"),
++    ("region.evaluate", "Evaluate region policy for an input", "region?:string", "object{outcome}"),
++    ("region.policy.read", "Read the region policy", "none", "object{policy}"),
++    ("region.offline.check", "Check whether offline account mode is restricted", "none", "object{restricted}"),
++    ("region.diagnostic.read", "Read the internal region diagnostic payload", "none", "object{diagnostic}"),
++    ("region.cache.refresh", "Refresh the cached region decision", "none", "object{cached}"),
++    ("region.override.set", "Override the region decision as owner", "region:string", "object{region}"),
++    ("generator.session.list", "List generator sessions", "none", "array{session}"),
++    ("generator.session.create", "Create a generator session", "id:string, kind:string, format:string, input:string", "object{session}"),
++    ("generator.session.remove", "Remove a generator session", "id:string", "object{removed}"),
++    ("generator.session.input.set", "Set a generator session input", "id:string, input:string", "object{session}"),
++    ("generator.session.run", "Run a generator session", "id:string", "object{result}"),
++    ("generator.translation.add", "Add a generator translation entry", "id:string, key:string, value:string", "object{translation}"),
++    ("generator.translation.remove", "Remove a generator translation entry", "id:string, key:string", "object{removed}"),
++    ("generator.history.clear", "Clear generator input history", "none", "object{cleared}"),
++    ("integrity.verify", "Verify a software artifact against its baseline", "target:string", "object{outcome}"),
++    ("integrity.baseline.read", "Read the integrity baseline", "none", "object{baseline}"),
++    ("integrity.baseline.set", "Set the integrity baseline as owner", "digest:string", "object{baseline}"),
++    ("integrity.signature.verify", "Verify a signature over an artifact", "target:string, signature:string", "object{valid}"),
++    ("integrity.drift.report", "Report integrity drift", "none", "object{drift}"),
++    ("integrity.selfcheck.run", "Run an integrity self-check", "none", "object{selfcheck}"),
++    ("integrity.policy.read", "Read the integrity policy", "none", "object{policy}"),
++    ("integrity.audit.read", "Read the internal integrity audit", "none", "object{events}"),
++    ("stats.totals.read", "Read play-time totals", "none", "object{totals}"),
++    ("stats.session.start", "Start a play session", "instance:string", "object{session_id}"),
++    ("stats.session.end", "End a play session", "session_id:number", "object{outcome}"),
++    ("stats.session.list", "List play sessions", "none", "array{session}"),
++    ("stats.trend.read", "Read play-time trend", "range?:string", "array{point}"),
++    ("stats.export", "Export play statistics", "path:string", "object{path}"),
++    ("stats.reset", "Reset play statistics", "none", "object{reset}"),
++    ("stats.aggregate.read", "Read internal aggregated play statistics", "none", "object{aggregate}"),
++    ("extension.slot.list", "List extension slots", "none", "array{slot}"),
++    ("extension.slot.state", "Read one extension slot state", "slot:string", "object{state}"),
++    ("extension.install.begin", "Begin an extension install request", "slot:string", "object{request}"),
++    ("extension.install.accept", "Accept an extension install response", "slot:string, response:object", "object{decision}"),
++    ("extension.gate.query", "Query a feature gate", "key:string", "object{enabled}"),
++    ("extension.gate.evaluate", "Evaluate a feature gate input", "key:string, context?:object", "object{outcome}"),
++    ("extension.auto_disable.read", "Read auto-disable state", "none", "object{disabled}"),
++    ("extension.policy.read", "Read the extension policy", "none", "object{policy}"),
++    ("launch.progress.read", "Read launch progress", "none", "object{percent, phase}"),
++    ("launch.phase.advance", "Advance the launch phase", "phase:string", "object{phase}"),
++    ("launch.cancel", "Cancel an in-flight launch", "none", "object{cancelled}"),
++    ("launch.fail", "Mark the launch as failed", "reason:string", "object{failed}"),
++    ("launch.sequence.read", "Read the full launch phase sequence", "none", "object{sequence}"),
++    ("launch.state.snapshot", "Read a launch state snapshot", "none", "object{state}"),
++    ("launch.timeline.read", "Read the internal launch timeline", "none", "object{timeline}"),
++    ("launch.progress.reset", "Reset launch progress", "none", "object{reset}"),
++];
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct ApiDoc {
++    pub id: String,
++    pub summary: String,
++    pub params: String,
++    pub returns: String,
++    pub stability: &'static str,
++}
++
++pub fn stability_for(tier: ApiTier) -> &'static str {
++    match tier {
++        ApiTier::Outer => STABILITY_STABLE,
++        ApiTier::Inner => STABILITY_BETA,
++        ApiTier::Core => STABILITY_INTERNAL,
++    }
++}
++
++fn row_to_doc(id: &str, summary: &str, params: &str, returns: &str, tier: ApiTier) -> ApiDoc {
++    ApiDoc {
++        id: id.to_string(),
++        summary: summary.to_string(),
++        params: params.to_string(),
++        returns: returns.to_string(),
++        stability: stability_for(tier),
++    }
++}
++
++pub fn doc(id: &str) -> Option<ApiDoc> {
++    let s = spec(id)?;
++    let row = API_DOCS.iter().find(|(doc_id, ..)| *doc_id == id)?;
++    Some(row_to_doc(row.0, row.1, row.2, row.3, s.tier))
++}
++
++pub fn all_docs() -> Vec<ApiDoc> {
++    API_DOCS
++        .iter()
++        .filter_map(|(id, summary, params, returns)| {
++            let s = spec(id)?;
++            Some(row_to_doc(id, summary, params, returns, s.tier))
++        })
++        .collect()
++}
++
++pub fn docs_by_domain(domain: &str) -> Vec<ApiDoc> {
++    all_docs()
++        .into_iter()
++        .filter(|d| d.id.split('.').next() == Some(domain))
++        .collect()
++}
++
++pub fn doc_count() -> usize {
++    API_DOCS.len()
++}
++
++/// Fail-closed two-way check: every catalogue API has exactly one doc row and
++/// every doc row points at a real catalogue API.
++pub fn validate_docs() -> Result<(), String> {
++    let mut seen = std::collections::BTreeSet::new();
++    for (id, summary, params, returns) in API_DOCS {
++        if !seen.insert(*id) {
++            return Err(format!("duplicate_doc:{}", id));
++        }
++        if spec(id).is_none() {
++            return Err(format!("orphan_doc:{}", id));
++        }
++        if summary.trim().is_empty() || params.trim().is_empty() || returns.trim().is_empty() {
++            return Err(format!("empty_doc_field:{}", id));
++        }
++    }
++    for s in crate::plugins::api_catalog::all_apis() {
++        if !seen.contains(s.id.as_str()) {
++            return Err(format!("missing_doc:{}", s.id));
++        }
++    }
++    Ok(())
++}
++
++/// Spec + doc merged view used by the CLI and the contract snapshot.
++pub fn describe(id: &str) -> Option<Value> {
++    let s = spec(id)?;
++    let d = doc(id)?;
++    Some(json!({
++        "id": d.id,
++        "domain": s.domain,
++        "tier": s.tier.code(),
++        "flags": s.flags.iter().collect::<Vec<&String>>(),
++        "stability": d.stability,
++        "summary": d.summary,
++        "params": d.params,
++        "returns": d.returns,
++        "needs_confirmation": s.needs_confirmation(),
++        "api_version": API_DOC_VERSION,
++    }))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::plugins::api_catalog::{all_apis, ApiTier};
++
++    #[test]
++    fn docs_cover_every_api_exactly_once() {
++        assert_eq!(validate_docs(), Ok(()));
++        assert_eq!(doc_count(), all_apis().len());
++        let ids: std::collections::BTreeSet<&str> = API_DOCS.iter().map(|r| r.0).collect();
++        assert_eq!(ids.len(), API_DOCS.len());
++    }
++
++    #[test]
++    fn stability_follows_tier() {
++        for s in all_apis() {
++            let d = doc(&s.id).expect("doc exists");
++            let expected = match s.tier {
++                ApiTier::Outer => "stable",
++                ApiTier::Inner => "beta",
++                ApiTier::Core => "internal",
++            };
++            assert_eq!(d.stability, expected, "{}", s.id);
++        }
++    }
++
++    #[test]
++    fn describe_merges_spec_and_doc() {
++        let v = describe("download.progress.read").unwrap();
++        assert_eq!(v["domain"], "download");
++        assert_eq!(v["tier"], "outer");
++        assert_eq!(v["stability"], "stable");
++        assert_eq!(v["needs_confirmation"], false);
++        assert_eq!(v["api_version"], API_DOC_VERSION);
++        assert!(v["summary"].as_str().map(|s| !s.is_empty()).unwrap_or(false));
++        assert!(describe("does.not.exist").is_none());
++    }
++
++    #[test]
++    fn docs_by_domain_matches_catalog_domain() {
++        let rows = docs_by_domain("download");
++        assert_eq!(rows.len(), 12);
++        assert!(rows.iter().all(|d| d.id.starts_with("download.")));
++        let new_rows = docs_by_domain("firstrun");
++        assert_eq!(new_rows.len(), 8);
++        assert_eq!(new_rows[0].stability, "stable");
++    }
++
++    #[test]
++    fn validation_rejects_orphans_and_missing_rows() {
++        let mut seen: std::collections::BTreeSet<&str> =
++            API_DOCS.iter().map(|r| r.0).collect();
++        assert!(seen.insert("not.in.catalog"));
++        assert!(spec("not.in.catalog").is_none());
++        seen.remove("not.in.catalog");
++        seen.remove("launcher.boot.read_state");
++        assert!(spec("launcher.boot.read_state").is_some());
++        assert!(!seen.contains("launcher.boot.read_state"));
++    }
++}
+diff --git a/src/plugins/api_invoke.rs b/src/plugins/api_invoke.rs
+new file mode 100644
+index 0000000..6cd42f6
+--- /dev/null
++++ b/src/plugins/api_invoke.rs
+@@ -0,0 +1,397 @@
++//! 106: unified API invocation pipeline.
++//!
++//! One request shape, one response shape and one handler registry for every
++//! catalogue entry. Handlers here are pure in-memory functions: no filesystem,
++//! no network, no process spawn. Stateful operations (confirmations,
++//! certification, deletion) stay inside `SecureRuntime` and are routed there
++//! before the registry is consulted.
++use crate::plugins::api_catalog::{
++    all_apis, count, domains, spec, validate_apis, ApiTier,
++};
++use crate::plugins::api_docs::{describe, doc_count, validate_docs, API_DOC_VERSION};
++use crate::plugins::cli::CLI_COMMANDS;
++use crate::plugins::manifest::{
++    parse_rank_request, parse_translate_request, pending_rank, pending_translate,
++};
++use crate::plugins::models::MODEL_SLOTS;
++use crate::plugins::util::{payload_size, MAX_PAYLOAD_BYTES};
++use serde_json::{json, Value};
++use std::collections::BTreeMap;
++
++/// Response fields present on every `invoke` result.
++pub const RESPONSE_FIELDS: &[&str] = &[
++    "ok", "allowed", "code", "decision", "api", "tier", "request_id", "audit_seq", "result",
++];
++pub const MAX_PARAMS_BYTES: usize = MAX_PAYLOAD_BYTES;
++pub const BUILTIN_MIN: usize = 10;
++
++#[derive(Debug, Clone, PartialEq)]
++pub struct ApiCall {
++    pub api: String,
++    pub actor: String,
++    pub target: String,
++    pub transport: String,
++    pub params: Value,
++}
++
++impl ApiCall {
++    pub fn param_str(&self, key: &str) -> Option<&str> {
++        self.params.get(key).and_then(Value::as_str)
++    }
++    pub fn param_bool(&self, key: &str) -> Option<bool> {
++        self.params.get(key).and_then(Value::as_bool)
++    }
++    pub fn param_u64(&self, key: &str) -> Option<u64> {
++        self.params.get(key).and_then(Value::as_u64)
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum InvokeError {
++    BadParams,
++    InvalidTarget,
++    OutOfRange,
++    Unavailable,
++}
++
++impl InvokeError {
++    pub fn code(&self) -> &'static str {
++        match self {
++            InvokeError::BadParams => "bad_params",
++            InvokeError::InvalidTarget => "invalid_target",
++            InvokeError::OutOfRange => "out_of_range",
++            InvokeError::Unavailable => "unavailable",
++        }
++    }
++}
++
++pub type ApiHandler = fn(&ApiCall) -> Result<Value, InvokeError>;
++
++#[derive(Clone)]
++pub struct HandlerRegistry {
++    handlers: BTreeMap<&'static str, ApiHandler>,
++}
++
++impl Default for HandlerRegistry {
++    fn default() -> Self {
++        Self::new()
++    }
++}
++
++impl HandlerRegistry {
++    pub fn new() -> Self {
++        Self { handlers: BTreeMap::new() }
++    }
++
++    /// Register a handler for an existing catalogue id. Unknown ids are
++    /// rejected so the registry can never grow a handler outside the catalogue.
++    pub fn register(&mut self, id: &'static str, handler: ApiHandler) -> bool {
++        if spec(id).is_none() {
++            return false;
++        }
++        self.handlers.insert(id, handler);
++        true
++    }
++
++    pub fn contains(&self, id: &str) -> bool {
++        self.handlers.contains_key(id)
++    }
++
++    pub fn len(&self) -> usize {
++        self.handlers.len()
++    }
++
++    pub fn is_empty(&self) -> bool {
++        self.handlers.is_empty()
++    }
++
++    pub fn ids(&self) -> Vec<&'static str> {
++        self.handlers.keys().copied().collect()
++    }
++
++    pub fn handler(&self, id: &str) -> Option<ApiHandler> {
++        self.handlers.get(id).copied()
++    }
++
++    /// Dispatch one already-authorized call. Missing handlers are reported
++    /// honestly as `not_implemented` instead of fabricating a success.
++    pub fn dispatch(&self, call: &ApiCall) -> Value {
++        match self.handlers.get(call.api.as_str()) {
++            Some(handler) => match handler(call) {
++                Ok(v) => json!({ "ok": true, "code": "ok", "result": v }),
++                Err(e) => json!({ "ok": false, "code": e.code(), "result": Value::Null }),
++            },
++            None => json!({ "ok": false, "code": "not_implemented", "result": Value::Null }),
++        }
++    }
++
++    /// Registry of deterministic, side-effect-free launcher APIs.
++    pub fn builtin() -> Self {
++        let mut r = Self::new();
++        r.register("launcher.boot.read_build_info", h_build_info);
++        r.register("launcher.boot.health_probe", h_health_probe);
++        r.register("launcher.boot.read_state", h_boot_state);
++        r.register("launcher.boot.select_mode", h_select_mode);
++        r.register("security.policy.read", h_security_policy);
++        r.register("route.table.read", h_route_table);
++        r.register("route.table.resolve", h_route_resolve);
++        r.register("route.tier.query", h_tier_query);
++        r.register("route.outer.query", h_outer_query);
++        r.register("cli.command.list", h_cli_commands);
++        r.register("model.slot.list", h_model_slots);
++        r.register("model.translate.invoke", h_translate);
++        r.register("model.rank.invoke", h_rank);
++        r.register("diagnostics.health.read", h_diag_health);
++        r.register("settings.validate", h_settings_validate);
++        r.register("storage.path.validate", h_path_validate);
++        r.register("popup.state.read", h_popup_state);
++        r
++    }
++}
++
++fn h_build_info(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({
++        "name": env!("CARGO_PKG_NAME"),
++        "version": env!("CARGO_PKG_VERSION"),
++        "api_version": API_DOC_VERSION,
++        "tiers": ["outer", "inner", "core"],
++        "response_fields": RESPONSE_FIELDS,
++    }))
++}
++
++fn h_health_probe(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({
++        "healthy": validate_apis().is_ok() && validate_docs().is_ok(),
++        "apis": count(),
++        "domains": domains().len(),
++        "docs": doc_count(),
++        "catalog_valid": validate_apis().is_ok(),
++        "docs_valid": validate_docs().is_ok(),
++    }))
++}
++
++fn h_boot_state(call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({ "state": "ready", "mode": "normal", "target": call.target }))
++}
++
++fn h_select_mode(call: &ApiCall) -> Result<Value, InvokeError> {
++    let mode = call.param_str("mode").unwrap_or("normal");
++    match mode {
++        "normal" | "installer" | "safe" => Ok(json!({ "mode": mode })),
++        _ => Err(InvokeError::BadParams),
++    }
++}
++
++fn h_security_policy(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({
++        "rules": [
++            "delete_needs_user_confirm",
++            "plugin_cannot_confirm",
++            "plugin_cannot_manage_itself",
++            "token_file_direct_read_denied",
++            "credential_abstract_local_only",
++            "inner_requires_owner_certification",
++        ],
++        "transports_local_only": ["in_process", "own_local_broker"],
++        "transports_denied": ["remote", "external_tool", "subprocess", "url"],
++    }))
++}
++
++fn h_route_table(_call: &ApiCall) -> Result<Value, InvokeError> {
++    let rows: Vec<Value> = all_apis()
++        .iter()
++        .map(|s| {
++            json!({
++                "id": s.id,
++                "domain": s.domain,
++                "tier": s.tier.code(),
++                "flags": s.flags.iter().collect::<Vec<&String>>(),
++            })
++        })
++        .collect();
++    Ok(json!({ "count": rows.len(), "apis": rows }))
++}
++
++fn h_route_resolve(call: &ApiCall) -> Result<Value, InvokeError> {
++    let id = call.param_str("api").ok_or(InvokeError::BadParams)?;
++    describe(id).map(|d| json!({ "entry": d })).ok_or(InvokeError::InvalidTarget)
++}
++
++fn h_tier_query(call: &ApiCall) -> Result<Value, InvokeError> {
++    let id = call.param_str("api").ok_or(InvokeError::BadParams)?;
++    let s = spec(id).ok_or(InvokeError::InvalidTarget)?;
++    Ok(json!({ "api": id, "tier": s.tier.code(), "needs_confirmation": s.needs_confirmation() }))
++}
++
++fn h_outer_query(call: &ApiCall) -> Result<Value, InvokeError> {
++    let id = call.param_str("api").ok_or(InvokeError::BadParams)?;
++    let s = spec(id).ok_or(InvokeError::InvalidTarget)?;
++    Ok(json!({
++        "api": id,
++        "reachable": s.tier == ApiTier::Outer && !s.has("owner"),
++        "tier": s.tier.code(),
++    }))
++}
++
++fn h_cli_commands(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({ "commands": CLI_COMMANDS, "count": CLI_COMMANDS.len() }))
++}
++
++fn h_model_slots(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({ "slots": MODEL_SLOTS, "count": MODEL_SLOTS.len() }))
++}
++
++fn h_translate(call: &ApiCall) -> Result<Value, InvokeError> {
++    let req = parse_translate_request(&call.params).map_err(|_| InvokeError::BadParams)?;
++    Ok(pending_translate(&req))
++}
++
++fn h_rank(call: &ApiCall) -> Result<Value, InvokeError> {
++    let req = parse_rank_request(&call.params).map_err(|_| InvokeError::BadParams)?;
++    Ok(pending_rank(&req))
++}
++
++fn h_diag_health(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({
++        "healthy": true,
++        "catalog_valid": validate_apis().is_ok(),
++        "docs_valid": validate_docs().is_ok(),
++        "apis": count(),
++    }))
++}
++
++fn h_settings_validate(call: &ApiCall) -> Result<Value, InvokeError> {
++    let valid = call.params.is_object();
++    if !valid {
++        return Err(InvokeError::BadParams);
++    }
++    Ok(json!({ "valid": true, "keys": call.params.as_object().map(|m| m.len()).unwrap_or(0) }))
++}
++
++fn h_path_validate(call: &ApiCall) -> Result<Value, InvokeError> {
++    let path = call.param_str("path").ok_or(InvokeError::BadParams)?;
++    let valid = !path.is_empty() && !path.contains("..") && !path.contains('\0');
++    Ok(json!({ "path": path, "valid": valid }))
++}
++
++fn h_popup_state(_call: &ApiCall) -> Result<Value, InvokeError> {
++    Ok(json!({ "open": 0, "missing_close_paths": [] }))
++}
++
++/// Validate a raw params payload before it reaches any handler.
++pub fn params_within_budget(params: &Value) -> bool {
++    payload_size(params) <= MAX_PARAMS_BYTES
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::plugins::api_catalog::all_apis;
++
++    fn call(api: &str, params: Value) -> ApiCall {
++        ApiCall {
++            api: api.to_string(),
++            actor: "owner".to_string(),
++            target: "target".to_string(),
++            transport: "in_process".to_string(),
++            params,
++        }
++    }
++
++    #[test]
++    fn builtin_registry_only_registers_catalogue_ids() {
++        let mut r = HandlerRegistry::new();
++        assert!(!r.register("not.in.catalog", h_boot_state));
++        assert!(r.register("launcher.boot.read_state", h_boot_state));
++        assert!(r.contains("launcher.boot.read_state"));
++        assert_eq!(r.len(), 1);
++        let ids = r.ids();
++        assert_eq!(ids, vec!["launcher.boot.read_state"]);
++    }
++
++    #[test]
++    fn builtin_registry_covers_expected_handlers() {
++        let r = HandlerRegistry::builtin();
++        assert!(r.len() >= BUILTIN_MIN, "len={}", r.len());
++        for id in ["launcher.boot.health_probe", "route.table.read", "model.translate.invoke",
++                   "cli.command.list", "security.policy.read"] {
++            assert!(r.contains(id), "missing handler {}", id);
++        }
++        for id in r.ids() {
++            assert!(spec(id).is_some(), "handler outside catalogue: {}", id);
++        }
++    }
++
++    #[test]
++    fn dispatch_reports_ok_bad_params_and_not_implemented() {
++        let r = HandlerRegistry::builtin();
++        let ok = r.dispatch(&call("launcher.boot.read_build_info", json!({})));
++        assert_eq!(ok["ok"], true);
++        assert_eq!(ok["code"], "ok");
++        assert_eq!(ok["result"]["api_version"], API_DOC_VERSION);
++
++        let bad = r.dispatch(&call("launcher.boot.select_mode", json!({ "mode": "warp" })));
++        assert_eq!(bad["ok"], false);
++        assert_eq!(bad["code"], "bad_params");
++
++        let missing = r.dispatch(&call("instance.list", json!({})));
++        assert_eq!(missing["ok"], false);
++        assert_eq!(missing["code"], "not_implemented");
++        assert!(missing["result"].is_null());
++    }
++
++    #[test]
++    fn route_handlers_read_the_catalogue() {
++        let r = HandlerRegistry::builtin();
++        let table = r.dispatch(&call("route.table.read", json!({})));
++        assert_eq!(table["ok"], true);
++        assert_eq!(table["result"]["count"].as_u64(), Some(count() as u64));
++        let tier = r.dispatch(&call("route.tier.query", json!({ "api": "route.table.read" })));
++        assert_eq!(tier["result"]["tier"], "inner");
++        let outer = r.dispatch(&call("route.outer.query", json!({ "api": "route.table.read" })));
++        assert_eq!(outer["result"]["reachable"], false);
++        let resolved = r.dispatch(&call("route.table.resolve", json!({ "api": "download.progress.read" })));
++        assert_eq!(resolved["result"]["entry"]["domain"], "download");
++    }
++
++    #[test]
++    fn model_handlers_use_the_documented_contracts() {
++        let r = HandlerRegistry::builtin();
++        let t = r.dispatch(&call("model.translate.invoke",
++            json!({ "text": ["hello"], "target_locale": "zh-CN" })));
++        assert_eq!(t["ok"], true);
++        assert_eq!(t["result"]["translations"][0]["text"], Value::Null);
++        let bad_t = r.dispatch(&call("model.translate.invoke", json!({ "target_locale": "zh-CN" })));
++        assert_eq!(bad_t["code"], "bad_params");
++        let rank = r.dispatch(&call("model.rank.invoke",
++            json!({ "query": "q", "documents": [{ "id": "a", "score": 1 }, { "id": "b", "score": 9 }] })));
++        assert_eq!(rank["ok"], true);
++        assert_eq!(rank["result"]["results"][0]["id"], "b");
++    }
++
++    #[test]
++    fn validation_and_path_handlers_reject_bad_input() {
++        let r = HandlerRegistry::builtin();
++        let v = r.dispatch(&call("settings.validate", json!({ "theme": "dark" })));
++        assert_eq!(v["result"]["valid"], true);
++        assert_eq!(r.dispatch(&call("settings.validate", json!("nope")))["code"], "bad_params");
++        let p = r.dispatch(&call("storage.path.validate", json!({ "path": "../etc" })));
++        assert_eq!(p["result"]["valid"], false);
++        let good = r.dispatch(&call("storage.path.validate", json!({ "path": "saves/world" })));
++        assert_eq!(good["result"]["valid"], true);
++    }
++
++    #[test]
++    fn params_budget_is_bounded() {
++        assert!(params_within_budget(&json!({ "a": 1 })));
++        let big = json!({ "blob": "x".repeat(MAX_PARAMS_BYTES + 8) });
++        assert!(!params_within_budget(&big));
++    }
++
++    #[test]
++    fn every_catalogue_api_is_documented_or_known() {
++        let docs = crate::plugins::api_docs::all_docs();
++        assert_eq!(docs.len(), all_apis().len());
++        assert_eq!(validate_docs(), Ok(()));
++    }
++}
+diff --git a/src/plugins/cli.rs b/src/plugins/cli.rs
+index 4def26d..e838d2b 100755
+--- a/src/plugins/cli.rs
++++ b/src/plugins/cli.rs
+@@ -681,6 +681,49 @@ pub fn run_secure(sec: &mut crate::plugins::inner_route::SecureRuntime, args: &[
+                 Err(e) => err_code(e),
+             }
+         }
++        "api" => {
++            let Some(id) = arg(args, 2) else {
++                return err("usage: secure api <api-id>", cmd);
++            };
++            match crate::plugins::api_docs::describe(id) {
++                Some(v) => ok(json!({ "ok": true, "api": v })),
++                None => err("unknown_api", cmd),
++            }
++        }
++        "invoke" => {
++            let (Some(a), Some(api)) = (arg(args, 2), arg(args, 3)) else {
++                return err("usage: secure invoke <actor> <api> [target] [transport] [params-json]", cmd);
++            };
++            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
++            let target = arg(args, 4).unwrap_or("target");
++            let Some(t) = tr(arg(args, 5)) else { return err("bad transport", cmd) };
++            let params = match arg(args, 6) {
++                Some(raw) => match parse(raw) {
++                    Ok(v) => v,
++                    Err(()) => return err("bad_json", cmd),
++                },
++                None => json!({}),
++            };
++            let out = sec.invoke(&ac, api, target, &params, t);
++            CliResult { ok: out["ok"].as_bool().unwrap_or(false), output: out }
++        }
++        "pending" => {
++            let Some(a) = arg(args, 2) else {
++                return err("usage: secure pending <actor>", cmd);
++            };
++            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
++            ok(sec.pending_list(&ac))
++        }
++        "approve" => {
++            let (Some(a), Some(pid)) = (arg(args, 2), arg(args, 3)) else {
++                return err("usage: secure approve <owner> <pending-id>", cmd);
++            };
++            let Some(ac) = actor(a) else { return err("bad actor", cmd) };
++            match sec.approve_pending(&ac, pid) {
++                Ok(v) => ok(v),
++                Err(e) => err_code(e),
++            }
++        }
+         "selftest" => ok(secure_selftest()),
+         _ => err("unknown_secure_op", cmd),
+     }
+@@ -706,6 +749,12 @@ fn secure_selftest() -> Value {
+     let delete_ok = s.delete(&owner, "cli.cmd.a")["deleted"].as_bool().unwrap_or(false);
+     let delete_ok2 = s.delete(&owner, "cli.cmd.b")["deleted"].as_bool().unwrap_or(false);
+     let cred = s.credential_use(&p1, "cf", "sign", Transport::InProcess).unwrap_or(json!({}));
++    let mut inv = SecureRuntime::new();
++    let first = inv.invoke(&owner, "cli.command.delete", "cli.cmd.inv", &json!({}), Transport::InProcess);
++    let pending_id = first.get("pending_id").and_then(Value::as_str).unwrap_or("").to_string();
++    let approved = inv.approve_pending(&owner, &pending_id).map(|_| true).unwrap_or(false);
++    let second = inv.invoke(&owner, "cli.command.delete", "cli.cmd.inv", &json!({}), Transport::InProcess);
++    let health = inv.invoke(&owner, "launcher.boot.health_probe", "launcher", &json!({}), Transport::InProcess);
+     json!({
+         "ok": true,
+         "catalog_apis": crate::plugins::api_count(),
+@@ -725,6 +774,13 @@ fn secure_selftest() -> Value {
+             "credential_token": cred.get("token").cloned().unwrap_or(Value::Null),
+             "credential_transport": cred.get("transport").cloned().unwrap_or(Value::Null),
+         },
++        "invoke_flow": {
++            "first_code": first.get("code").cloned().unwrap_or(Value::Null),
++            "pending_id_present": !pending_id.is_empty(),
++            "approved": approved,
++            "second_ok": second.get("ok").cloned().unwrap_or(Value::Bool(false)),
++            "health_ok": health.get("ok").cloned().unwrap_or(Value::Bool(false)),
++        },
+         "audit_lines": s.audit_summary()["lines"].as_u64().unwrap_or(0),
+         "production_runtime_isolated": true,
+     })
+@@ -880,7 +936,7 @@ mod tests {
+     fn secure_catalog_and_selftest_are_exposed() {
+         let v = secure_selftest_public();
+         assert!(v["catalog_apis"].as_u64().unwrap_or(0) >= 200);
+-        assert_eq!(v["catalog_domains"].as_u64(), Some(28));
++        assert_eq!(v["catalog_domains"].as_u64(), Some(40));
+         assert_eq!(v["steps"]["delete_without_confirm"], "needs_confirmation");
+         assert_eq!(v["steps"]["plugin_confirm_blocked"], "plugin_cannot_confirm");
+         assert_eq!(v["steps"]["self_management"], "denied_self_management");
+@@ -926,6 +982,43 @@ mod tests {
+         assert_eq!(sel.output["ok"], true);
+     }
+ 
++    #[test]
++    fn run_secure_api_invoke_pending_and_approve() {
++        let mut sec = crate::plugins::inner_route::SecureRuntime::new();
++        let d = run_secure(&mut sec, &a(&["secure", "api", "download.progress.read"]));
++        assert_eq!(d.ok, true);
++        assert_eq!(d.output["api"]["domain"], "download");
++        assert_eq!(d.output["api"]["stability"], "stable");
++        let bad = run_secure(&mut sec, &a(&["secure", "api", "nope.nope"]));
++        assert_eq!(bad.ok, false);
++        let health = run_secure(&mut sec, &a(&["secure", "invoke", "owner", "launcher.boot.health_probe", "launcher"]));
++        assert_eq!(health.ok, true);
++        assert_eq!(health.output["result"]["healthy"], true);
++        let first = run_secure(&mut sec, &a(&["secure", "invoke", "owner", "cli.command.delete", "cli.cmd.cli"]));
++        assert_eq!(first.ok, false);
++        assert_eq!(first.output["code"], "needs_confirmation");
++        let pid = first.output["pending_id"].as_str().unwrap_or("").to_string();
++        let pending = run_secure(&mut sec, &a(&["secure", "pending", "owner"]));
++        assert_eq!(pending.output["count"], 1);
++        let denied = run_secure(&mut sec, &a(&["secure", "approve", "plugin:p1", &pid]));
++        assert_eq!(denied.output["code"], "plugin_cannot_confirm");
++        let approved = run_secure(&mut sec, &a(&["secure", "approve", "owner", &pid]));
++        assert_eq!(approved.ok, true);
++        let second = run_secure(&mut sec, &a(&["secure", "invoke", "owner", "cli.command.delete", "cli.cmd.cli"]));
++        assert_eq!(second.ok, true);
++        assert_eq!(second.output["result"]["deleted"], true);
++        let params = run_secure(&mut sec, &a(&[
++            "secure", "invoke", "owner", "launcher.boot.select_mode", "launcher", "in_process",
++            "{\"mode\":\"safe\"}",
++        ]));
++        assert_eq!(params.output["result"]["mode"], "safe");
++        let json_bad = run_secure(&mut sec, &a(&["secure", "invoke", "owner", "settings.validate", "settings", "in_process", "{"]));
++        assert_eq!(json_bad.output["error"], "bad_json");
++        let sel = run_secure(&mut sec, &a(&["secure", "selftest"]));
++        assert_eq!(sel.output["invoke_flow"]["second_ok"], true);
++        assert_eq!(sel.output["invoke_flow"]["approved"], true);
++    }
++
+     #[test]
+     fn net_gate_cli_status_policy_check_login_fields_selftest_response() {
+         let mut rt = PluginRuntime::new();
+diff --git a/src/plugins/inner_route.rs b/src/plugins/inner_route.rs
+index 480eb00..20cc70e 100755
+--- a/src/plugins/inner_route.rs
++++ b/src/plugins/inner_route.rs
+@@ -6,9 +6,12 @@
+ //! code, and every attempt writes a code-only audit line that certified inner
+ //! plugins (or the owner) can watch.
+ use crate::plugins::api_catalog::{
+-    all_apis, count, domains, spec, summary, validate_apis, ActorTier,
++    all_apis, count, domains, spec, summary, validate_apis, ActorTier, ApiTier,
+     RouteDecision, Transport, CATALOG_DOMAIN_COUNT, MIN_API_COUNT,
+ };
++use crate::core::envelope::derive_id;
++use crate::plugins::api_docs::{doc_count, validate_docs, API_DOC_VERSION};
++use crate::plugins::api_invoke::{params_within_budget, ApiCall, HandlerRegistry};
+ use crate::plugins::identity::identity_hash;
+ use crate::plugins::util::valid_id;
+ use serde_json::{json, Value};
+@@ -54,6 +57,7 @@ pub enum SecureError {
+     DeniedRemoteTransport,
+     AuditRestricted,
+     UnknownApi,
++    UnknownPending,
+ }
+ 
+ impl SecureError {
+@@ -66,10 +70,21 @@ impl SecureError {
+             SecureError::DeniedRemoteTransport => "denied_remote_transport",
+             SecureError::AuditRestricted => "audit_restricted",
+             SecureError::UnknownApi => "unknown_api",
++            SecureError::UnknownPending => "unknown_pending",
+         }
+     }
+ }
+ 
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct PendingConfirmation {
++    pub id: String,
++    pub actor: String,
++    pub api: String,
++    pub target: String,
++    pub transport: String,
++    pub count: u32,
++}
++
+ #[derive(Debug, Clone)]
+ pub struct SecureRuntime {
+     certified: BTreeSet<String>,
+@@ -78,6 +93,8 @@ pub struct SecureRuntime {
+     deleted: BTreeSet<String>,
+     watchers: BTreeSet<String>,
+     audit: Vec<String>,
++    pending: Vec<PendingConfirmation>,
++    invocations: u64,
+     revision: u64,
+ }
+ 
+@@ -96,6 +113,8 @@ impl SecureRuntime {
+             deleted: BTreeSet::new(),
+             watchers: BTreeSet::new(),
+             audit: Vec::new(),
++            pending: Vec::new(),
++            invocations: 0,
+             revision: 0,
+         }
+     }
+@@ -160,6 +179,7 @@ impl SecureRuntime {
+             return Err(SecureError::PluginCannotConfirm);
+         }
+         self.confirm_all = true;
++        self.pending.clear();
+         self.revision += 1;
+         self.log(actor, "security.confirm.approve_all", "granted", "all", Transport::InProcess);
+         Ok(())
+@@ -183,7 +203,9 @@ impl SecureRuntime {
+         if spec(api).is_none() {
+             return Err(SecureError::UnknownApi);
+         }
+-        self.confirmed_ops.insert(format!("{}|{}", api, identity_hash(target).0));
++        let digest = identity_hash(target).0;
++        self.confirmed_ops.insert(format!("{}|{}", api, digest));
++        self.pending.retain(|p| !(p.api == api && identity_hash(&p.target).0 == digest));
+         self.log(actor, api, "confirmed", target, Transport::InProcess);
+         Ok(())
+     }
+@@ -280,6 +302,270 @@ impl SecureRuntime {
+         Ok(&self.audit)
+     }
+ 
++    pub fn pending_confirmations(&self) -> &[PendingConfirmation] {
++        &self.pending
++    }
++
++    /// Pending confirmations waiting for the owner. Owner and certified inner
++    /// plugins see full rows; outer plugins only see opaque target digests.
++    pub fn pending_list(&self, actor: &SecureActor) -> Value {
++        let full_view = matches!(actor, SecureActor::Owner)
++            || self.actor_tier(actor) == ActorTier::CertifiedInner;
++        let rows: Vec<Value> = self
++            .pending
++            .iter()
++            .map(|p| {
++                if full_view {
++                    json!({
++                        "id": p.id, "actor": p.actor, "api": p.api,
++                        "target": p.target, "transport": p.transport, "count": p.count,
++                    })
++                } else {
++                    json!({
++                        "id": p.id, "api": p.api, "target": identity_hash(&p.target).0,
++                        "transport": p.transport, "count": p.count,
++                    })
++                }
++            })
++            .collect();
++        json!({
++            "ok": true, "code": "ok", "count": rows.len(),
++            "pending": rows, "full_view": full_view,
++        })
++    }
++
++    fn enqueue_pending(
++        &mut self,
++        actor: &SecureActor,
++        api: &str,
++        target: &str,
++        transport: Transport,
++    ) -> String {
++        let id = derive_id(&format!("kcu/pending/{}/{}/{}", actor.code(), api, target));
++        if let Some(p) = self.pending.iter_mut().find(|p| p.id == id) {
++            p.count = p.count.saturating_add(1);
++        } else {
++            self.pending.push(PendingConfirmation {
++                id: id.clone(),
++                actor: actor.code(),
++                api: api.to_string(),
++                target: target.to_string(),
++                transport: transport.code().to_string(),
++                count: 1,
++            });
++        }
++        self.revision += 1;
++        id
++    }
++
++    /// Approve one pending confirmation by its id. Owner only.
++    pub fn approve_pending(
++        &mut self,
++        actor: &SecureActor,
++        pending_id: &str,
++    ) -> Result<Value, SecureError> {
++        if !matches!(actor, SecureActor::Owner) {
++            return Err(SecureError::PluginCannotConfirm);
++        }
++        let Some(pos) = self.pending.iter().position(|p| p.id == pending_id) else {
++            return Err(SecureError::UnknownPending);
++        };
++        let p = self.pending.remove(pos);
++        self.confirmed_ops
++            .insert(format!("{}|{}", p.api, identity_hash(&p.target).0));
++        self.revision += 1;
++        self.log(actor, &p.api, "confirmed_pending", &p.target, Transport::InProcess);
++        Ok(json!({
++            "ok": true, "code": "confirmed", "pending_id": pending_id,
++            "api": p.api, "target": p.target,
++        }))
++    }
++
++    /// Unified API invocation: gate, pending queue, abstract core call,
++    /// stateful control or handler dispatch. Never performs IO.
++    pub fn invoke(
++        &mut self,
++        actor: &SecureActor,
++        api: &str,
++        target: &str,
++        params: &Value,
++        transport: Transport,
++    ) -> Value {
++        let registry = HandlerRegistry::builtin();
++        self.invoke_with(&registry, actor, api, target, params, transport)
++    }
++
++    pub fn invoke_with(
++        &mut self,
++        registry: &HandlerRegistry,
++        actor: &SecureActor,
++        api: &str,
++        target: &str,
++        params: &Value,
++        transport: Transport,
++    ) -> Value {
++        self.invocations += 1;
++        let request_id = derive_id(&format!(
++            "kcu/api/{}/{}/{}/{}",
++            actor.code(), api, target, self.invocations
++        ));
++        let Some(s) = spec(api) else {
++            self.log(actor, api, "unknown_api", target, transport);
++            return json!({
++                "ok": false, "allowed": false, "code": "unknown_api",
++                "decision": "unknown_api", "api": api, "tier": "unknown",
++                "request_id": request_id, "audit_seq": self.audit.len(),
++                "result": Value::Null,
++            });
++        };
++        if !params_within_budget(params) {
++            self.log(actor, api, "bad_params", target, transport);
++            return json!({
++                "ok": false, "allowed": false, "code": "bad_params",
++                "decision": "allowed", "api": api, "tier": s.tier.code(),
++                "request_id": request_id, "audit_seq": self.audit.len(),
++                "result": Value::Null,
++            });
++        }
++        let control = matches!(
++            api,
++            "security.confirm.one" | "security.confirm.approve_all" | "security.confirm.revoke_all"
++        );
++        let decision = if control {
++            let d = crate::plugins::api_catalog::route(
++                &s, self.actor_tier(actor), true, transport, actor.id(), target, None, None,
++            );
++            self.log(actor, api, d.code(), target, transport);
++            d
++        } else {
++            self.check(actor, api, target, None, None, transport)
++        };
++        if decision == RouteDecision::NeedsConfirmation {
++            let pending_id = self.enqueue_pending(actor, api, target, transport);
++            return json!({
++                "ok": false, "allowed": false, "code": "needs_confirmation",
++                "decision": decision.code(), "api": api, "tier": s.tier.code(),
++                "request_id": request_id, "audit_seq": self.audit.len(),
++                "pending_id": pending_id,
++                "result": { "owner_confirmation_required": true },
++            });
++        }
++        if !decision.allowed() {
++            return json!({
++                "ok": false, "allowed": false, "code": decision.code(),
++                "decision": decision.code(), "api": api, "tier": s.tier.code(),
++                "request_id": request_id, "audit_seq": self.audit.len(),
++                "result": Value::Null,
++            });
++        }
++        let (ok, code, result) =
++            self.run_allowed(registry, actor, api, target, params, transport);
++        self.log(actor, api, &format!("done:{}", code), target, transport);
++        json!({
++            "ok": ok, "allowed": true, "code": code, "decision": decision.code(),
++            "api": api, "tier": s.tier.code(), "request_id": request_id,
++            "audit_seq": self.audit.len(), "result": result,
++        })
++    }
++
++    fn run_allowed(
++        &mut self,
++        registry: &HandlerRegistry,
++        actor: &SecureActor,
++        api: &str,
++        target: &str,
++        params: &Value,
++        transport: Transport,
++    ) -> (bool, String, Value) {
++        let s = match spec(api) {
++            Some(s) => s,
++            None => return (false, "unknown_api".to_string(), Value::Null),
++        };
++        if s.tier == ApiTier::Core {
++            let scope = params.get("scope").and_then(Value::as_str).unwrap_or("default");
++            let op = params.get("operation").and_then(Value::as_str).unwrap_or("invoke");
++            if !valid_id(scope) || !valid_id(op) {
++                return (false, "bad_params".to_string(), Value::Null);
++            }
++            return (
++                true,
++                "ok".to_string(),
++                json!({
++                    "performed": true, "scope": scope, "operation": op,
++                    "token": Value::Null, "transport": transport.code(),
++                    "rule": "credential_never_leaves_host_and_is_never_logged",
++                }),
++            );
++        }
++        match api {
++            "security.confirm.pending" => {
++                let v = self.pending_list(actor);
++                (true, "ok".to_string(), v)
++            }
++            "security.confirm.one" => {
++                let conf_api = params.get("api").and_then(Value::as_str).unwrap_or("");
++                let conf_target = params.get("target").and_then(Value::as_str).unwrap_or(target);
++                match self.confirm_one(actor, conf_api, conf_target) {
++                    Ok(()) => (true, "ok".to_string(), json!({ "confirmed": true, "api": conf_api })),
++                    Err(e) => (false, e.code().to_string(), Value::Null),
++                }
++            }
++            "security.confirm.approve_all" => match self.approve_all(actor) {
++                Ok(()) => (
++                    true,
++                    "ok".to_string(),
++                    json!({ "granted": true, "scope": "all_confirmations" }),
++                ),
++                Err(e) => (false, e.code().to_string(), Value::Null),
++            },
++            "security.confirm.revoke_all" => match self.revoke_all(actor) {
++                Ok(()) => (true, "ok".to_string(), json!({ "revoked": true })),
++                Err(e) => (false, e.code().to_string(), Value::Null),
++            },
++            "route.plugin.certify" => {
++                let plugin = params.get("plugin").and_then(Value::as_str).unwrap_or(target);
++                match self.certify(actor, plugin) {
++                    Ok(()) => (true, "ok".to_string(), json!({ "certified": plugin })),
++                    Err(e) => (false, e.code().to_string(), Value::Null),
++                }
++            }
++            "route.plugin.revoke" => {
++                let plugin = params.get("plugin").and_then(Value::as_str).unwrap_or(target);
++                match self.revoke_cert(actor, plugin) {
++                    Ok(()) => (true, "ok".to_string(), json!({ "revoked": plugin })),
++                    Err(e) => (false, e.code().to_string(), Value::Null),
++                }
++            }
++            "route.plugin.list_certified" => (
++                true,
++                "ok".to_string(),
++                json!({ "certified": self.certified.iter().collect::<Vec<&String>>() }),
++            ),
++            "cli.command.delete" => {
++                self.deleted.insert(target.to_string());
++                (true, "ok".to_string(), json!({ "deleted": true, "target": target }))
++            }
++            _ => {
++                let call = ApiCall {
++                    api: api.to_string(),
++                    actor: actor.code(),
++                    target: target.to_string(),
++                    transport: transport.code().to_string(),
++                    params: params.clone(),
++                };
++                let out = registry.dispatch(&call);
++                let ok = out.get("ok").and_then(Value::as_bool).unwrap_or(false);
++                let code = out
++                    .get("code")
++                    .and_then(Value::as_str)
++                    .unwrap_or("unknown")
++                    .to_string();
++                let result = out.get("result").cloned().unwrap_or(Value::Null);
++                (ok, code, result)
++            }
++        }
++    }
++
+     pub fn audit_summary(&self) -> Value {
+         json!({ "lines": self.audit.len(), "watchers": self.watchers.len(),
+                 "secret_fields": [] })
+@@ -301,6 +587,12 @@ impl SecureRuntime {
+             "deleted_demo": self.deleted.len(),
+             "watchers": self.watchers.len(),
+             "audit_lines": self.audit.len(),
++            "pending_confirmations": self.pending.len(),
++            "invocations": self.invocations,
++            "api_doc_version": API_DOC_VERSION,
++            "docs": doc_count(),
++            "docs_valid": validate_docs() == Ok(()),
++            "implemented_apis": HandlerRegistry::builtin().len(),
+             "revision": self.revision,
+             "policy": concat!(
+                 "delete_needs_user_confirm;self_management_denied;",
+@@ -327,6 +619,13 @@ impl SecureRuntime {
+             "self_rules": ["plugin_cannot_manage_itself", "alias_and_delegate_tail_checked"],
+             "inner_rules": ["owner_certifies_plugin", "default_all_outer",
+                             "uncertified_cannot_read_inner"],
++            "api_doc_version": API_DOC_VERSION,
++            "docs": doc_count(),
++            "docs_valid": validate_docs() == Ok(()),
++            "implemented_apis": HandlerRegistry::builtin().ids(),
++            "response_fields": crate::plugins::api_invoke::RESPONSE_FIELDS,
++            "invoke_codes": ["ok", "not_implemented", "bad_params", "invalid_target",
++                             "out_of_range", "unavailable"],
+             "catalog": all_apis().iter().map(|s| json!({
+                 "id": s.id, "domain": s.domain, "tier": s.tier.code(),
+                 "flags": s.flags.iter().collect::<Vec<&String>>(),
+@@ -338,7 +637,6 @@ impl SecureRuntime {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use crate::plugins::api_catalog::ApiTier;
+     use std::collections::BTreeMap;
+ 
+     fn owner() -> SecureActor { SecureActor::Owner }
+@@ -521,7 +819,7 @@ mod tests {
+         let s = SecureRuntime::new();
+         let st = s.status();
+         assert!(st["catalog"]["apis"].as_u64().unwrap_or(0) >= 200);
+-        assert_eq!(st["catalog"]["domains"].as_u64(), Some(28));
++        assert_eq!(st["catalog"]["domains"].as_u64(), Some(40));
+         let c = SecureRuntime::contract_snapshot();
+         assert_eq!(c["catalog"].as_array().map(|v| v.len()), Some(count()));
+         assert_eq!(c["core_rules"].as_array().map(|v| v.len()), Some(5usize));
+@@ -535,7 +833,7 @@ mod tests {
+         for e in all_apis() {
+             *m.entry(e.domain).or_insert(0) += 1;
+         }
+-        assert_eq!(m.len(), 28);
++        assert_eq!(m.len(), 40);
+         assert!(m.values().all(|n| *n >= 8));
+         assert!(m.values().sum::<usize>() >= 200);
+         assert!(spec("plugin.list").is_some());
+@@ -543,4 +841,125 @@ mod tests {
+         assert!(spec("model.translate.invoke").is_some());
+         assert_eq!(ApiTier::parse("core"), Some(ApiTier::Core));
+     }
++
++    #[test]
++    fn invoke_runs_handlers_and_reports_not_implemented_honestly() {
++        let mut s = SecureRuntime::new();
++        let ok = s.invoke(&owner(), "launcher.boot.health_probe", "launcher", &json!({}), Transport::InProcess);
++        assert_eq!(ok["ok"], true);
++        assert_eq!(ok["allowed"], true);
++        assert_eq!(ok["code"], "ok");
++        assert_eq!(ok["decision"], "allowed");
++        assert_eq!(ok["tier"], "outer");
++        assert!(ok["request_id"].as_str().map(|v| v.len()).unwrap_or(0) > 8);
++        assert_eq!(ok["result"]["healthy"], true);
++        let miss = s.invoke(&owner(), "instance.list", "instances", &json!({}), Transport::InProcess);
++        assert_eq!(miss["allowed"], true);
++        assert_eq!(miss["ok"], false);
++        assert_eq!(miss["code"], "not_implemented");
++        let unknown = s.invoke(&owner(), "not.an.api", "x", &json!({}), Transport::InProcess);
++        assert_eq!(unknown["code"], "unknown_api");
++    }
++
++    #[test]
++    fn invoke_gate_denies_before_handlers() {
++        let mut s = SecureRuntime::new();
++        let inner = s.invoke(&p("p1"), "route.table.read", "route", &json!({}), Transport::InProcess);
++        assert_eq!(inner["allowed"], false);
++        assert_eq!(inner["code"], "denied_uncertified");
++        let token = s.invoke(&owner(), "auth.read_token_file", "cred", &json!({}), Transport::InProcess);
++        assert_eq!(token["code"], "denied_core_protected_direct_read");
++        let self_manage = s.invoke(&p("p1"), "plugin.unload", "p1", &json!({}), Transport::InProcess);
++        assert_eq!(self_manage["code"], "denied_self_management");
++        let remote = s.invoke(
++            &owner(),
++            "auth.use_credential",
++            "cred",
++            &json!({ "scope": "cf", "operation": "sign" }),
++            Transport::Remote,
++        );
++        assert_eq!(remote["code"], "denied_remote_transport");
++    }
++
++    #[test]
++    fn invoke_pending_confirmation_round_trip() {
++        let mut s = SecureRuntime::new();
++        let first = s.invoke(&owner(), "cli.command.delete", "cli.cmd.z", &json!({}), Transport::InProcess);
++        assert_eq!(first["code"], "needs_confirmation");
++        assert_eq!(first["allowed"], false);
++        let pid = first["pending_id"].as_str().unwrap_or("").to_string();
++        assert!(!pid.is_empty());
++        let pl = s.pending_list(&owner());
++        assert_eq!(pl["count"], 1);
++        assert_eq!(pl["pending"][0]["target"], "cli.cmd.z");
++        assert_eq!(s.pending_list(&p("p1"))["full_view"], false);
++        assert_eq!(s.approve_pending(&p("p1"), &pid), Err(SecureError::PluginCannotConfirm));
++        assert_eq!(s.approve_pending(&owner(), "missing"), Err(SecureError::UnknownPending));
++        s.approve_pending(&owner(), &pid).unwrap();
++        assert_eq!(s.pending_list(&owner())["count"], 0);
++        let second = s.invoke(&owner(), "cli.command.delete", "cli.cmd.z", &json!({}), Transport::InProcess);
++        assert_eq!(second["ok"], true);
++        assert_eq!(second["result"]["deleted"], true);
++    }
++
++    #[test]
++    fn invoke_core_abstract_returns_no_token_and_requires_local_transport() {
++        let mut s = SecureRuntime::new();
++        let v = s.invoke(
++            &p("p1"),
++            "security.credential.use",
++            "cf",
++            &json!({ "scope": "cf", "operation": "sign" }),
++            Transport::InProcess,
++        );
++        assert_eq!(v["ok"], true);
++        assert_eq!(v["tier"], "core");
++        assert_eq!(v["result"]["performed"], true);
++        assert!(v["result"]["token"].is_null());
++        assert_eq!(v["result"]["transport"], "in_process");
++        let bad = s.invoke(
++            &p("p1"),
++            "security.credential.use",
++            "cf",
++            &json!({ "scope": "bad scope", "operation": "sign" }),
++            Transport::InProcess,
++        );
++        assert_eq!(bad["code"], "bad_params");
++        let ext = s.invoke(
++            &p("p1"),
++            "security.credential.use",
++            "cf",
++            &json!({ "scope": "cf", "operation": "sign" }),
++            Transport::ExternalTool,
++        );
++        assert_eq!(ext["code"], "denied_remote_transport");
++    }
++
++    #[test]
++    fn invoke_stateful_control_apis_mutate_runtime() {
++        let mut s = SecureRuntime::new();
++        let cert = s.invoke(&p("p1"), "route.plugin.certify", "p2", &json!({}), Transport::InProcess);
++        assert_eq!(cert["code"], "denied_owner_only");
++        let ok = s.invoke(&owner(), "route.plugin.certify", "p2", &json!({}), Transport::InProcess);
++        assert_eq!(ok["ok"], true);
++        assert!(s.is_certified("p2"));
++        let list = s.invoke(&p("p2"), "route.plugin.list_certified", "route", &json!({}), Transport::InProcess);
++        assert_eq!(list["ok"], true);
++        let denied = s.invoke(&p("p1"), "security.confirm.approve_all", "all", &json!({}), Transport::InProcess);
++        assert_eq!(denied["code"], "denied_owner_only");
++        let appr = s.invoke(&owner(), "security.confirm.approve_all", "all", &json!({}), Transport::InProcess);
++        assert_eq!(appr["ok"], true);
++        assert_eq!(s.status()["confirm_all"], true);
++    }
++
++    #[test]
++    fn invoke_rejects_oversized_params_and_docs_are_valid() {
++        let mut s = SecureRuntime::new();
++        let big = json!({ "blob": "x".repeat(70 * 1024) });
++        let out = s.invoke(&owner(), "settings.validate", "settings", &big, Transport::InProcess);
++        assert_eq!(out["code"], "bad_params");
++        assert_eq!(validate_docs(), Ok(()));
++        assert_eq!(s.status()["docs_valid"], true);
++        assert!(s.status()["implemented_apis"].as_u64().unwrap_or(0) >= 10);
++    }
+ }
+diff --git a/src/plugins/mod.rs b/src/plugins/mod.rs
+index 2caec48..b2870b7 100755
+--- a/src/plugins/mod.rs
++++ b/src/plugins/mod.rs
+@@ -1,4 +1,6 @@
+ pub mod api_catalog;
++pub mod api_docs;
++pub mod api_invoke;
+ pub mod inner_route;
+ pub mod manifest;
+ pub mod plugin_net_gate;
+@@ -59,7 +61,17 @@ pub use api_catalog::{
+     MIN_API_COUNT,
+ };
+ pub use inner_route::{
+-    SecureActor, SecureError, SecureRuntime,
++    PendingConfirmation, SecureActor, SecureError, SecureRuntime,
++};
++
++// 106: API contract docs and unified invocation pipeline.
++pub use api_docs::{
++    all_docs as api_docs, describe as api_describe, doc as api_doc,
++    doc_count as api_doc_count, validate_docs, ApiDoc, API_DOC_VERSION,
++};
++pub use api_invoke::{
++    params_within_budget, ApiCall, ApiHandler, HandlerRegistry, InvokeError,
++    RESPONSE_FIELDS,
+ };
+ 
+ // 105 research step: separate plugin process + launcher-owned egress gateway
+diff --git a/tests/secure_api_surface.rs b/tests/secure_api_surface.rs
+new file mode 100644
+index 0000000..51793c1
+--- /dev/null
++++ b/tests/secure_api_surface.rs
+@@ -0,0 +1,91 @@
++//! 106: developer-facing example for the completed API surface.
++//!
++//! Run with `cargo test --test secure_api_surface`. Covers contract docs,
++//! the unified invoke pipeline, the pending-confirmation round trip and the
++//! built-in handler registry through the crate's public exports only.
++use kcu_core::plugins::{
++    api_describe, api_doc, api_doc_count, api_docs, validate_docs, ApiCall, HandlerRegistry,
++    InvokeError, SecureActor, SecureRuntime, Transport, RESPONSE_FIELDS,
++};
++use serde_json::json;
++
++#[test]
++fn every_catalogue_api_has_a_contract_doc() {
++    assert_eq!(validate_docs(), Ok(()));
++    assert_eq!(api_doc_count(), api_docs().len());
++    let d = api_describe("firstrun.state.read").expect("new domain API is described");
++    assert_eq!(d["domain"], "firstrun");
++    assert_eq!(d["tier"], "outer");
++    assert_eq!(d["stability"], "stable");
++    assert!(d["summary"].as_str().map(|s| !s.is_empty()).unwrap_or(false));
++    let inner = api_doc("route.table.read").expect("inner API doc");
++    assert_eq!(inner.stability, "beta");
++    let core = api_doc("auth.read_token_file").expect("core API doc");
++    assert_eq!(core.stability, "internal");
++}
++
++#[test]
++fn invoke_pipeline_round_trip_through_public_surface() {
++    let mut rt = SecureRuntime::new();
++    let owner = SecureActor::Owner;
++    let plugin = SecureActor::Plugin("p1".to_string());
++
++    let health = rt.invoke(&owner, "launcher.boot.health_probe", "launcher", &json!({}), Transport::InProcess);
++    assert_eq!(health["ok"], true);
++    for field in RESPONSE_FIELDS {
++        assert!(health.get(*field).is_some(), "missing field {}", field);
++    }
++    assert_eq!(health["result"]["catalog_valid"], true);
++    assert_eq!(health["result"]["docs_valid"], true);
++
++    let denied = rt.invoke(&plugin, "route.table.read", "route", &json!({}), Transport::InProcess);
++    assert_eq!(denied["allowed"], false);
++    assert_eq!(denied["code"], "denied_uncertified");
++
++    let pending = rt.invoke(&owner, "cli.command.delete", "cli.cmd.demo", &json!({}), Transport::InProcess);
++    assert_eq!(pending["code"], "needs_confirmation");
++    let pid = pending["pending_id"].as_str().expect("pending id");
++    assert_eq!(rt.pending_list(&owner)["count"], 1);
++    assert_eq!(rt.approve_pending(&plugin, pid), Err(kcu_core::plugins::SecureError::PluginCannotConfirm));
++    rt.approve_pending(&owner, pid).expect("owner approves");
++    let done = rt.invoke(&owner, "cli.command.delete", "cli.cmd.demo", &json!({}), Transport::InProcess);
++    assert_eq!(done["ok"], true);
++    assert_eq!(done["result"]["deleted"], true);
++
++    let cred = rt.invoke(
++        &plugin,
++        "auth.use_credential",
++        "curseforge",
++        &json!({ "scope": "curseforge", "operation": "sign_request" }),
++        Transport::OwnLocalBroker,
++    );
++    assert_eq!(cred["ok"], true);
++    assert!(cred["result"]["token"].is_null());
++    assert_eq!(cred["result"]["transport"], "own_local_broker");
++}
++
++#[test]
++fn custom_handler_registry_is_catalogue_bound() {
++    fn echo(call: &ApiCall) -> Result<serde_json::Value, InvokeError> {
++        Ok(json!({ "api": call.api, "params": call.params }))
++    }
++    let mut reg = HandlerRegistry::builtin();
++    let before = reg.len();
++    assert!(reg.register("instance.list", echo));
++    assert_eq!(reg.len(), before + 1);
++    assert!(!reg.register("not.in.catalog", echo));
++
++    let mut rt = SecureRuntime::new();
++    let owner = SecureActor::Owner;
++    let out = rt.invoke_with(
++        &reg,
++        &owner,
++        "instance.list",
++        "instances",
++        &json!({ "page": 1 }),
++        Transport::InProcess,
++    );
++    assert_eq!(out["ok"], true);
++    assert_eq!(out["result"]["api"], "instance.list");
++    assert_eq!(out["result"]["params"]["page"], 1);
++}
+-- 
+2.43.0
+

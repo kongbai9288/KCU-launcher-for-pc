@@ -1,0 +1,37 @@
+[package]
+name = "enderlink-bridge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "陶瓦联机形状的启动器接口 + EnderLink(EOS P2P) 连接内核的 Rust 联机守护进程"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.9"
+sha2 = "0.10"
+socket2 = "0.5"
+# EOS C SDK 的预生成 FFI 绑定（MIT/Apache-2.0）。不含 SDK 本体，
+# 启用 eos feature 时仍需本机提供 EOS SDK 动态库，见 docs/EOS_INTEGRATION.md。
+eos-sys = { version = "0.1.1", optional = true }
+
+[lib]
+name = "enderlink_bridge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "enderlink-bridge"
+path = "src/main.rs"
+
+[features]
+default = []
+# 真实 EOS 后端。编译需本机 EOS SDK 的动态库（EOS_SDK_DIR 或 EOS_LIB_DIR），
+# 运行时把对应的 libEOSSDK-*.so / EOSSDK-*.dll 放到可执行文件旁边。
+#   EOS_SDK_DIR=/path/to/SDK cargo build --release --features eos
+eos = ["dep:eos-sys"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

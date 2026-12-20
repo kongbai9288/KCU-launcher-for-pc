@@ -1,0 +1,1794 @@
+{
+ "model": "1.0-logreg",
+ "popular_items": 200,
+ "lev": {
+  "lev_ratio_5k_sec": 0.0,
+  "value": 1.0
+ },
+ "garbage_vs_popular": [
+  {
+   "case": "empty",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 18.0
+  },
+  {
+   "case": "space",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.9
+  },
+  {
+   "case": "punct",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "cjk",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "emoji",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.7
+  },
+  {
+   "case": "zero_width",
+   "ok": true,
+   "max_score": 0.5849,
+   "vs": "Sodium",
+   "auto": false,
+   "suspect": true,
+   "ms": 12.0
+  },
+  {
+   "case": "combining",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.7
+  },
+  {
+   "case": "ctrl",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "rtl",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "digits",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "long200k",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 69.9
+  },
+  {
+   "case": "near_long",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 13.3
+  },
+  {
+   "case": "latin1_random",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.8
+  },
+  {
+   "case": "single_char",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.7
+  },
+  {
+   "case": "generic_api",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "generic_lib",
+   "ok": true,
+   "max_score": 0.0307,
+   "vs": "FTB Library (NeoForge)",
+   "auto": false,
+   "suspect": false,
+   "ms": 11.8
+  },
+  {
+   "case": "generic_version",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.7
+  },
+  {
+   "case": "generic_loader",
+   "ok": true,
+   "max_score": 0.0236,
+   "vs": "Fabric API",
+   "auto": false,
+   "suspect": false,
+   "ms": 12.0
+  },
+  {
+   "case": "newline_json",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.8
+  },
+  {
+   "case": "nul_title",
+   "ok": true,
+   "max_score": 0.0248,
+   "vs": "Sodium",
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "inject0",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "inject1",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.7
+  },
+  {
+   "case": "inject2",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "inject3",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.6
+  },
+  {
+   "case": "inject4",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.8
+  },
+  {
+   "case": "inject5",
+   "ok": true,
+   "max_score": 0.0,
+   "vs": null,
+   "auto": false,
+   "suspect": false,
+   "ms": 11.8
+  }
+ ],
+ "garbage_self": [
+  {
+   "case": "empty",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "space",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "punct",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "cjk",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "emoji",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "zero_width",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.1
+  },
+  {
+   "case": "combining",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "ctrl",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "rtl",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "digits",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.0
+  },
+  {
+   "case": "long200k",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 84.0
+  },
+  {
+   "case": "near_long",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 3.0
+  },
+  {
+   "case": "latin1_random",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.2
+  },
+  {
+   "case": "single_char",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "generic_api",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "generic_lib",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "generic_version",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "generic_loader",
+   "ok": true,
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "ms": 0.1
+  },
+  {
+   "case": "newline_json",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "nul_title",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.0
+  },
+  {
+   "case": "inject0",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.1
+  },
+  {
+   "case": "inject1",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.1
+  },
+  {
+   "case": "inject2",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "inject3",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.0
+  },
+  {
+   "case": "inject4",
+   "ok": true,
+   "score": 0.54,
+   "kind": "slug",
+   "auto": false,
+   "ms": 0.0
+  },
+  {
+   "case": "inject5",
+   "ok": true,
+   "score": 1.0,
+   "kind": "slug",
+   "auto": true,
+   "ms": 0.1
+  }
+ ],
+ "generic": [
+  {
+   "pair": "API|Library",
+   "score": 0.207,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Lib",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Core",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Mod",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Mods",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Addon",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Fabric",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Forge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|NeoForge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Minecraft",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Utils",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Patch",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "API|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Lib",
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Core",
+   "score": 0.207,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Mod",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Mods",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Addon",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Fabric",
+   "score": 0.371,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Forge",
+   "score": 0.207,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|NeoForge",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Minecraft",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Config",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Fix",
+   "score": 0.207,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Library|Compat",
+   "score": 0.207,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Core",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Mod",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Mods",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Addon",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Fabric",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Forge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|NeoForge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Minecraft",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Utils",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Fix",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Lib|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Mod",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Mods",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Addon",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Fabric",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Forge",
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|NeoForge",
+   "score": 0.494,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Minecraft",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Mod Menu",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Config",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Tools",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Core|Compat",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Mods",
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Addon",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Fabric",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Forge",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|NeoForge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Minecraft",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Mod Menu",
+   "score": 0.665,
+   "kind": "model",
+   "auto": false,
+   "suspect": true
+  },
+  {
+   "pair": "Mod|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Tools",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Addon",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Fabric",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Forge",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|NeoForge",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Minecraft",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Mod Menu",
+   "score": 0.494,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Utils",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Tools",
+   "score": 0.53,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mods|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Fabric",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Forge",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|NeoForge",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Minecraft",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Mod Menu",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Config",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Addon|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Forge",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|NeoForge",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Minecraft",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Fix",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Patch",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fabric|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|NeoForge",
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Minecraft",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Mod Menu",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Config",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Tools",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Fix",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Forge|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|1.20.1",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Minecraft",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Config",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Tools",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "NeoForge|Compat",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Minecraft",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Mod Menu",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Config",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "1.20.1|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Mod Menu",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Config",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Tools",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Patch",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Minecraft|Compat",
+   "score": 0.291,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Config",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Utilities",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Tools",
+   "score": 0.191,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Mod Menu|Compat",
+   "score": 0.325,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Utils",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Utilities",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Tools",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Fix",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Config|Compat",
+   "score": 0.435,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utils|Utilities",
+   "score": 0.54,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utils|Tools",
+   "score": 0.53,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utils|Fix",
+   "score": 0.266,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utils|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utils|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utilities|Tools",
+   "score": 0.291,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utilities|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utilities|Patch",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Utilities|Compat",
+   "score": 0.179,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Tools|Fix",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Tools|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Tools|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fix|Patch",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Fix|Compat",
+   "score": 0.0,
+   "kind": null,
+   "auto": false,
+   "suspect": false
+  },
+  {
+   "pair": "Patch|Compat",
+   "score": 0.231,
+   "kind": "model",
+   "auto": false,
+   "suspect": false
+  }
+ ],
+ "random_pairs": {
+  "pairs": 20000,
+  "scored": 63,
+  "over_suspect": 0,
+  "over_auto": 0,
+  "top": [],
+  "sec": 2.55
+ }
+}

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCU Launcher REST API — 架构总览</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --purple: #bc8cff;
+  --orange: #db6d28;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+  padding: 0;
+}
+.header {
+  background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 24px;
+  text-align: center;
+}
+.header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header .subtitle { color: var(--muted); font-size: 14px; }
+.header .meta {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.header .badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+.section { margin-bottom: 48px; }
+.section-title {
+  font-size: 20px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title .num {
+  background: var(--accent);
+  color: var(--bg);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* 架构图 */
+.arch-diagram {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--muted);
+}
+.arch-diagram .layer-external { color: var(--yellow); }
+.arch-diagram .layer-api { color: var(--accent); }
+.arch-diagram .layer-core { color: var(--green); }
+.arch-diagram .arrow { color: var(--purple); }
+.arch-diagram .highlight { color: var(--text); font-weight: bold; }
+/* 统计卡片 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.stat-card .value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-card .label {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+/* API 域表格 */
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.api-table th {
+  background: #21262d;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.api-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.api-table tr:last-child td { border-bottom: none; }
+.api-table tr:hover { background: #1c2128; }
+.method-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: monospace;
+  min-width: 56px;
+  text-align: center;
+}
+.method-get { background: rgba(63,185,80,0.2); color: var(--green); }
+.method-post { background: rgba(188,140,255,0.2); color: var(--purple); }
+.method-put { background: rgba(210,153,34,0.2); color: var(--yellow); }
+.method-delete { background: rgba(248,81,73,0.2); color: var(--red); }
+.tier-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tier-outer { background: rgba(63,185,80,0.15); color: var(--green); }
+.tier-inner { background: rgba(210,153,34,0.15); color: var(--yellow); }
+.tier-core { background: rgba(248,81,73,0.15); color: var(--red); }
+.flag-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: monospace;
+  background: rgba(219,109,40,0.15);
+  color: var(--orange);
+  margin-right: 4px;
+}
+/* 信封格式 */
+.envelope-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.envelope-box .key { color: var(--accent); }
+.envelope-box .string { color: var(--green); }
+.envelope-box .null { color: var(--muted); }
+.envelope-box .comment { color: var(--muted); font-style: italic; }
+/* 安全模型 */
+.security-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.security-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  border-left: 4px solid;
+}
+.security-card.outer { border-left-color: var(--green); }
+.security-card.inner { border-left-color: var(--yellow); }
+.security-card.core { border-left-color: var(--red); }
+.security-card h3 { font-size: 16px; margin-bottom: 8px; }
+.security-card .desc { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.security-card ul { list-style: none; font-size: 12px; }
+.security-card li { padding: 2px 0; color: var(--muted); }
+.security-card li::before { content: "- "; }
+/* 确认流程 */
+.confirm-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.confirm-step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+}
+.confirm-step .step-num {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  text-align: center;
+  line-height: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.confirm-arrow { color: var(--muted); font-size: 20px; }
+/* 文件列表 */
+.file-tree {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.file-tree .dir { color: var(--accent); font-weight: bold; }
+.file-tree .file { color: var(--text); }
+.file-tree .desc { color: var(--muted); }
+.file-tree .sign { color: var(--purple); }
+.footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 768px) {
+  .security-grid { grid-template-columns: 1fr; }
+  .confirm-flow { flex-direction: column; }
+  .confirm-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>KCU Launcher REST API</h1>
+  <p class="subtitle">基于 KCU-launcher-for-pc 内核的 HTTP REST API 设计与实现</p>
+  <div class="meta">
+    <span class="badge">署名: GLM</span>
+    <span class="badge">许可: GPL-3.0</span>
+    <span class="badge">Rust + Python FastAPI</span>
+    <span class="badge">41 个 API 端点</span>
+    <span class="badge">12 个 API 域</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 统计 -->
+  <div class="section">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="value">41</div><div class="label">API 端点</div></div>
+      <div class="stat-card"><div class="value">12</div><div class="label">API 域</div></div>
+      <div class="stat-card"><div class="value">3</div><div class="label">安全层级</div></div>
+      <div class="stat-card"><div class="value">14</div><div class="label">Rust 源文件</div></div>
+      <div class="stat-card"><div class="value">200+</div><div class="label">内核 API 目录</div></div>
+      <div class="stat-card"><div class="value">28</div><div class="label">内核域名空间</div></div>
+    </div>
+  </div>
+
+  <!-- 架构图 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">1</span>架构定位</h2>
+    <div class="arch-diagram"><span class="layer-external">┌─────────────────────────────────────────────────────┐
+│  外部消费者                                          │
+│  Web UI  /  CLI  /  第三方工具  /  自动化脚本        │
+└──────────────────────┬──────────────────────────────┘
+                       │  <span class="arrow">HTTP REST (JSON)</span>
+┌──────────────────────▼──────────────────────────────┐
+│  <span class="layer-api highlight">api_server 模块 (本次设计)</span>                      │
+│  ├── <span class="layer-api">Router</span>       路由匹配 + 中间件链                  │
+│  ├── <span class="layer-api">Auth</span>        Token 认证 + 权限校验                 │
+│  ├── <span class="layer-api">Handlers</span>    各域处理器 (12 个域)                  │
+│  ├── <span class="layer-api">Models</span>      请求/响应数据模型                     │
+│  ├── <span class="layer-api">Middleware</span>  速率限制 + 确认存储                   │
+│  └── <span class="layer-api">Errors</span>      统一错误类型和错误码                   │
+└──────────────────────┬──────────────────────────────┘
+                       │  <span class="arrow">Envelope (内部消息)</span>
+┌──────────────────────▼──────────────────────────────┐
+│  <span class="layer-core highlight">kcu-core 内核</span>                               │
+│  ├── core/       <span class="layer-core">40+ 核心模块</span>                          │
+│  ├── plugins/    <span class="layer-core">插件 ABI + API 注册表 (200+ API)</span>      │
+│  ├── dispatcher/ <span class="layer-core">任务调度</span>                              │
+│  ├── updater/    <span class="layer-core">更新策略 + 签名验证</span>                    │
+│  └── lightweight/<span class="layer-core">轻量下载/加载器</span>                       │
+└─────────────────────────────────────────────────────┘</span>
+    </div>
+  </div>
+
+  <!-- 信封格式 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">2</span>信封响应格式</h2>
+    <p style="color: var(--muted); margin-bottom: 16px; font-size: 14px;">
+      所有响应统一使用 <code style="color: var(--accent);">Envelope</code> 格式，对齐内核 <code style="color: var(--accent);">core::envelope::Envelope</code>
+    </p>
+    <div class="envelope-box">
+<span class="comment">// 成功响应</span>
+{
+  <span class="key">"request_id"</span>: <span class="string">"fb682a9c-378d-5faf-919a-502fb45585db"</span>,  <span class="comment">// RFC 9562 v5 UUID</span>
+  <span class="key">"kind"</span>: <span class="string">"Response"</span>,
+  <span class="key">"target"</span>: <span class="string">"instance.list"</span>,
+  <span class="key">"data"</span>: { <span class="key">"items"</span>: [...], <span class="key">"count"</span>: <span class="string">3</span> },
+  <span class="key">"error"</span>: <span class="null">null</span>
+}
+
+<span class="comment">// 错误响应</span>
+{
+  <span class="key">"request_id"</span>: <span class="string">"d4bf11e5-29b6-5b3f-a553-5701cc26efd5"</span>,
+  <span class="key">"kind"</span>: <span class="string">"Response"</span>,
+  <span class="key">"target"</span>: <span class="string">"instance.delete"</span>,
+  <span class="key">"data"</span>: <span class="null">null</span>,
+  <span class="key">"error"</span>: <span class="string">"needs_confirmation"</span>,
+  <span class="key">"confirm_token"</span>: <span class="string">"04f2fd33-d7a7-540a-9552-31d9ec50d344"</span>,
+  <span class="key">"confirm_expires_in"</span>: <span class="string">30</span>
+}
+    </div>
+  </div>
+
+  <!-- 三层安全 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">3</span>三层安全模型</h2>
+    <p style="color: var(--muted); margin-bottom: 16px; font-size: 14px;">
+      对齐 <code style="color: var(--accent);">plugins::api_catalog::ApiTier</code> 和 <code style="color: var(--accent);">ActorTier</code>
+    </p>
+    <div class="security-grid">
+      <div class="security-card outer">
+        <h3 style="color: var(--green);">Outer 层</h3>
+        <p class="desc">外部插件可访问</p>
+        <ul>
+          <li>system.info / health</li>
+          <li>instance.list / create</li>
+          <li>plugin.list / catalog</li>
+          <li>download.history</li>
+          <li>config.read</li>
+          <li>ai.chat</li>
+          <li>search.query</li>
+        </ul>
+      </div>
+      <div class="security-card inner">
+        <h3 style="color: var(--yellow);">Inner 层</h3>
+        <p class="desc">认证内部插件可访问</p>
+        <ul>
+          <li>system.diagnostics</li>
+          <li>instance.import / rollback</li>
+          <li>plugin.load / unload</li>
+          <li>download.sources.add</li>
+          <li>update.policy</li>
+          <li>plugin.route_table</li>
+        </ul>
+      </div>
+      <div class="security-card core">
+        <h3 style="color: var(--red);">Core 层</h3>
+        <p class="desc">仅 Owner 可访问</p>
+        <ul>
+          <li>system.shutdown</li>
+          <li>update.apply</li>
+          <li>update.policy.set</li>
+          <li>config.write</li>
+          <li>config.appearance.set</li>
+          <li>plugin.certify</li>
+          <li>auth.consent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 确认机制 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">4</span>确认机制流程</h2>
+    <p style="color: var(--muted); margin-bottom: 16px; font-size: 14px;">
+      破坏性操作（含 <code style="color: var(--orange);">destructive</code> / <code style="color: var(--orange);">confirm</code> flags）需要两步确认
+    </p>
+    <div class="confirm-flow">
+      <div class="confirm-step">
+        <span class="step-num">1</span>发起 DELETE 请求
+      </div>
+      <span class="confirm-arrow">→</span>
+      <div class="confirm-step">
+        <span style="color: var(--red);">409</span> + confirm_token
+      </div>
+      <span class="confirm-arrow">→</span>
+      <div class="confirm-step">
+        <span class="step-num">2</span>携带 confirm_token 重新请求
+      </div>
+      <span class="confirm-arrow">→</span>
+      <div class="confirm-step">
+        <span style="color: var(--green);">200</span> 操作执行
+      </div>
+    </div>
+  </div>
+
+  <!-- API 端点目录 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">5</span>API 端点目录</h2>
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th>域</th>
+          <th>方法</th>
+          <th>路径</th>
+          <th>目标</th>
+          <th>层级</th>
+          <th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="4"><strong>system</strong></td><td><span class="method-badge method-get">GET</span></td><td>/system/info</td><td>system.info</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-get">GET</span></td><td>/system/health</td><td>system.health</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-get">GET</span></td><td>/system/diagnostics</td><td>system.diagnostics</td><td><span class="tier-badge tier-inner">inner</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/system/shutdown</td><td>system.shutdown</td><td><span class="tier-badge tier-core">core</span></td><td><span class="flag-badge">confirm</span></td></tr>
+
+        <tr><td rowspan="5"><strong>instances</strong></td><td><span class="method-badge method-get">GET</span></td><td>/instances</td><td>instance.list</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/instances</td><td>instance.create</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-get">GET</span></td><td>/instances/{id}</td><td>instance.read</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-delete">DEL</span></td><td>/instances/{id}</td><td>instance.delete</td><td><span class="tier-badge tier-outer">outer</span></td><td><span class="flag-badge">destructive</span><span class="flag-badge">confirm</span></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/instances/{id}/launch</td><td>instance.launch</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+
+        <tr><td rowspan="4"><strong>plugins</strong></td><td><span class="method-badge method-get">GET</span></td><td>/plugins/catalog</td><td>plugin.catalog</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/plugins/load</td><td>plugin.load</td><td><span class="tier-badge tier-inner">inner</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/plugins/{id}/unload</td><td>plugin.unload</td><td><span class="tier-badge tier-inner">inner</span></td><td><span class="flag-badge">selfdeny</span></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/plugins/{id}/certify</td><td>plugin.certify</td><td><span class="tier-badge tier-core">core</span></td><td><span class="flag-badge">certify</span></td></tr>
+
+        <tr><td rowspan="3"><strong>downloads</strong></td><td><span class="method-badge method-get">GET</span></td><td>/downloads</td><td>download.history</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/downloads</td><td>download.create</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/downloads/sources</td><td>download.sources.add</td><td><span class="tier-badge tier-inner">inner</span></td><td></td></tr>
+
+        <tr><td rowspan="3"><strong>updates</strong></td><td><span class="method-badge method-get">GET</span></td><td>/updates/check</td><td>update.check</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/updates/apply</td><td>update.apply</td><td><span class="tier-badge tier-core">core</span></td><td><span class="flag-badge">confirm</span></td></tr>
+        <tr><td><span class="method-badge method-put">PUT</span></td><td>/updates/policy</td><td>update.policy.set</td><td><span class="tier-badge tier-core">core</span></td><td></td></tr>
+
+        <tr><td rowspan="3"><strong>config</strong></td><td><span class="method-badge method-get">GET</span></td><td>/config</td><td>config.read</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-put">PUT</span></td><td>/config</td><td>config.write</td><td><span class="tier-badge tier-core">core</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-get">GET</span></td><td>/config/appearance</td><td>config.appearance</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+
+        <tr><td rowspan="2"><strong>ai</strong></td><td><span class="method-badge method-post">POST</span></td><td>/ai/chat</td><td>ai.chat</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/ai/sessions</td><td>ai.session.create</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+
+        <tr><td rowspan="2"><strong>search</strong></td><td><span class="method-badge method-get">GET</span></td><td>/search</td><td>search.query</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-get">GET</span></td><td>/search/filters</td><td>search.filters</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+
+        <tr><td><strong>notices</strong></td><td><span class="method-badge method-get">GET</span></td><td>/notices</td><td>notice.list</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+
+        <tr><td rowspan="2"><strong>world</strong></td><td><span class="method-badge method-post">POST</span></td><td>/world/projects</td><td>world.create</td><td><span class="tier-badge tier-outer">outer</span></td><td></td></tr>
+        <tr><td><span class="method-badge method-delete">DEL</span></td><td>/world/projects/{id}</td><td>world.delete</td><td><span class="tier-badge tier-outer">outer</span></td><td><span class="flag-badge">confirm</span></td></tr>
+
+        <tr><td rowspan="2"><strong>auth</strong></td><td><span class="method-badge method-post">POST</span></td><td>/auth/use-credential</td><td>auth.use_credential</td><td><span class="tier-badge tier-outer">outer</span></td><td><span class="flag-badge">localonly</span><span class="flag-badge">audit</span></td></tr>
+        <tr><td><span class="method-badge method-post">POST</span></td><td>/auth/consent</td><td>auth.consent</td><td><span class="tier-badge tier-core">core</span></td><td></td></tr>
+      </tbody>
+    </table>
+    <p style="color: var(--muted); font-size: 12px; margin-top: 8px;">* 表中展示部分代表性端点，完整 41 个端点见 OpenAPI 文档</p>
+  </div>
+
+  <!-- 文件结构 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">6</span>项目文件结构</h2>
+    <div class="file-tree">
+<span class="dir">kcu-api/</span>
+├── <span class="dir">docs/</span>
+│   └── <span class="file">API_DESIGN.md</span>          <span class="desc"># 完整 API 设计规范文档</span>
+├── <span class="dir">src/</span>
+│   └── <span class="dir">api_server/</span>
+│       ├── <span class="file">mod.rs</span>             <span class="desc"># 模块入口 + ApiServer 主结构</span>
+│       ├── <span class="file">router.rs</span>          <span class="desc"># 路由器 + 路由匹配 + 权限检查</span>
+│       ├── <span class="file">models.rs</span>          <span class="desc"># 数据模型</span>
+│       ├── <span class="file">auth.rs</span>            <span class="desc"># 认证 + TokenStore</span>
+│       ├── <span class="file">middleware.rs</span>      <span class="desc"># 速率限制 + 确认存储</span>
+│       ├── <span class="file">errors.rs</span>          <span class="desc"># 统一错误类型</span>
+│       └── <span class="dir">handlers/</span>
+│           ├── <span class="file">mod.rs</span>         <span class="desc"># 处理器入口</span>
+│           ├── <span class="file">system.rs</span>      <span class="desc"># 系统 API</span>
+│           ├── <span class="file">instance.rs</span>    <span class="desc"># 实例 API</span>
+│           ├── <span class="file">plugin.rs</span>      <span class="desc"># 插件 API</span>
+│           ├── <span class="file">download.rs</span>    <span class="desc"># 下载 API</span>
+│           ├── <span class="file">update.rs</span>      <span class="desc"># 更新 API</span>
+│           ├── <span class="file">config.rs</span>      <span class="desc"># 配置 API</span>
+│           ├── <span class="file">ai.rs</span>          <span class="desc"># AI 网关 API</span>
+│           ├── <span class="file">search.rs</span>      <span class="desc"># 搜索 API</span>
+│           ├── <span class="file">notice.rs</span>      <span class="desc"># 通知 API</span>
+│           └── <span class="file">world.rs</span>       <span class="desc"># 世界编辑器 API</span>
+├── <span class="dir">demos/</span>
+│   └── <span class="file">server.py</span>              <span class="desc"># Python FastAPI 可运行演示</span>
+├── <span class="dir">tests/</span>
+│   └── <span class="file">test_api.sh</span>            <span class="desc"># API 测试脚本</span>
+└── <span class="file">README.md</span>                  <span class="desc"># 集成说明</span>
+
+<span class="sign">署名: GLM</span>
+    </div>
+  </div>
+
+  <!-- 集成步骤 -->
+  <div class="section">
+    <h2 class="section-title"><span class="num">7</span>与内核集成</h2>
+    <div class="envelope-box">
+<span class="comment">// 1. src/lib.rs — 注册模块</span>
+<span class="key">pub mod</span> api_server;  <span class="comment">// 新增</span>
+
+<span class="comment">// 2. src/api.rs — 导出公共 API</span>
+<span class="key">pub mod</span> v1 {
+    <span class="key">pub use</span> crate::api_server::{ApiServer, ApiConfig, Router};
+}
+
+<span class="comment">// 3. 使用示例</span>
+<span class="key">let</span> registry = ApiRegistry::new();
+<span class="key">let</span> config = ApiConfig::default();
+<span class="key">let</span> server = ApiServer::new(config, registry);
+
+<span class="key">let</span> (status, envelope) = server.handle_request(
+    <span class="string">"GET"</span>, <span class="string">"/api/v1/system/info"</span>,
+    &json!({}), <span class="null">None</span>
+);
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>KCU Launcher REST API — <a href="https://github.com/kongbai9288/KCU-launcher-for-pc">基础项目</a> — 署名 GLM — GPL-3.0</p>
+</div>
+
+</body>
+</html>

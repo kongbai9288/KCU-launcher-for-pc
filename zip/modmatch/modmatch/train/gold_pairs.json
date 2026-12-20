@@ -1,0 +1,131 @@
+{
+ "_comment": "人工核验过的硬对：label=1 是同一模组但两边 slug 不同（别名/改名），label=0 是同族但不同模组（add-on、兄弟模组）。只做评估集，不进训练，避免自我印证。 已剔除 5 条 slug 现取不到的样本（404/改名），保证可复算。",
+ "pairs": [
+  {
+   "mr": "bookshelf-lib",
+   "cf": "bookshelf",
+   "label": 1,
+   "note": "CF 少 lib 后缀"
+  },
+  {
+   "mr": "moonlight",
+   "cf": "selene",
+   "label": 1,
+   "note": "CF 用旧名 Selene"
+  },
+  {
+   "mr": "optitritium",
+   "cf": "tritium",
+   "label": 1,
+   "note": "MR 带 opti 前缀"
+  },
+  {
+   "mr": "createefficientgauge",
+   "cf": "createefficientvisuals",
+   "label": 1,
+   "note": "改名"
+  },
+  {
+   "mr": "rpl",
+   "cf": "ritchies-projectile-library",
+   "label": 1,
+   "note": "CF 用缩写"
+  },
+  {
+   "mr": "tensura_beyond_adventures",
+   "cf": "beyond-adventures",
+   "label": 1,
+   "note": "前缀差异"
+  },
+  {
+   "mr": "ait-forge",
+   "cf": "adventures-in-time-forge",
+   "label": 1,
+   "note": "缩写"
+  },
+  {
+   "mr": "wormhole",
+   "cf": "wormhole-portals",
+   "label": 1,
+   "note": "CF 短名"
+  },
+  {
+   "mr": "magitech_mod",
+   "cf": "magitech-arcane-engineering",
+   "label": 1,
+   "note": "分段不同"
+  },
+  {
+   "mr": "wans-storage-shelves",
+   "cf": "storage-shelves",
+   "label": 1,
+   "note": "作者名前缀"
+  },
+  {
+   "mr": "sodium-dynamic-lights",
+   "cf": "dynamiclights-reforged",
+   "label": 1,
+   "note": "完全不同的 slug"
+  },
+  {
+   "mr": "sodium",
+   "cf": "sodium-extra",
+   "label": 0,
+   "note": "兄弟模组"
+  },
+  {
+   "mr": "sodium",
+   "cf": "reeses-sodium-options",
+   "label": 0,
+   "note": "同族 add-on"
+  },
+  {
+   "mr": "sodium",
+   "cf": "sodium-options-api",
+   "label": 0,
+   "note": "同族 add-on"
+  },
+  {
+   "mr": "jei",
+   "cf": "just-enough-resources-jer",
+   "label": 0,
+   "note": "同词表兄弟"
+  },
+  {
+   "mr": "create",
+   "cf": "createaddition",
+   "label": 0,
+   "note": "add-on"
+  },
+  {
+   "mr": "create",
+   "cf": "create-steam-n-rails",
+   "label": 0,
+   "note": "add-on"
+  },
+  {
+   "mr": "xaeros-minimap",
+   "cf": "xaeros-world-map",
+   "label": 0,
+   "note": "同作者不同模组"
+  },
+  {
+   "mr": "cloth-config",
+   "cf": "architectury-api",
+   "label": 0,
+   "note": "都是前置库"
+  },
+  {
+   "mr": "ferrite-core",
+   "cf": "modernfix",
+   "label": 0,
+   "note": "都是优化模组"
+  },
+  {
+   "mr": "iris",
+   "cf": "oculus",
+   "label": 0,
+   "note": "互相移植但不同项目"
+  }
+ ]
+}

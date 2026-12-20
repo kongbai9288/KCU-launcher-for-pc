@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCU Launcher — 边缘区与细权限系统</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--red:#f85149;--yellow:#d29922;--purple:#bc8cff;--orange:#db6d28;--cyan:#39c5cf}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;line-height:1.6}
+.header{background:linear-gradient(135deg,#1a1f2e,#0d1117);border-bottom:1px solid var(--border);padding:40px 24px;text-align:center}
+.header h1{font-size:24px;margin-bottom:8px;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .sub{color:var(--muted);font-size:14px}
+.header .badges{margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.header .b{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.container{max-width:1200px;margin:0 auto;padding:32px 24px}
+.section{margin-bottom:48px}
+.section h2{font-size:18px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section h2 .n{background:var(--accent);color:var(--bg);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;overflow-x:auto}
+.card h3{font-size:15px;margin-bottom:12px;color:var(--accent)}
+.card pre{font-family:'SF Mono','Fira Code',monospace;font-size:12px;line-height:1.7;color:var(--muted);white-space:pre}
+.card pre .hl{color:var(--text);font-weight:bold}
+.card pre .a{color:var(--accent)}
+.card pre .g{color:var(--green)}
+.card pre .r{color:var(--red)}
+.card pre .y{color:var(--yellow)}
+.card pre .p{color:var(--purple)}
+.card pre .c{color:var(--cyan)}
+.card pre .o{color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#21262d;padding:8px 12px;text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}
+td{padding:8px 12px;border-bottom:1px solid var(--border)}
+tr:hover td{background:#1c2128}
+.lvl{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.lvl-normal{background:rgba(63,185,80,.15);color:var(--green)}
+.lvl-danger{background:rgba(248,81,73,.15);color:var(--red)}
+.lvl-sig{background:rgba(188,140,255,.15);color:var(--purple)}
+.lvl-special{background:rgba(219,109,40,.15);color:var(--orange)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flow .step{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:12px}
+.flow .step .num{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--bg);text-align:center;line-height:18px;font-size:10px;font-weight:700;margin-right:6px}
+.flow .arr{color:var(--muted);font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+.stat .v{font-size:28px;font-weight:700;color:var(--accent)}
+.stat .l{color:var(--muted);font-size:12px;margin-top:2px}
+.diagram{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;font-family:'SF Mono','Fira Code',monospace;font-size:12px;line-height:1.8;white-space:pre;overflow-x:auto;color:var(--muted)}
+.footer{text-align:center;padding:24px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+.footer a{color:var(--accent);text-decoration:none}
+@media(max-width:768px){.grid2,.grid3{grid-template-columns:1fr}.flow{flex-direction:column}.flow .arr{transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>边缘区（Edge Zone）与安卓式细权限系统</h1>
+<p class="sub">KCU Launcher for PC — 扩展设计 | 署名 GLM | GPL-3.0</p>
+<div class="badges">
+<span class="b">34 条权限</span>
+<span class="b">10 个权限组</span>
+<span class="b">4 级权限</span>
+<span class="b">边缘网关</span>
+<span class="b">设备配对</span>
+<span class="b">跨设备同步</span>
+<span class="b">边缘缓存</span>
+</div>
+</div>
+
+<div class="container">
+
+<!-- 统计 -->
+<div class="stats">
+<div class="stat"><div class="v">34</div><div class="l">权限定义</div></div>
+<div class="stat"><div class="v">10</div><div class="l">权限组</div></div>
+<div class="stat"><div class="v">4</div><div class="l">权限级别</div></div>
+<div class="stat"><div class="v">27</div><div class="l">新增 API 端点</div></div>
+<div class="stat"><div class="v">13</div><div class="l">网关黑名单</div></div>
+<div class="stat"><div class="v">8</div><div class="l">最大配对设备</div></div>
+</div>
+
+<!-- 架构图 -->
+<div class="section">
+<h2><span class="n">1</span>边缘区架构</h2>
+<div class="diagram"><span class="c">┌──────────┐     ┌──────────────────────────────────┐     ┌──────────┐
+│ 手机 App │◄───►│      <span class="hl" style="color:var(--cyan)">Edge Zone（边缘区）</span>           │◄───►│  内核    │
+│ 远程工具 │     │                                  │     │          │
+│ 其他 PC  │     │  ┌──────────┐  ┌──────────┐     │     │ kcu-core │
+└──────────┘     │  │<span class="a">Gateway  </span>│  │<span class="a">Discovery </span>│     │     │          │
+                 │  │<span class="muted">边缘网关  </span>│  │<span class="muted">设备发现  </span>│     │     │ plugins/ │
+                 │  │<span class="muted">代理API   </span>│  │<span class="muted">配对/管理 </span>│     │     │ core/    │
+                 │  └────┬─────┘  └────┬─────┘     │     │ updater/ │
+                 │       │             │           │     │          │
+                 │  ┌────▼─────┐  ┌────▼─────┐     │     │ Envelope │
+                 │  │<span class="a">Sync     </span>│  │<span class="a">Cache    </span>│     │     │ 消息系统 │
+                 │  │<span class="muted">跨设备同步</span>│  │<span class="muted">边缘缓存  </span>│     │     │          │
+                 │  │<span class="muted">冲突解决  </span>│  │<span class="muted">LRU+TTL  </span>│     │     └──────────┘
+                 │  └──────────┘  └──────────┘     │
+                 │                                  │
+                 │  <span class="r">黑名单: auth/credential/core API</span>  │
+                 │  <span class="r">凭证不出域（Transport::local_only）</span>│
+                 └──────────────────────────────────┘</span>
+</div>
+</div>
+
+<!-- 权限级别 -->
+<div class="section">
+<h2><span class="n">2</span>权限级别（对齐 Android Protection Level）</h2>
+<div class="grid2">
+<div class="card">
+<h3>四级权限模型</h3>
+<table>
+<thead><tr><th>级别</th><th>对齐 Android</th><th>授予时机</th><th>数量</th></tr></thead>
+<tbody>
+<tr><td><span class="lvl lvl-normal">Normal</span></td><td>normal</td><td>安装时自动授予</td><td>11</td></tr>
+<tr><td><span class="lvl lvl-danger">Dangerous</span></td><td>dangerous</td><td>运行时用户确认</td><td>13</td></tr>
+<tr><td><span class="lvl lvl-sig">Signature</span></td><td>signature</td><td>签名匹配后授予</td><td>2</td></tr>
+<tr><td><span class="lvl lvl-special">Special</span></td><td>—</td><td>仅 Owner 授予</td><td>8</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h3>权限组（对齐 Android Permission Groups）</h3>
+<table>
+<thead><tr><th>组</th><th>说明</th><th>权限数</th></tr></thead>
+<tbody>
+<tr><td><b>network</b></td><td>网络/下载</td><td>4</td></tr>
+<tr><td><b>storage</b></td><td>文件/存储</td><td>3</td></tr>
+<tr><td><b>instance</b></td><td>实例/启动</td><td>2</td></tr>
+<tr><td><b>plugin</b></td><td>插件管理</td><td>6</td></tr>
+<tr><td><b>config</b></td><td>配置/设置</td><td>2</td></tr>
+<tr><td><b>ai</b></td><td>AI/对话</td><td>2</td></tr>
+<tr><td><b>system</b></td><td>系统/诊断</td><td>5</td></tr>
+<tr><td><b>credential</b></td><td>凭证/认证</td><td>3</td></tr>
+<tr><td><b>world</b></td><td>世界编辑器</td><td>3</td></tr>
+<tr><td><b>lan</b></td><td>LAN/设备通信</td><td>4</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- 运行时权限流程 -->
+<div class="section">
+<h2><span class="n">3</span>运行时权限流程（对齐 Android Runtime Permissions）</h2>
+<div class="flow">
+<div class="step"><span class="num">1</span>插件加载提交 Manifest</div>
+<span class="arr">→</span>
+<div class="step"><span class="num">2</span>Normal 自动授予</div>
+<span class="arr">→</span>
+<div class="step"><span class="num">3</span>Dangerous 首次使用触发请求</div>
+<span class="arr">→</span>
+<div class="step"><span style="color:var(--yellow)">NeedsUserConfirm</span></div>
+<span class="arr">→</span>
+<div class="step"><span class="num">4</span>用户确认</div>
+<span class="arr">→</span>
+<div class="step"><span style="color:var(--green)">Granted</span> / <span style="color:var(--red)">Denied</span></div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3>完整流程代码示例</h3>
+<pre><span class="c">// 1. 注册 Manifest（Normal 自动授予）</span>
+POST /api/v1/permissions/manifest/register
+{ "plugin_id": "helper", "entries": [
+    { "permission_id": "<span class="g">perm.network.read</span>", "optional": false },   <span class="c">// Normal → 自动授予</span>
+    { "permission_id": "<span class="y">perm.network.download</span>", "optional": false }, <span class="c">// Dangerous → 需请求</span>
+    { "permission_id": "<span class="y">perm.ai.chat</span>", "optional": true }            <span class="c">// Dangerous → 需请求</span>
+]}
+→ { "auto_granted": ["perm.network.read"], "needs_request": [...] }
+
+<span class="c">// 2. 运行时请求危险权限</span>
+POST /api/v1/permissions/request
+{ "plugin_id": "helper", "permission_id": "<span class="y">perm.network.download</span>" }
+→ { "result": "<span class="y">needs_user_confirm</span>", "request_id": "xxx", "rationale": "创建和管理下载任务" }
+
+<span class="c">// 3. 用户响应</span>
+POST /api/v1/permissions/respond
+{ "request_id": "xxx", "granted": true, "dont_ask_again": false }
+→ { "result": "<span class="g">granted</span>" }
+
+<span class="c">// 4. 检查权限</span>
+GET /api/v1/permissions/check/helper/perm.network.download
+→ { "state": "<span class="g">granted</span>" }
+
+<span class="c">// Special 级权限需 Owner 直接授予</span>
+POST /api/v1/permissions/grant
+{ "plugin_id": "helper", "permission_id": "<span class="o">perm.config.write</span>" }
+→ { "result": "<span class="g">granted</span>" }</pre>
+</div>
+</div>
+
+<!-- 边缘网关代理流程 -->
+<div class="section">
+<h2><span class="n">4</span>边缘网关代理决策流程</h2>
+<div class="card">
+<pre>设备请求 API → <span class="a">Gateway.decide()</span>
+
+  ┌─ <span class="r">① 网关启用?</span> ─────────── No → <span class="r">GatewayDisabled</span>
+  │
+  ├─ <span class="r">② 设备已配对?</span> ────────── No → <span class="r">DeviceNotPaired</span>
+  │
+  ├─ <span class="r">③ API 在黑名单?</span> ──────── Yes → <span class="r">Blacklisted</span>
+  │     (auth/credential/core/shutdown/diagnostics/config.write/...)
+  │
+  ├─ <span class="r">④ 权限已授予?</span> ────────── No → <span class="r">PermissionDenied</span>
+  │     (check_api → PermissionStore → 权限目录查找)
+  │
+  ├─ <span class="r">⑤ 速率超限?</span> ──────────── Yes → <span class="r">RateLimited</span>
+  │     (滑动窗口 30 req/min/device)
+  │
+  └─ <span class="g">✓ Allowed</span> → 代理到内核 API
+
+<span class="c">审计日志记录每一步决策（AuditAction::Check / Blocked）</span></pre>
+</div>
+</div>
+
+<!-- 设备配对状态机 -->
+<div class="section">
+<h2><span class="n">5</span>设备配对状态机（扩展 lan_channel.rs）</h2>
+<div class="card">
+<pre>                    ┌──────────────┐
+                    │  <span class="c">Discovered</span>   │  发现设备（广播/扫描）
+                    └──────┬───────┘
+                           │ issue_pairing_code()
+                           ▼
+                    ┌──────────────┐
+                    │   <span class="y">Pairing</span>    │  生成6位配对码（TTL=60s）
+                    └──────┬───────┘
+                           │ confirm_pairing(code)
+                           ▼
+                    ┌──────────────┐
+     unpair() ────► │   <span class="g">Paired</span>     │  已配对，可代理/同步
+                    └──────┬───────┘
+                           │ heartbeat 超时
+                           ▼
+                    ┌──────────────┐
+                    │   <span class="muted">Offline</span>    │  离线（可重新发现）
+                    └──────────────┘
+
+<span class="c">对齐 lan_channel.rs 状态机: discover → pair → transfer → close</span>
+<span class="c">配对码格式: 6位数字 | TTL: 60秒 | 最大配对: 8台设备</span></pre>
+</div>
+</div>
+
+<!-- 跨设备同步 -->
+<div class="section">
+<h2><span class="n">6</span>跨设备同步</h2>
+<div class="grid3">
+<div class="card">
+<h3 style="color:var(--green)">Push（PC → 设备）</h3>
+<pre style="font-size:11px">方向: pc_to_phone
+对齐: TransferDirection::PcToPhone
+场景:
+  - 推送实例配置到手机
+  - 同步通知到平板
+  - 推送世界项目</pre>
+</div>
+<div class="card">
+<h3 style="color:var(--accent)">Pull（设备 → PC）</h3>
+<pre style="font-size:11px">方向: phone_to_pc
+对齐: TransferDirection::PhoneToPc
+场景:
+  - 从手机拉取截图
+  - 同步手机端配置
+  - 拉取设备诊断</pre>
+</div>
+<div class="card">
+<h3 style="color:var(--purple)">Bidirectional</h3>
+<pre style="font-size:11px">方向: bidirectional
+冲突解决:
+  - LocalWins  本地优先
+  - RemoteWins 远程优先
+  - LatestWins 最新优先
+  - Manual     手动解决</pre>
+</div>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>同步域</h3>
+<table>
+<thead><tr><th>域</th><th>说明</th><th>同步内容</th></tr></thead>
+<tbody>
+<tr><td><b>instances</b></td><td>实例列表</td><td>实例ID/名称/版本/状态</td></tr>
+<tr><td><b>config</b></td><td>配置</td><td>语言/主题/区域设置</td></tr>
+<tr><td><b>downloads</b></td><td>下载历史</td><td>下载任务/进度/状态</td></tr>
+<tr><td><b>notices</b></td><td>通知</td><td>通知内容/已读状态</td></tr>
+<tr><td><b>ai_sessions</b></td><td>AI会话</td><td>会话ID/标题/模型</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 边缘缓存 -->
+<div class="section">
+<h2><span class="n">7</span>边缘缓存策略</h2>
+<div class="grid2">
+<div class="card">
+<h3>缓存策略</h3>
+<table>
+<thead><tr><th>策略</th><th>TTL</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><span class="lvl lvl-normal">Forever</span></td><td>永不过期</td><td>静态目录/插件列表</td></tr>
+<tr><td><span class="lvl lvl-normal">Short</span></td><td>5 分钟</td><td>系统信息/统计</td></tr>
+<tr><td><span class="lvl lvl-normal">Medium</span></td><td>1 小时</td><td>下载源/更新检查</td></tr>
+<tr><td><span class="lvl lvl-normal">Long</span></td><td>24 小时</td><td>API 目录/配置</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<h3>缓存约束</h3>
+<pre>最大条目: 512
+单条上限: 256KB
+淘汰策略: LRU + TTL
+<span class="r">不缓存: 凭证/Token/隐私数据</span>
+命中计数: 每次访问 +1
+过期清理: cleanup_expired()</pre>
+</div>
+</div>
+</div>
+
+<!-- 新增 API 端点 -->
+<div class="section">
+<h2><span class="n">8</span>新增 API 端点（27 个）</h2>
+<div class="card">
+<table>
+<thead><tr><th>域</th><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td rowspan="8"><b>permissions</b></td><td>GET</td><td>/permissions/catalog</td><td>权限目录（34条）</td></tr>
+<tr><td>GET</td><td>/permissions/groups</td><td>权限组列表</td></tr>
+<tr><td>GET</td><td>/permissions/detail/{id}</td><td>权限详情</td></tr>
+<tr><td>POST</td><td>/permissions/manifest/register</td><td>注册插件Manifest</td></tr>
+<tr><td>POST</td><td>/permissions/request</td><td>运行时请求权限</td></tr>
+<tr><td>POST</td><td>/permissions/respond</td><td>用户响应请求</td></tr>
+<tr><td>POST</td><td>/permissions/grant</td><td>Owner直接授予</td></tr>
+<tr><td>GET</td><td>/permissions/audit</td><td>审计日志</td></tr>
+<tr><td rowspan="5"><b>edge.gateway</b></td><td>GET</td><td>/edge/gateway/status</td><td>网关状态</td></tr>
+<tr><td>POST</td><td>/edge/gateway/proxy</td><td>代理决策</td></tr>
+<tr><td>PUT</td><td>/edge/gateway/config</td><td>更新配置</td></tr>
+<tr><td colspan="2" style="color:var(--muted)">黑名单: 13个API目标永久拒绝代理</tr>
+<tr><td colspan="2" style="color:var(--muted)">速率: 30 req/min/device</tr>
+<tr><td rowspan="4"><b>edge.devices</b></td><td>GET</td><td>/edge/devices</td><td>设备列表</td></tr>
+<tr><td>POST</td><td>/edge/devices/discover</td><td>发现设备</td></tr>
+<tr><td>POST</td><td>/edge/devices/{id}/pair</td><td>生成配对码</td></tr>
+<tr><td>POST</td><td>/edge/devices/pair/confirm</td><td>确认配对</td></tr>
+<tr><td rowspan="4"><b>edge.sync</b></td><td>POST</td><td>/edge/sync/start</td><td>发起同步</td></tr>
+<tr><td>POST</td><td>/edge/sync/{id}/complete</td><td>完成同步</td></tr>
+<tr><td>POST</td><td>/edge/sync/{id}/conflict</td><td>添加冲突</td></tr>
+<tr><td>GET</td><td>/edge/sync/sessions</td><td>同步会话列表</td></tr>
+<tr><td rowspan="4"><b>edge.cache</b></td><td>GET</td><td>/edge/cache</td><td>缓存列表</td></tr>
+<tr><td>PUT</td><td>/edge/cache/{key}</td><td>写入缓存</td></tr>
+<tr><td>GET</td><td>/edge/cache/{key}</td><td>读取缓存</td></tr>
+<tr><td>DELETE</td><td>/edge/cache/{key}</td><td>删除缓存</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- 文件结构 -->
+<div class="section">
+<h2><span class="n">9</span>新增源文件</h2>
+<div class="card">
+<pre><span class="a">src/permissions/</span>          <span class="c"># 安卓式细权限系统</span>
+├── <span class="hl">mod.rs</span>               <span class="c"># 模块入口 + 常量</span>
+├── <span class="hl">catalog.rs</span>           <span class="c"># 权限目录（34条静态定义）</span>
+├── <span class="hl">manifest.rs</span>          <span class="c"># 插件Manifest声明 + 校验</span>
+├── <span class="hl">runtime.rs</span>           <span class="c"># 运行时请求/授予/撤销</span>
+└── <span class="hl">audit.rs</span>             <span class="c"># 审计日志（对齐AppOps）</span>
+
+<span class="a">src/edge/</span>                 <span class="c"># 边缘区</span>
+├── <span class="hl">mod.rs</span>               <span class="c"># 模块入口 + 常量</span>
+├── <span class="hl">gateway.rs</span>           <span class="c"># 边缘网关（代理+黑名单+限速）</span>
+├── <span class="hl">discovery.rs</span>         <span class="c"># 设备发现+配对（扩展lan_channel）</span>
+├── <span class="hl">sync.rs</span>              <span class="c"># 跨设备同步+冲突解决</span>
+└── <span class="hl">cache.rs</span>             <span class="c"># 边缘缓存（LRU+TTL）</span>
+
+<span class="a">demos/</span>
+└── <span class="hl">server_edge_perms.py</span>  <span class="c"># 可运行演示服务（27个端点）</span>
+
+<span class="p">署名: GLM</span></pre>
+</div>
+</div>
+
+<!-- 测试结果 -->
+<div class="section">
+<h2><span class="n">10</span>端到端测试结果</h2>
+<div class="card">
+<pre><span class="g">✓</span> Manifest注册 — Normal自动授予, Dangerous/Special需请求
+<span class="g">✓</span> 运行时权限请求 — Dangerous返回needs_user_confirm + request_id
+<span class="g">✓</span> 用户授予 — respond(granted=true) → state=granted
+<span class="g">✓</span> 权限状态检查 — check → granted/denied/pending
+<span class="g">✓</span> 设备发现 — discover → status=discovered
+<span class="g">✓</span> 设备配对 — pair → 6位码 → confirm → status=paired
+<span class="g">✓</span> 边缘代理(允许) — download.history → allowed
+<span class="g">✓</span> 边缘代理(黑名单) — system.shutdown → blacklisted
+<span class="g">✓</span> 审计日志 — register/request/grant/check/blocked 5条记录
+<span class="g">✓</span> 跨设备同步 — start → syncing → bidirectional
+<span class="g">✓</span> 边缘缓存 — put → get → hit_count=1
+
+<span class="c">全部 9 项测试通过 ✓</span></pre>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+<p>KCU Launcher — 边缘区与细权限系统 | <a href="https://github.com/kongbai9288/KCU-launcher-for-pc">基础项目</a> | 署名 GLM | GPL-3.0</p>
+</div>
+
+</body>
+</html>

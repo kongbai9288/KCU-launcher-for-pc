@@ -1,0 +1,41 @@
+{
+  "_comment": "复制成 sources.json 即生效。enabled=false 可临时关掉某个来源。",
+  "sources": [
+    { "id": "modrinth", "type": "modrinth", "display": "Modrinth" },
+    { "id": "curseforge", "type": "curseforge", "display": "CurseForge" },
+
+    {
+      "id": "kbs",
+      "type": "json",
+      "display": "KBS 服务器",
+      "enabled": false,
+      "url": "https://your-server.example.com/api/mods?q={query}&limit={limit}",
+      "items_path": "data",
+      "headers": { "Authorization": "Bearer YOUR_TOKEN" },
+      "field_map": {
+        "pid": "id",
+        "slug": "slug",
+        "title": "name",
+        "authors": "author",
+        "description": "summary",
+        "icon_url": "logo",
+        "downloads": "downloads",
+        "loaders": "loaders",
+        "mc_versions": "game_versions",
+        "categories": "tags",
+        "modid": "modid",
+        "url": "page_url",
+        "hashes": "hashes"
+      }
+    },
+
+    {
+      "id": "kbs-local",
+      "type": "local",
+      "display": "KBS 本地清单",
+      "enabled": false,
+      "path": "./data/kbs_modlist.json",
+      "field_map": { "title": "name", "slug": "slug", "modid": "modid", "hashes": "hashes" }
+    }
+  ]
+}

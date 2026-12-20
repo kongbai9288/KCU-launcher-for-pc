@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCU Launcher — 自检层架构总览</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+    --orange: #db6d28;
+    --cyan: #39c5cf;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+    padding: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a2332 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 0 30px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header .subtitle { color: var(--muted); font-size: 14px; }
+  .header .badge {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 4px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .stat-card .num { font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .stat-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card.green .num { color: var(--green); }
+  .stat-card.yellow .num { color: var(--yellow); }
+  .stat-card.red .num { color: var(--red); }
+  .stat-card.blue .num { color: var(--accent); }
+  .stat-card.purple .num { color: var(--purple); }
+  .stat-card.cyan .num { color: var(--cyan); }
+
+  /* Section */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section h2 .icon { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .section h2 .icon.green { background: var(--green); }
+  .section h2 .icon.blue { background: var(--accent); }
+  .section h2 .icon.purple { background: var(--purple); }
+  .section h2 .icon.orange { background: var(--orange); }
+  .section h2 .icon.cyan { background: var(--cyan); }
+  .section h2 .icon.red { background: var(--red); }
+
+  /* Architecture Diagram */
+  .arch-diagram {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    font-family: "SF Mono", "Consolas", monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--muted);
+  }
+  .arch-diagram .layer-diag { color: var(--cyan); font-weight: bold; }
+  .arch-diagram .layer-api { color: var(--accent); }
+  .arch-diagram .layer-edge { color: var(--purple); }
+  .arch-diagram .layer-perm { color: var(--orange); }
+  .arch-diagram .layer-core { color: var(--green); }
+  .arch-diagram .arrow { color: var(--muted); }
+
+  /* Domain Cards */
+  .domain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .domain-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 3px solid var(--accent);
+  }
+  .domain-card.core { border-left-color: var(--green); }
+  .domain-card.api_server { border-left-color: var(--accent); }
+  .domain-card.permissions { border-left-color: var(--orange); }
+  .domain-card.edge { border-left-color: var(--purple); }
+  .domain-card.security { border-left-color: var(--red); }
+  .domain-card.runtime { border-left-color: var(--cyan); }
+  .domain-card .d-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .domain-card .d-name { font-weight: 600; font-size: 14px; }
+  .domain-card .d-count {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .domain-card .d-checks { font-size: 12px; color: var(--muted); }
+  .domain-card .d-checks li { margin: 3px 0; list-style: none; padding-left: 14px; position: relative; }
+  .domain-card .d-checks li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; }
+  .domain-card .d-checks li.fatal::before { background: var(--red); }
+  .domain-card .d-checks li.fail::before { background: var(--orange); }
+  .domain-card .d-checks li.warn::before { background: var(--yellow); }
+  .domain-card .d-checks li.info::before { background: var(--accent); }
+
+  /* Flow */
+  .flow-container { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 10px 0; }
+  .flow-step {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+  }
+  .flow-step .step-icon { font-size: 20px; margin-bottom: 4px; }
+  .flow-step .step-name { font-size: 12px; font-weight: 600; }
+  .flow-step .step-desc { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 0 4px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:hover td { background: var(--surface2); }
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .tag.fatal { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .tag.fail { background: rgba(219,109,40,0.15); color: var(--orange); border: 1px solid rgba(219,109,40,0.3); }
+  .tag.warn { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+  .tag.info { background: rgba(88,166,255,0.15); color: var(--accent); border: 1px solid rgba(88,166,255,0.3); }
+  .tag.pass { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .tag.get { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag.post { background: rgba(210,153,34,0.15); color: var(--yellow); }
+
+  /* Code */
+  pre {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 12px;
+    overflow-x: auto;
+    font-family: "SF Mono", "Consolas", monospace;
+    line-height: 1.5;
+  }
+  code { color: var(--cyan); }
+  .code-comment { color: var(--muted); }
+  .code-key { color: var(--purple); }
+  .code-str { color: var(--green); }
+
+  /* Rules */
+  .rule-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--red);
+  }
+  .rule-item.warn { border-left-color: var(--yellow); }
+  .rule-item.fail { border-left-color: var(--orange); }
+  .rule-item .r-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .rule-item .r-name { font-weight: 600; font-size: 13px; }
+  .rule-item .r-invariant { font-size: 12px; color: var(--muted); margin: 4px 0; }
+  .rule-item .r-related { font-size: 11px; color: var(--accent); }
+
+  .footer {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } .flow-arrow { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>KCU Launcher — 自检层架构总览</h1>
+  <div class="subtitle">Diagnostics Layer | Self-Check System</div>
+  <div style="margin-top: 10px;">
+    <span class="badge">46 条检查</span>
+    <span class="badge">12 条不变式</span>
+    <span class="badge">14 个 API</span>
+    <span class="badge">6 个检查域</span>
+    <span class="badge">署名: GLM</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card green">
+      <div class="num">46</div>
+      <div class="label">检查定义总数</div>
+    </div>
+    <div class="stat-card red">
+      <div class="num">12</div>
+      <div class="label">Fatal 级检查</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="num">12</div>
+      <div class="label">架构不变式</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="num">14</div>
+      <div class="label">API 端点</div>
+    </div>
+    <div class="stat-card cyan">
+      <div class="num">6</div>
+      <div class="label">检查域</div>
+    </div>
+    <div class="stat-card yellow">
+      <div class="num">4</div>
+      <div class="label">严重级别</div>
+    </div>
+  </div>
+
+  <!-- Architecture Diagram -->
+  <div class="section">
+    <h2><span class="icon cyan"></span>架构定位</h2>
+    <div class="arch-diagram"><span class="layer-diag">┌──────────────────────────────────────────────────┐
+│           自检层 (Diagnostics Layer)               │
+│   Checks(46) → Runner → Report → Rules(12)       │
+├───────────────┬──────────────┬───────────────────┤
+│  API Server   │    Edge      │   Permissions     │
+│  (handlers)   │  (gateway)   │   (catalog)       │
+│   8 checks    │  8 checks    │   10 checks       │
+├───────────────┼──────────────┼───────────────────┤
+│  Security     │   Runtime    │      Core         │
+│  7 checks     │  6 checks    │   7 checks        │
+├───────────────┴──────────────┴───────────────────┤
+│              kcu-core (envelope)                  │
+└──────────────────────────────────────────────────┘</span></div>
+  </div>
+
+  <!-- Execution Flow -->
+  <div class="section">
+    <h2><span class="icon green"></span>自检执行流程</h2>
+    <div class="flow-container">
+      <div class="flow-step">
+        <div class="step-icon">📋</div>
+        <div class="step-name">筛选检查</div>
+        <div class="step-desc">按域/ID/启用</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">🔄</div>
+        <div class="step-name">拓扑排序</div>
+        <div class="step-desc">依赖关系排序</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">⚡</div>
+        <div class="step-name">逐项执行</div>
+        <div class="step-desc">依赖失败则跳过</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">📊</div>
+        <div class="step-name">生成报告</div>
+        <div class="step-desc">pass/warn/fail</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="step-icon">🔖</div>
+        <div class="step-name">存入历史</div>
+        <div class="step-desc">最多 256 份</div>
+      </div>
+    </div>
+    <div style="margin-top: 12px; font-size: 12px; color: var(--muted);">
+      <strong>总体状态判定：</strong>
+      <span class="tag fatal">critical</span> 有阻塞失败(Fatal/Fail) →
+      <span class="tag fail">degraded</span> 有非阻塞失败 →
+      <span class="tag warn">warning</span> 仅警告 →
+      <span class="tag pass">healthy</span> 全部通过
+    </div>
+  </div>
+
+  <!-- Six Domains -->
+  <div class="section">
+    <h2><span class="icon purple"></span>六大检查域</h2>
+    <div class="domain-grid">
+      <div class="domain-card core">
+        <div class="d-header">
+          <span class="d-name">Core 内核域</span>
+          <span class="d-count">7 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="fatal">信封格式完整性 — Envelope 五字段</li>
+          <li class="fail">request_id 唯一性 — 近期窗口无重复</li>
+          <li class="fatal">传输层约束 — 凭证标记 local_only</li>
+          <li class="fail">Kind 枚举有效性 — 仅 3 种 Kind</li>
+          <li class="warn">LAN 通道状态机 — discover→pair→close</li>
+          <li class="fail">信封序列化正确性</li>
+          <li class="warn">错误传播链 — error 字段传播</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: core::envelope, core::lan_channel</div>
+      </div>
+
+      <div class="domain-card api_server">
+        <div class="d-header">
+          <span class="d-name">API Server 域</span>
+          <span class="d-count">8 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="fail">路由完整性 — 无悬空路由</li>
+          <li class="fatal">API 响应信封格式</li>
+          <li class="fail">确认机制覆盖 — confirm_token</li>
+          <li class="fatal">认证层级强制 — ActorTier</li>
+          <li class="fail">selfdeny 规则 — 不卸载自身</li>
+          <li class="warn">分页一致性</li>
+          <li class="warn">错误码规范</li>
+          <li class="info">OpenAPI Schema (默认禁用)</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: api_server::router, handlers/*</div>
+      </div>
+
+      <div class="domain-card permissions">
+        <div class="d-header">
+          <span class="d-name">Permissions 权限域</span>
+          <span class="d-count">10 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="fail">权限目录完整性 — 无重复, ≥30</li>
+          <li class="warn">API 权限覆盖率</li>
+          <li class="warn">权限级别分布 — 四级覆盖</li>
+          <li class="warn">权限组完整性 — 10 组</li>
+          <li class="fail">Manifest 一致性</li>
+          <li class="warn">孤儿授权检测</li>
+          <li class="warn">待处理请求超时</li>
+          <li class="info">不再询问孤儿记录</li>
+          <li class="fatal">签名权限强制</li>
+          <li class="fatal">Special 权限 Owner 限制</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: permissions::catalog, runtime, audit</div>
+      </div>
+
+      <div class="domain-card edge">
+        <div class="d-header">
+          <span class="d-name">Edge 边缘域</span>
+          <span class="d-count">8 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="warn">网关启用状态</li>
+          <li class="fatal">黑名单完整性 — ≥13 条</li>
+          <li class="warn">设备配对状态 — ≤8 台</li>
+          <li class="warn">配对码过期检查</li>
+          <li class="warn">缓存大小健康</li>
+          <li class="fatal">缓存不含凭证</li>
+          <li class="warn">速率限制有效性</li>
+          <li class="warn">同步会话健康</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: edge::gateway, discovery, cache, sync</div>
+      </div>
+
+      <div class="domain-card security">
+        <div class="d-header">
+          <span class="d-name">Security 安全域</span>
+          <span class="d-count">7 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="fatal">凭证不出域 — auth.* 不经边缘</li>
+          <li class="fatal">Core API 不可远程</li>
+          <li class="fatal">Token 传输约束 — in_process</li>
+          <li class="warn">审计日志完整性</li>
+          <li class="warn">审计序号单调递增</li>
+          <li class="fatal">无绕过路由</li>
+          <li class="fail">确认 Token 有效性</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: permissions::audit, edge::gateway 黑名单</div>
+      </div>
+
+      <div class="domain-card runtime">
+        <div class="d-header">
+          <span class="d-name">Runtime 运行时域</span>
+          <span class="d-count">6 条</span>
+        </div>
+        <ul class="d-checks">
+          <li class="warn">内存增长检查 — 无界集合</li>
+          <li class="warn">待处理请求清理</li>
+          <li class="info">审计日志大小 — ≤4096</li>
+          <li class="warn">配置有效性</li>
+          <li class="warn">插件 Manifest 加载</li>
+          <li class="warn">实例状态一致性</li>
+        </ul>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">对齐: permissions::runtime, audit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architecture Rules -->
+  <div class="section">
+    <h2><span class="icon red"></span>架构不变式规则（12 条）</h2>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+      跨域的架构级约束 — 验证内核设计原则，每条规则关联多条检查。
+    </p>
+    <div class="two-col">
+      <div>
+        <div class="rule-item">
+          <div class="r-header"><span class="r-name">信封五字段不变式</span><span class="tag fatal">fatal</span></div>
+          <div class="r-invariant">Envelope 必须含 request_id/kind/target/data/error</div>
+          <div class="r-related">关联: diag.core.envelope_format, diag.api.envelope_response</div>
+        </div>
+        <div class="rule-item">
+          <div class="r-header"><span class="r-name">凭证不出域不变式</span><span class="tag fatal">fatal</span></div>
+          <div class="r-invariant">凭证操作 Transport 为 local_only</div>
+          <div class="r-related">关联: diag.core.transport_constraint, diag.sec.credential_not_exposed</div>
+        </div>
+        <div class="rule-item">
+          <div class="r-header"><span class="r-name">三层安全不变式</span><span class="tag fatal">fatal</span></div>
+          <div class="r-invariant">Outer/Inner/Core, Inner 需认证, Core 需 Owner+确认</div>
+          <div class="r-related">关联: diag.api.auth_enforcement, diag.api.confirm_mechanism</div>
+        </div>
+        <div class="rule-item fail">
+          <div class="r-header"><span class="r-name">selfdeny 不变式</span><span class="tag fail">fail</span></div>
+          <div class="r-invariant">插件不能卸载自身</div>
+          <div class="r-related">关联: diag.api.selfdeny_rule</div>
+        </div>
+        <div class="rule-item fail">
+          <div class="r-header"><span class="r-name">确认一次性不变式</span><span class="tag fail">fail</span></div>
+          <div class="r-invariant">confirm_token 使用后失效, 不可重放</div>
+          <div class="r-related">关联: diag.api.confirm_mechanism, diag.sec.confirm_token_validity</div>
+        </div>
+        <div class="rule-item fail">
+          <div class="r-header"><span class="r-name">权限目录静态不变式</span><span class="tag fail">fail</span></div>
+          <div class="r-invariant">权限目录编译期确定, 不运行时注册</div>
+          <div class="r-related">关联: diag.perm.catalog_integrity</div>
+        </div>
+      </div>
+      <div>
+        <div class="rule-item warn">
+          <div class="r-header"><span class="r-name">权限 API 覆盖不变式</span><span class="tag warn">warn</span></div>
+          <div class="r-invariant">每个 API 目标至少一条权限覆盖</div>
+          <div class="r-related">关联: diag.perm.api_coverage</div>
+        </div>
+        <div class="rule-item">
+          <div class="r-header"><span class="r-name">边缘区 Outer 层不变式</span><span class="tag fatal">fatal</span></div>
+          <div class="r-invariant">网关仅代理 Outer 层, Inner/Core 不远程</div>
+          <div class="r-related">关联: diag.edge.blacklist_integrity, diag.sec.core_api_not_remote</div>
+        </div>
+        <div class="rule-item">
+          <div class="r-header"><span class="r-name">缓存无密钥不变式</span><span class="tag fatal">fatal</span></div>
+          <div class="r-invariant">边缘缓存不存储凭证/Token</div>
+          <div class="r-related">关联: diag.edge.cache_no_credentials</div>
+        </div>
+        <div class="rule-item warn">
+          <div class="r-header"><span class="r-name">权限变更全审计不变式</span><span class="tag warn">warn</span></div>
+          <div class="r-invariant">权限操作必须产生审计日志</div>
+          <div class="r-related">关联: diag.sec.audit_trail_complete</div>
+        </div>
+        <div class="rule-item warn">
+          <div class="r-header"><span class="r-name">配对状态机不变式</span><span class="tag warn">warn</span></div>
+          <div class="r-invariant">discover→pairing→paired→offline</div>
+          <div class="r-related">关联: diag.edge.device_pair_state, diag.core.lan_channel_state</div>
+        </div>
+        <div class="rule-item warn">
+          <div class="r-header"><span class="r-name">速率窗口清理不变式</span><span class="tag warn">warn</span></div>
+          <div class="r-invariant">窗口定期清理过期时间戳</div>
+          <div class="r-related">关联: diag.edge.rate_limit_effective</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Endpoints -->
+  <div class="section">
+    <h2><span class="icon blue"></span>API 端点（14 个）</h2>
+    <table>
+      <thead>
+        <tr><th>方法</th><th>路径</th><th>功能</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/run</td><td>执行完整自检（支持域过滤）</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/summary</td><td>最新报告摘要</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/health</td><td>自检层自身健康</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/reports</td><td>列出所有报告</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/report/{id}</td><td>指定报告详情</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/history</td><td>检查执行历史</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/checks</td><td>检查定义列表</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/checks/{id}</td><td>单个检查定义</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/diagnostics/checks/{id}/run</td><td>执行单条检查</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/domains</td><td>检查域列表</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/rules</td><td>架构不变式规则列表</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/diagnostics/rules/{id}</td><td>单条规则详情</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/diagnostics/rules/validate</td><td>执行全部规则验证</td></tr>
+        <tr><td><span class="tag get">GET</span> / <span class="tag post">POST</span></td><td>/api/v1/diagnostics/schedule</td><td>定时自检配置</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Report Example -->
+  <div class="section">
+    <h2><span class="icon green"></span>报告格式示例</h2>
+    <pre><span class="code-comment">// GET /api/v1/diagnostics/run → 返回信封格式</span>
+{
+  <span class="code-key">"request_id"</span>: <span class="code-str">"diag_6b1d4359"</span>,
+  <span class="code-key">"kind"</span>: <span class="code-str">"Response"</span>,
+  <span class="code-key">"target"</span>: <span class="code-str">"diagnostics.run"</span>,
+  <span class="code-key">"data"</span>: {
+    <span class="code-key">"report_id"</span>: <span class="code-str">"diag_6b1d4359"</span>,
+    <span class="code-key">"report"</span>: {
+      <span class="code-key">"overall_status"</span>: <span class="code-str">"warning"</span>,  <span class="code-comment">// healthy | warning | degraded | critical</span>
+      <span class="code-key">"total"</span>: 45, <span class="code-key">"pass"</span>: 44, <span class="code-key">"warn"</span>: 1, <span class="code-key">"fail"</span>: 0, <span class="code-key">"skip"</span>: 0,
+      <span class="code-key">"blocking_fail"</span>: 0,
+      <span class="code-key">"by_domain"</span>: {
+        <span class="code-key">"core"</span>:        { <span class="code-key">"total"</span>: 7,  <span class="code-key">"pass"</span>: 7, <span class="code-key">"warn"</span>: 0 },
+        <span class="code-key">"api_server"</span>:  { <span class="code-key">"total"</span>: 7,  <span class="code-key">"pass"</span>: 6, <span class="code-key">"warn"</span>: 1 },
+        <span class="code-key">"permissions"</span>: { <span class="code-key">"total"</span>: 10, <span class="code-key">"pass"</span>: 10 },
+        <span class="code-key">"edge"</span>:        { <span class="code-key">"total"</span>: 8,  <span class="code-key">"pass"</span>: 8 },
+        <span class="code-key">"security"</span>:    { <span class="code-key">"total"</span>: 7,  <span class="code-key">"pass"</span>: 7 },
+        <span class="code-key">"runtime"</span>:     { <span class="code-key">"total"</span>: 6,  <span class="code-key">"pass"</span>: 6 }
+      }
+    },
+    <span class="code-key">"summary"</span>: {
+      <span class="code-key">"overall_status"</span>: <span class="code-str">"warning"</span>,
+      <span class="code-key">"top_issues"</span>: [<span class="code-str">"[warn] diag.api.error_codes: 错误码规范: 未通过"</span>]
+    }
+  },
+  <span class="code-key">"error"</span>: null
+}</pre>
+  </div>
+
+  <!-- Integration -->
+  <div class="section">
+    <h2><span class="icon orange"></span>与现有架构对齐</h2>
+    <table>
+      <thead><tr><th>自检层组件</th><th>对齐的现有模块</th><th>验证内容</th></tr></thead>
+      <tbody>
+        <tr><td>Core 域检查</td><td>core::envelope, core::lan_channel</td><td>信封五字段、状态机、传输约束</td></tr>
+        <tr><td>API Server 域</td><td>api_server::router, handlers/*</td><td>路由完整性、确认机制、selfdeny</td></tr>
+        <tr><td>Permissions 域</td><td>permissions::catalog, runtime, audit</td><td>目录完整性、覆盖率、签名强制</td></tr>
+        <tr><td>Edge 域</td><td>edge::gateway, discovery, cache, sync</td><td>黑名单、配对状态、缓存无密钥</td></tr>
+        <tr><td>Security 域</td><td>permissions::audit + edge::gateway</td><td>凭证不出域、无绕过路由</td></tr>
+        <tr><td>Runtime 域</td><td>permissions::runtime, config</td><td>内存增长、待处理清理</td></tr>
+        <tr><td>架构规则</td><td>跨域不变式</td><td>信封五字段、三层安全、selfdeny 等</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Rust Files -->
+  <div class="section">
+    <h2><span class="icon cyan"></span>Rust 源文件结构</h2>
+    <pre>src/diagnostics/
+├── <span class="code-key">mod.rs</span>        <span class="code-comment">// 模块入口, 常量, Severity 枚举</span>
+├── <span class="code-key">checks.rs</span>     <span class="code-comment">// 46 条检查定义 + CheckDomain/CheckStatus + validate()</span>
+├── <span class="code-key">runner.rs</span>     <span class="code-comment">// 执行引擎: RunOptions + CheckRunner + 拓扑排序</span>
+├── <span class="code-key">report.rs</span>     <span class="code-comment">// 报告系统: DiagReport + ReportSummary + ReportHistory</span>
+└── <span class="code-key">rules.rs</span>      <span class="code-comment">// 12 条架构不变式 + ValidationRule + validate_all()</span>
+
+<span class="code-comment">// 集成方式: lib.rs 中添加</span>
+<span class="code-key">pub mod</span> diagnostics;
+
+<span class="code-comment">// 使用:</span>
+<span class="code-key">use</span> crate::diagnostics::<span class="code-str">CheckRunner</span>;
+<span class="code-key">let</span> runner = CheckRunner::new(RunOptions::default());
+<span class="code-key">let</span> result = runner.run();  <span class="code-comment">// 返回 RunResult</span>
+<span class="code-key">if</span> result.report.overall_status() == <span class="code-str">"critical"</span> {
+    <span class="code-comment">// 阻塞启动或告警</span>
+}</pre>
+  </div>
+
+</div>
+
+<div class="footer">
+  KCU Launcher — 自检层 (Diagnostics Layer) | 署名: GLM | 许可: GPL-3.0<br>
+  46 条检查 · 12 条不变式 · 14 个 API · 6 个域
+</div>
+
+</body>
+</html>

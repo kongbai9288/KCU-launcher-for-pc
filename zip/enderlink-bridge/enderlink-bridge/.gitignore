@@ -1,0 +1,5 @@
+target/
+eos.properties
+*.tmp
+*.port
+.DS_Store

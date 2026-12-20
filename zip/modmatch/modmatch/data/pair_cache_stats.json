@@ -1,0 +1,65 @@
+{
+ "_comment": "第二十一轮实测：配对缓存（内容指纹）复用效果",
+ "rows": [
+  {
+   "query": "iris",
+   "page": "download",
+   "run": "冷",
+   "ms": 31495,
+   "http": 21,
+   "pairs_new": 45,
+   "pairs_reused": 0
+  },
+  {
+   "query": "iris",
+   "page": "download",
+   "run": "热（同参）",
+   "ms": 3414,
+   "http": 2,
+   "pairs_new": 0,
+   "pairs_reused": 45
+  },
+  {
+   "query": "iris",
+   "page": "download",
+   "run": "热（再跑）",
+   "ms": 3136,
+   "http": 2,
+   "pairs_new": 0,
+   "pairs_reused": 45
+  },
+  {
+   "query": "sodium",
+   "limit": 8,
+   "run": "冷",
+   "ms": 27454,
+   "http": 22,
+   "pairs_new": 56,
+   "pairs_reused": 0
+  },
+  {
+   "query": "sodium",
+   "limit": 12,
+   "run": "扩量（新增 4 条）",
+   "ms": 13713,
+   "http": 11,
+   "pairs_new": 45,
+   "pairs_reused": 56
+  },
+  {
+   "query": "sodium",
+   "limit": 12,
+   "run": "同参复跑",
+   "ms": 1935,
+   "http": 2,
+   "pairs_new": 0,
+   "pairs_reused": 101
+  }
+ ],
+ "equivalence": "create 查询：冷(算) / 热(复用) / 关缓存 三路 entries 完全一致（12 条）",
+ "notes": [
+  "下载量不进指纹，改为命中时复核比值（漂移 >10% 才算失效）",
+  "权重指纹或 CACHE_VER 变化 -> 整库自动失效",
+  "缓存同时省掉图标下载：命中的对根本不进模型"
+ ]
+}

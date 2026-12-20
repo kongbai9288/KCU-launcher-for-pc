@@ -1,0 +1,46 @@
+{
+ "Clumps": {
+  "title": "Clumps",
+  "frames": 13,
+  "intra_sim": [
+   1.0,
+   1.0,
+   0.984
+  ],
+  "url": "https://media.forgecdn.net/avatars/thumbnails/1289/817/256/256/638838549850518521_animated.gif",
+  "mr_icon": "https://cdn.modrinth.com/data/Wnxd13zP/6a965bb7974c3e759a53a1c89c35de4acd4cf86a_96.webp",
+  "mr_frames": 1,
+  "cross_sim": [
+   0.547,
+   0.547,
+   0.562
+  ]
+ },
+ "Supplementaries": {
+  "title": "Supplementaries",
+  "frames": 147,
+  "intra_sim": [
+   1.0,
+   0.703,
+   0.656
+  ],
+  "url": "https://media.forgecdn.net/avatars/thumbnails/358/166/256/256/637518566737953306_animated.gif",
+  "mr_icon": "https://cdn.modrinth.com/data/fFEIiSDQ/e9f5f66fa3b67e54acb91258a1428d68311c58bc_96.webp",
+  "mr_frames": 1,
+  "cross_sim": [
+   0.672,
+   0.688,
+   0.641
+  ]
+ },
+ "Applied Energistics 2": {
+  "title": "Applied Energistics 2",
+  "frames": 120,
+  "intra_sim": [
+   1.0,
+   0.969,
+   1.0
+  ],
+  "url": "https://media.forgecdn.net/avatars/1025/127/638548475358792693.webp"
+ }
+}

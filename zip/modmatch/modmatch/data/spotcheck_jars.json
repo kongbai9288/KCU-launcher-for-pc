@@ -1,0 +1,2764 @@
+[
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sodium",
+   "slug": "sodium",
+   "ids": [
+    "sodium"
+   ],
+   "err": null,
+   "via": "mr-api",
+   "attempts": [
+    {
+     "src": "mr-api",
+     "status": "ok",
+     "ms": 48650
+    }
+   ]
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium",
+   "slug": "sodium",
+   "ids": [
+    "sodium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sodium Extra",
+   "slug": "sodium-extra",
+   "ids": [
+    "sodium-extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium Extra",
+   "slug": "sodium-extra",
+   "ids": [
+    "sodium-extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodium-extra']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Dynamic Lights",
+   "slug": "dynamiclights-reforged",
+   "ids": [
+    "sodiumdynamiclights"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Dynamic Lights",
+   "slug": "sodium-dynamic-lights",
+   "ids": [
+    "sodiumdynamiclights"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumdynamiclights']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Reese's Sodium Options",
+   "slug": "reeses-sodium-options",
+   "ids": [
+    "reeses-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Reese's Sodium Options",
+   "slug": "reeses-sodium-options",
+   "ids": [
+    "reeses-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['reeses-sodium-options']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Options API",
+   "slug": "sodium-options-api",
+   "ids": [
+    "sodiumoptionsapi"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Options API",
+   "slug": "sodium-options-api",
+   "ids": [
+    "sodiumoptionsapi"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumoptionsapi']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Extras",
+   "slug": "magnesium-extras",
+   "ids": [
+    "sodiumextras"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Extras",
+   "slug": "sodium-extras",
+   "ids": [
+    "sodiumextras"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumextras']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Rubidium",
+   "slug": "rubidium",
+   "ids": [
+    "rubidium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Rubidium",
+   "slug": "rubidium",
+   "ids": [
+    "rubidium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['rubidium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Indium",
+   "slug": "indium",
+   "ids": [
+    "indium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Indium",
+   "slug": "indium",
+   "ids": [
+    "indium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['indium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "(Sodium) Chloride",
+   "slug": "chloride",
+   "ids": [
+    "chloride"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "(Sodium) Chloride",
+   "slug": "chloride",
+   "ids": [
+    "chloride"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['chloride']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Particle Core",
+   "slug": "particle-core",
+   "ids": [
+    "particle_core"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Particle Core",
+   "slug": "particle-core",
+   "ids": [
+    "particle_core"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['particle_core']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Embeddium (Rubidium) Extra",
+   "slug": "rubidium-extra",
+   "ids": [
+    "embeddium_extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Embeddium (Rubidium) Extra",
+   "slug": "rubidium-extra",
+   "ids": [
+    "embeddium_extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['embeddium_extra']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "TexTrue's Embeddium Options",
+   "slug": "textrues-embeddium-options",
+   "ids": [
+    "textrues_embeddium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "TexTrue's Embeddium Options",
+   "slug": "textrues-embeddium-options",
+   "ids": [
+    "textrues_embeddium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['textrues_embeddium_options']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sodium Shadowy Path Blocks (SSPB)",
+   "slug": "sodium-shadowy-path-blocks",
+   "ids": [
+    "sspb"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium Shadowy Path Blocks (SSPB)",
+   "slug": "sodium-shadowy-path-blocks",
+   "ids": [
+    "sspb"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sspb']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Options Mod Compat",
+   "slug": "sodium-embeddium-options-mod-compat",
+   "ids": [
+    "sodiumoptionsmodcompat"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Options Mod Compat",
+   "slug": "sodium-options-mod-compat",
+   "ids": [
+    "sodiumoptionsmodcompat"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumoptionsmodcompat']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Xenon",
+   "slug": "xenon",
+   "ids": [
+    "xenon"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Xenon",
+   "slug": "xenon-forge",
+   "ids": [
+    "xenon"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['xenon']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "TexTrue's Rubidium Options",
+   "slug": "textrues-rubidium-options",
+   "ids": [
+    "reeses_sodium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "TexTrue's Rubidium Options",
+   "slug": "textrues-rubidium-options",
+   "ids": [
+    "reeses_sodium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['reeses_sodium_options']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Better Block Entities",
+   "slug": "better-block-entities",
+   "ids": [
+    "betterblockentities"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Better Block Entities",
+   "slug": "better-block-entities",
+   "ids": [
+    "betterblockentities"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['betterblockentities']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium Leaf Culling",
+   "slug": "sodium-leaf-culling",
+   "ids": [
+    "sodiumleafculling"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Leaf Culling",
+   "slug": "sodiumleafculling",
+   "ids": [
+    "sodiumleafculling"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumleafculling']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Better Sodium Video Settings Button",
+   "slug": "better-sodium-video-settings-button",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/437443/downl\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Better Sodium Video Settings Button",
+   "slug": "better-sodium-video-settings-button",
+   "ids": [
+    "bsvsb"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Draconic Evolution Render Patcher",
+   "slug": "draconic-evolution-render-patcher",
+   "ids": [
+    "derenderpatcher"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Draconic Evolution Render Patcher",
+   "slug": "draconic-evolution-render-patcher",
+   "ids": [
+    "derenderpatcher"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['derenderpatcher']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sodium Core Shader Support",
+   "slug": "sodium-core-shader-support",
+   "ids": [
+    "sodiumcoreshadersupport"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium Core Shader Support",
+   "slug": "sodium-core-shader-support",
+   "ids": [
+    "sodiumcoreshadersupport"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumcoreshadersupport']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Enhanced Celestials 2: Shader Support",
+   "slug": "enhanced-celestials-2-shader-support",
+   "ids": [
+    "enhancedcelestials2shaders"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Enhanced Celestials 2: Shader Support",
+   "slug": "enhanced-celestials-2-shader-support",
+   "ids": [
+    "enhancedcelestials2shaders"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['enhancedcelestials2shaders']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Borderless Mining Updated",
+   "slug": "borderless-mining-updated",
+   "ids": [
+    "borderlessmining"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Borderless Mining Updated",
+   "slug": "borderless-mining-updated",
+   "ids": [
+    "borderlessmining"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['borderlessmining']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sodium Extra Information",
+   "slug": "sodium-extra-information",
+   "ids": [
+    "sodiumextrainformation"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium Extra Information",
+   "slug": "sodium-extra-information",
+   "ids": [
+    "sodiumextrainformation"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sodiumextrainformation']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "ZoomX",
+   "slug": "zoomx",
+   "ids": [
+    "zoomx"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "ZoomX",
+   "slug": "zoomx",
+   "ids": [
+    "zoomx"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['zoomx']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Flashier Flashlights",
+   "slug": "flashier-flashlights",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1604184/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Flashier Flashlights",
+   "slug": "flashier-flashlights",
+   "ids": [
+    "flashlightmod"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Not Enough Vulkan",
+   "slug": "not-enough-vulkan",
+   "ids": [
+    "not-enough-vulkan"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Not Enough Vulkan",
+   "slug": "not-enough-vulkan",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1533871/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "钠-汉化模组(Sodium Chinese Localization Mod)",
+   "slug": "mc1.16.5-sodium-chinese-localization-pack",
+   "ids": [
+    "sclp"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sodium Chinese Localization Mod",
+   "slug": "sodium-chinese-localization-package1-16-x",
+   "ids": [
+    "sclp"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sclp']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Better Rubidium Video Settings Button",
+   "slug": "brvsb",
+   "ids": [
+    "bsvsb"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Better Rubidium Video Settings Button",
+   "slug": "brvsb",
+   "ids": [
+    "bsvsb"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['bsvsb']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Xander's Sodium Options",
+   "slug": "xanders-sodium-options",
+   "ids": [
+    "xanders-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Xander's Sodium Options",
+   "slug": "xanders-sodium-options",
+   "ids": [
+    "xanders-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['xanders-sodium-options']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Rubidium Occlusion Culling Fix",
+   "slug": "sodium-rubidium-occlusion-culling-fix",
+   "ids": [
+    "ocrenderfix_sodium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium/Rubidium Occlusion Culling Fix",
+   "slug": "occlusion-culling-fix-sodium",
+   "ids": [
+    "ocrenderfix_sodium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['ocrenderfix_sodium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Clearviews",
+   "slug": "clearviews",
+   "ids": [
+    "clearviews"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Clearviews",
+   "slug": "clearviews",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1132220/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Leaf Culling",
+   "slug": "se-leafculling",
+   "ids": [
+    "seleafculling"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium/Embeddium Leaf Culling",
+   "slug": "se-leafculling",
+   "ids": [
+    "seleafculling"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['seleafculling']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Create Sable Dynamic Lights",
+   "slug": "create-sable-dynamic-lights",
+   "ids": [
+    "createdynlight"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Create Sable Dynamic Lights",
+   "slug": "create-sable-dynamic-lights",
+   "ids": [
+    "createdynlight"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['createdynlight']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Device Check",
+   "slug": "sodium-device-check",
+   "ids": [
+    "lsdc"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium/Embeddium Device Check 钠/铷-设备检测",
+   "slug": "sodium-device-check",
+   "ids": [
+    "lsdc"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['lsdc']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Relictium",
+   "slug": "relictium",
+   "ids": [
+    "vintagium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Relictium",
+   "slug": "relictium",
+   "ids": [
+    "vintagium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['vintagium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Acedium Sodiumized",
+   "slug": "acedium-sodiumized",
+   "ids": [
+    "acedium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Acedium Sodiumized",
+   "slug": "acedium-sodiumized",
+   "ids": [
+    "acedium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['acedium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Unofficial Sodium Biome Blending Fix",
+   "slug": "unofficial-sodium-biome-blending-fix",
+   "ids": [
+    "unofficial_sodium_biome_blending_fix"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Unofficial Sodium Biome Blending Fix",
+   "slug": "unofficial-sodium-biome-blending-fix",
+   "ids": [
+    "unofficial_sodium_biome_blending_fix"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['unofficial_sodium_biome_blending_fix']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Colorful Lighting: Sodium/Embeddium Edition",
+   "slug": "colorful-lighting-sodium",
+   "ids": [
+    "colorful_lighting"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Colorful Lighting: Sodium/Embeddium Edition",
+   "slug": "colorful-lighting-sodium",
+   "ids": [
+    "colorful_lighting"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['colorful_lighting']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "No Indium?",
+   "slug": "no-indium",
+   "ids": [
+    "noindium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "No Indium?",
+   "slug": "no-indium",
+   "ids": [
+    "noindium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['noindium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sulkan",
+   "slug": "sulkan",
+   "ids": [
+    "sulkan"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sulkan",
+   "slug": "sulkan",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1483975/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Xander's Sodium Options: Continued",
+   "slug": "xso",
+   "ids": [
+    "xanders-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Xander's Sodium Options: Continued",
+   "slug": "xso",
+   "ids": [
+    "xanders-sodium-options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['xanders-sodium-options']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Sneaky Sodium",
+   "slug": "sneaky-sodium",
+   "ids": [
+    "sneakysodium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Sneaky Sodium",
+   "slug": "sneaky-sodium",
+   "ids": [
+    "sneakysodium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['sneakysodium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "VulkanFlow",
+   "slug": "vulkanflow",
+   "ids": [
+    "vulkanflow"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "VulkanFlow",
+   "slug": "vulkanflow",
+   "ids": [
+    "vulkanflow"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['vulkanflow']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "suspect",
+  "a": {
+   "src": "curseforge",
+   "title": "Titanium (Sodium)",
+   "slug": "titanium-sodium",
+   "ids": [
+    "titanium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Titanium",
+   "slug": "titanium-budgetgamer1503",
+   "ids": [
+    "titanium"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['titanium']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Boosters",
+   "slug": "boosters",
+   "ids": [
+    "boosters"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Boosters",
+   "slug": "boosters",
+   "ids": [
+    "boosters"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['boosters']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "NeoPoculus",
+   "slug": "neopoculus",
+   "ids": [
+    "oculus"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "NeoPoculus",
+   "slug": "neopoculus",
+   "ids": [
+    "oculus"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['oculus']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Minecraft Borderless Window",
+   "slug": "minecraft-borderless-window",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1605714/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Minecraft Borderless Window",
+   "slug": "minecraft-borderless-window",
+   "ids": [
+    "borderlesswindow"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Max FPS booster",
+   "slug": "max-fps-booster",
+   "ids": [
+    "max-fps-booster"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Max FPS booster for fabric",
+   "slug": "maxfpsbooster",
+   "ids": [
+    "max-fps-booster"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['max-fps-booster']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Argus",
+   "slug": "argus",
+   "ids": [
+    "argus"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Argus",
+   "slug": "argus",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1575740/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "better brightness setup",
+   "slug": "better-brightness-setup",
+   "ids": [
+    "betterbrightness"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "better brightness setup",
+   "slug": "better-brightness-setup",
+   "ids": [
+    "betterbrightness"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['betterbrightness']"
+ },
+ {
+  "kind": "merged",
+  "topic": "sodium",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Vanillafied Sodium Options",
+   "slug": "vanillafied-sodium-options",
+   "ids": [
+    "vanillafied_sodium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Vanillafied Sodium Options",
+   "slug": "vanillafied-sodium-options",
+   "ids": [
+    "vanillafied_sodium_options"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['vanillafied_sodium_options']"
+ },
+ {
+  "kind": "pending",
+  "topic": "sodium",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium/Embeddium Extras",
+   "slug": "magnesium-extras",
+   "ids": [
+    "sodiumextras"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Extra",
+   "slug": "sodium-extra",
+   "ids": [
+    "sodium-extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "different",
+  "why": "modid ['sodiumextras'] vs ['sodium-extra']"
+ },
+ {
+  "kind": "pending",
+  "topic": "sodium",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Sodium Profiles (Save Your Settings as Profiles)",
+   "slug": "sodium-profiles",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1511572/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Sodium Profiles",
+   "slug": "sodiumprofiles",
+   "ids": [
+    "quickprofiles"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet",
+   "slug": "carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet",
+   "slug": "carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpeted Stairs & Slabs",
+   "slug": "carpeted-stairs",
+   "ids": [
+    "carpeted"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpeted Stairs & Slabs",
+   "slug": "carpeted-stairs",
+   "ids": [
+    "carpeted"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpeted']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet-Fixes",
+   "slug": "carpet-fixes",
+   "ids": [
+    "carpet-fixes"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet-Fixes",
+   "slug": "carpet-fixes",
+   "ids": [
+    "carpet-fixes"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-fixes']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet TIS Addition",
+   "slug": "carpet-tis-addition",
+   "ids": [
+    "carpet-tis-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet TIS Addition",
+   "slug": "carpet-tis-addition",
+   "ids": [
+    "carpet-tis-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-tis-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet Extra",
+   "slug": "carpet-extra",
+   "ids": [
+    "carpet-extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet Extra",
+   "slug": "carpet-extra",
+   "ids": [
+    "carpet-extra"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-extra']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet AMS Addition",
+   "slug": "carpet-ams-addition",
+   "ids": [
+    "carpet-ams-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet AMS Addition",
+   "slug": "carpet-ams-addition",
+   "ids": [
+    "carpet-ams-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-ams-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Extra Carpets",
+   "slug": "extra-carpets",
+   "ids": [
+    "extracarpets"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Extra Carpets",
+   "slug": "extra-carpets",
+   "ids": [
+    "extracarpets"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['extracarpets']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet Sky Additions",
+   "slug": "carpet-sky-additions",
+   "ids": [
+    "carpetskyadditions"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet Sky Additions",
+   "slug": "carpet-sky-additions",
+   "ids": [
+    "carpetskyadditions"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetskyadditions']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet TCTC Addition",
+   "slug": "carpet-tctc-addition",
+   "ids": [
+    "carpet-tctc-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet TCTC Addition",
+   "slug": "carpet-tctc-addition",
+   "ids": [
+    "carpet-tctc-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-tctc-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet: NeoForged",
+   "slug": "neoforge-carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet: NeoForged",
+   "slug": "carpet-neoforged",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpets Core",
+   "slug": "carpets-core",
+   "ids": [
+    "carpetscore"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpets Core",
+   "slug": "carpets-core",
+   "ids": [
+    "carpetscore"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetscore']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "REMS-Carpet-Addition",
+   "slug": "rems-carpet-addition",
+   "ids": [
+    "remscarpetaddition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "REMS Carpet Addition",
+   "slug": "rems-carpet-addition",
+   "ids": [
+    "remscarpetaddition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['remscarpetaddition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet IGNY Addition",
+   "slug": "carpet-igny-addition",
+   "ids": [
+    "carpet-igny-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet IGNY Addition",
+   "slug": "carpet-igny-addition",
+   "ids": [
+    "carpet-igny-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-igny-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Forged Carpet",
+   "slug": "forgedcarpet",
+   "ids": [
+    "forgedcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Forged Carpet",
+   "slug": "forgedcarpet",
+   "ids": [
+    "forgedcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['forgedcarpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Ivan Carpet Addition",
+   "slug": "ivan-carpet-addition",
+   "ids": [
+    "ivan-carpet-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Ivan Carpet Addition",
+   "slug": "ivan-carpet-addition",
+   "ids": [
+    "ivan-carpet-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['ivan-carpet-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Forge Carpet",
+   "slug": "forge-carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Forge Carpet",
+   "slug": "forge-carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet Variants",
+   "slug": "carpet-variants",
+   "ids": [
+    "carpetvariants"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet Variants",
+   "slug": "carpet-variants",
+   "ids": [
+    "carpetvariants"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetvariants']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet-Ayaka-Addition",
+   "slug": "carpet-ayaka-addition",
+   "ids": [
+    "carpet-ayaka-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet-Ayaka-Addition",
+   "slug": "carpet-ayaka-addition",
+   "ids": [
+    "carpet-ayaka-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-ayaka-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet-FGA-Addition",
+   "slug": "carpet-fga-addition",
+   "ids": [
+    "carpet-fga-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet-FGA-Addition",
+   "slug": "carpet-fga-addition",
+   "ids": [
+    "carpet-fga-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-fga-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet Gamerules",
+   "slug": "carpetgamerules",
+   "ids": [
+    "carpetgamerules"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "CarpetGamerules",
+   "slug": "carpetgamerules",
+   "ids": [
+    "carpetgamerules"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetgamerules']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet Takeneko Addition",
+   "slug": "tnca",
+   "ids": [
+    "carpet-takeneko-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet Takeneko Addition",
+   "slug": "carpet-takeneko-addition",
+   "ids": [
+    "carpet-takeneko-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-takeneko-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpeted",
+   "slug": "carpeted",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1621018/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpeted",
+   "slug": "carpeted",
+   "ids": [
+    "rugmod"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Qualia Carpet Addition",
+   "slug": "qca",
+   "ids": [
+    "qca"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Qualia Carpet Addition",
+   "slug": "qualia-carpet-addition",
+   "ids": [
+    "qca"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['qca']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet survival bots",
+   "slug": "carpet-survival-bots",
+   "ids": [
+    "carpet-survival-bots"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet survival bots",
+   "slug": "carpet-survival-bots",
+   "ids": [
+    "carpet-survival-bots"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-survival-bots']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet LMS Addition",
+   "slug": "carpet-lms-addition",
+   "ids": [
+    "carpet-lms-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet LMS Addition",
+   "slug": "carpet-lms-addition",
+   "ids": [
+    "carpet-lms-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-lms-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "suspect",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpeted Trapdoors",
+   "slug": "carpeted-trapdoors",
+   "ids": [
+    "carpettrapdoors"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet Trapdoors",
+   "slug": "carpet-trapdoors",
+   "ids": [
+    "carpettrapdoors"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpettrapdoors']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpetlogging",
+   "slug": "carpetlogging",
+   "ids": [
+    "carpetlogging"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpetlogging",
+   "slug": "carpetlogging",
+   "ids": [
+    "carpetlogging"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetlogging']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet-Mod without /player",
+   "slug": "carpet-without-player",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet Without /player",
+   "slug": "carpet-without-player",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "CarpetClient",
+   "slug": "carpetclient",
+   "ids": [
+    "carpetclient"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "CarpetClient",
+   "slug": "carpetclient",
+   "ids": [
+    "carpetclient"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetclient']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet PRY Addition",
+   "slug": "carpet-pry-addition",
+   "ids": [
+    "carpet-pry-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet PRY Addition",
+   "slug": "carpet-pry-addition",
+   "ids": [
+    "carpet-pry-addition"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet-pry-addition']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet (Aternos version)",
+   "slug": "carpet-aternos-version",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet (Aternos version)",
+   "slug": "carpet-aternos-version",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpet']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "carpet-lir-addition",
+   "slug": "carpet-lir-addition",
+   "ids": [
+    "carpetlir"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "carpet LIR addition",
+   "slug": "carpet-lir-addition",
+   "ids": [
+    "carpetlir"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['carpetlir']"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet JankAddons",
+   "slug": "jankaddons",
+   "ids": [
+    "jankaddons"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpet JankAddons",
+   "slug": "jankaddons",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/548809/downl\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Fairy Tale Elements (giant beanstalk, magic carpet, dig-stick, hit-stick..)",
+   "slug": "fairy-tale-elements",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1134400/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Fairy Tale Elements (beanstalk, magic carpet, dig-stick)",
+   "slug": "fairy-tale-elements",
+   "ids": [
+    "mcmift"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "CarpetEnchants",
+   "slug": "carpetenchants",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1155762/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "CarpetEnchants",
+   "slug": "carpetenchants",
+   "ids": [
+    "carpetenchants"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "merged",
+  "topic": "carpet",
+  "note": "auto",
+  "a": {
+   "src": "curseforge",
+   "title": "Pink Petal Carpet",
+   "slug": "pink-petal-carpet",
+   "ids": [
+    "pinkpetalcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Pink Petal Carpet",
+   "slug": "pink-petal-carpet",
+   "ids": [
+    "pinkpetalcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "same",
+  "why": "modid 交集 ['pinkpetalcarpet']"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "modrinth",
+   "title": "Carpet Sky Additions",
+   "slug": "carpet-sky-additions",
+   "ids": [
+    "carpetskyadditions"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Carpet Sky Additionals",
+   "slug": "carpet-sky-additionals",
+   "ids": [
+    "carpet-sky-additionals"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "different",
+  "why": "modid ['carpetskyadditions'] vs ['carpet-sky-additionals']"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Forged Carpet",
+   "slug": "forgedcarpet",
+   "ids": [
+    "forgedcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Forge Carpet",
+   "slug": "forge-carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "different",
+  "why": "modid ['forgedcarpet'] vs ['carpet']"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Forged Carpet",
+   "slug": "forgedcarpet",
+   "ids": [
+    "forgedcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Forge Carpet",
+   "slug": "forge-carpet",
+   "ids": [
+    "carpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "different",
+  "why": "modid ['forgedcarpet'] vs ['carpet']"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet Trapdoors",
+   "slug": "carpet-trapdoors",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/653360/downl\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "curseforge",
+   "title": "Carpeted Trapdoors",
+   "slug": "carpeted-trapdoors",
+   "ids": [
+    "carpettrapdoors"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Flying Carpets",
+   "slug": "flying-carpets",
+   "ids": [
+    "flyingcarpet"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "Flying Carpet",
+   "slug": "carpet-flying",
+   "ids": [
+    "carpet-flying"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "different",
+  "why": "modid ['flyingcarpet'] vs ['carpet-flying']"
+ },
+ {
+  "kind": "pending",
+  "topic": "carpet",
+  "note": "同名待确认",
+  "a": {
+   "src": "curseforge",
+   "title": "Carpet GUI",
+   "slug": "carpet-gui",
+   "ids": [],
+   "err": "download:SourceError('所有下载源都失败：[{\"src\": \"cf-api\", \"status\": \"no-url\"}, {\"src\": \"cf-api-post\", \"status\": \"temp-url:HTTP 404 for https://api.curseforge.com/v1/mods/1740610/down\"}]')",
+   "via": null,
+   "attempts": null
+  },
+  "b": {
+   "src": "modrinth",
+   "title": "CarpetGUI",
+   "slug": "carpetgui",
+   "ids": [
+    "carpetgui"
+   ],
+   "err": null,
+   "via": null,
+   "attempts": null
+  },
+  "verdict": "unknown",
+  "why": "一侧没有 modid"
+ }
+]

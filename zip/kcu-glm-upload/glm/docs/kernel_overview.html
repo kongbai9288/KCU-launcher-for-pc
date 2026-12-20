@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCU Launcher — 内核层架构总览</title>
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #1c2330;
+    --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --accent: #58a6ff; --green: #3fb950; --yellow: #d29922;
+    --red: #f85149; --purple: #bc8cff; --orange: #db6d28; --cyan: #39c5cf;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, "Segoe UI", "Noto Sans SC", sans-serif; line-height: 1.6; }
+  .header { background: linear-gradient(135deg, #1a2332 0%, #0d1117 100%); border-bottom: 1px solid var(--border); padding: 40px 0 30px; text-align: center; }
+  .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; background: linear-gradient(90deg, var(--red), var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { color: var(--muted); font-size: 14px; }
+  .header .badge { display: inline-block; background: var(--surface2); border: 1px solid var(--border); border-radius: 20px; padding: 3px 14px; font-size: 12px; color: var(--muted); margin: 0 4px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; transition: transform 0.2s; }
+  .stat-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .stat-card .num { font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .stat-card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-card.red .num { color: var(--red); }
+  .stat-card.blue .num { color: var(--accent); }
+  .stat-card.purple .num { color: var(--purple); }
+  .stat-card.cyan .num { color: var(--cyan); }
+  .stat-card.orange .num { color: var(--orange); }
+  .stat-card.green .num { color: var(--green); }
+  .section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .section h2 { font-size: 18px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section h2 .icon { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .arch-diagram { background: var(--surface2); border-radius: 8px; padding: 20px; text-align: center; font-family: "SF Mono", "Consolas", monospace; font-size: 13px; line-height: 1.8; overflow-x: auto; white-space: pre; color: var(--muted); }
+  .flow-container { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin: 10px 0; }
+  .flow-step { flex: 1; min-width: 120px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 8px; text-align: center; }
+  .flow-step .step-icon { font-size: 20px; margin-bottom: 4px; }
+  .flow-step .step-name { font-size: 12px; font-weight: 600; }
+  .flow-step .step-desc { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .flow-arrow { display: flex; align-items: center; color: var(--muted); font-size: 18px; padding: 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; padding: 8px 10px; background: var(--surface2); color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: var(--surface2); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+  .tag.fatal { background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .tag.get { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag.post { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .tag.delete { background: rgba(248,81,73,0.15); color: var(--red); }
+  .tag.security { background: rgba(248,81,73,0.15); color: var(--red); }
+  pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 12px; overflow-x: auto; font-family: "SF Mono", "Consolas", monospace; line-height: 1.5; }
+  code { color: var(--cyan); }
+  .code-comment { color: var(--muted); }
+  .code-key { color: var(--purple); }
+  .code-str { color: var(--green); }
+  .code-redact { color: var(--red); font-weight: bold; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .scrub-demo { background: var(--surface2); border-radius: 8px; padding: 16px; margin: 10px 0; font-family: "SF Mono", "Consolas", monospace; font-size: 12px; }
+  .scrub-demo .before { color: var(--red); margin-bottom: 8px; }
+  .scrub-demo .after { color: var(--green); }
+  .scrub-demo .label { color: var(--muted); font-size: 10px; margin-bottom: 4px; }
+  .footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } .flow-arrow { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>KCU Launcher — 内核层架构总览</h1>
+  <div class="subtitle">Kernel Guard Layer | Crash→ExitCode + Credential Protection</div>
+  <div style="margin-top: 10px;">
+    <span class="badge">38 条退出码</span>
+    <span class="badge">5 个擦除模式</span>
+    <span class="badge">安全金库</span>
+    <span class="badge">19 个 API</span>
+    <span class="badge">署名: GLM</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card red"><div class="num">38</div><div class="label">退出码定义</div></div>
+    <div class="stat-card orange"><div class="num">7</div><div class="label">安全相关退出码</div></div>
+    <div class="stat-card purple"><div class="num">5</div><div class="label">凭证擦除模式</div></div>
+    <div class="stat-card cyan"><div class="num">64</div><div class="label">金库最大条目</div></div>
+    <div class="stat-card blue"><div class="num">19</div><div class="label">API 端点</div></div>
+    <div class="stat-card green"><div class="num">5</div><div class="label">Rust 模块</div></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--red)"></span>架构定位</h2>
+    <div class="arch-diagram"><span style="color:var(--red);font-weight:bold">┌─────────────────────────────────────────────────┐
+│     应用层 (API Server / Edge / Permissions)      │
+├─────────────────────────────────────────────────┤
+│     内核层 (Kernel Guard Layer)                   │
+│  Guard → PanicHandler → Scrubber → Vault          │
+│  ┌──────────┐  ┌──────────┐  ┌────────┐  ┌───┐  │
+│  │ Guard    │→ │ Panic    │→ │ Scrub  │→ │ V │  │
+│  │ (包裹)   │  │ Handler  │  │ (擦除) │  │ a │  │
+│  │          │  │ (推断)   │  │        │  │ u │  │
+│  └──────────┘  └──────────┘  └────────┘  │ l │  │
+│                                          │ t │  │
+│  ┌──────────────────────────────────┐   └───┘  │
+│  │  ExitCode (38条, 12分类)         │          │
+│  └──────────────────────────────────┘          │
+├─────────────────────────────────────────────────┤
+│     Rust Runtime (std / panic / alloc)           │
+└─────────────────────────────────────────────────┘</span></div>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--orange)"></span>崩溃转退出码流程</h2>
+    <div class="flow-container">
+      <div class="flow-step"><div class="step-icon">💥</div><div class="step-name">Panic 发生</div><div class="step-desc">unwrap/越界/OOM</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-icon">🛡️</div><div class="step-name">Guard 捕获</div><div class="step-desc">catch_unwind</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-icon">🔍</div><div class="step-name">Scrubber 擦除</div><div class="step-desc">Bearer/UUID/Base64</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-icon">🏷️</div><div class="step-name">推断退出码</div><div class="step-desc">从原始消息推断</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-icon">🔐</div><div class="step-name">零化凭证</div><div class="step-desc">Vault.clear()</div></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><div class="step-icon">🚪</div><div class="step-name">安全退出</div><div class="step-desc">exit(code)</div></div>
+    </div>
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);">
+      <strong>关键设计：</strong>退出码从<strong style="color:var(--accent)">原始消息</strong>推断（仅内存中），擦除后的安全消息用于日志输出 — 因为擦除后关键词已被 [REDACTED] 替换，无法再检测。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--red)"></span>退出码分类（38 条 / 12 类）</h2>
+    <table>
+      <thead><tr><th>分类</th><th>码范围</th><th>条数</th><th>安全</th><th>关键退出码</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--green)">success</strong></td><td>0</td><td>1</td><td></td><td>0 OK — 正常退出</td></tr>
+        <tr><td>generic</td><td>1-2</td><td>2</td><td></td><td>1 GENERIC_ERROR, 2 INVALID_USAGE</td></tr>
+        <tr><td>config</td><td>3-5</td><td>3</td><td></td><td>3 CONFIG_MISSING, 4 CONFIG_INVALID</td></tr>
+        <tr><td><strong style="color:var(--accent)">core</strong></td><td>10-13</td><td>4</td><td></td><td>10 ENVELOPE_ERROR, 12 CORE_PANIC</td></tr>
+        <tr><td>api</td><td>20-23</td><td>4</td><td><span class="tag security">1</span></td><td>20 BIND_FAILED, 23 AUTH_FAILURE</td></tr>
+        <tr><td>plugin</td><td>30-32</td><td>3</td><td></td><td>30 LOAD_FAILED, 31 RUNTIME_PANIC</td></tr>
+        <tr><td>edge</td><td>40-42</td><td>3</td><td></td><td>40 GATEWAY_ERROR, 41 SYNC_ERROR</td></tr>
+        <tr><td><strong style="color:var(--red)">permission</strong></td><td>50-52</td><td>3</td><td><span class="tag security">3</span></td><td>50 SYSTEM_ERROR, 51 VIOLATION</td></tr>
+        <tr><td><strong style="color:var(--red)">credential</strong></td><td>60-63</td><td>4</td><td><span class="tag security">4</span></td><td>60 VAULT_COMPROMISED, 61 LEAK_DETECTED</td></tr>
+        <tr><td><strong style="color:var(--orange)">memory</strong></td><td>70-72</td><td>3</td><td></td><td>70 OOM, 71 STACK_OVERFLOW, 72 CORRUPTION</td></tr>
+        <tr><td>io</td><td>80-82</td><td>3</td><td></td><td>80 FS_ERROR, 81 NETWORK_ERROR</td></tr>
+        <tr><td>signal</td><td>90-92</td><td>3</td><td></td><td>90 SIGTERM, 91 SIGINT</td></tr>
+        <tr><td>unknown</td><td>99-100</td><td>2</td><td></td><td>99 UNCLASSIFIED, 100 CATCH_ALL</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--purple)"></span>凭证防泄露 — 五种擦除模式</h2>
+    <div class="two-col">
+      <div>
+        <table>
+          <thead><tr><th>模式</th><th>检测目标</th><th>示例</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag fatal">bearer</span></td><td>Bearer token</td><td><code>Bearer abc123</code></td></tr>
+            <tr><td><span class="tag fatal">uuid</span></td><td>UUID 格式 token</td><td><code>6ba7b812-9dad-...</code></td></tr>
+            <tr><td><span class="tag fatal">base64</span></td><td>≥32 字符 Base64</td><td><code>AaBbCcDd...×40</code></td></tr>
+            <tr><td><span class="tag fatal">env</span></td><td>KEY=value 形式</td><td><code>token=secret</code></td></tr>
+            <tr><td><span class="tag fatal">path</span></td><td>含敏感词的路径</td><td><code>/home/user/token_file</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="scrub-demo">
+          <div class="label">擦除前（含敏感数据）:</div>
+          <div class="before">Error: Bearer abc-123-def leaked, token=secret_value at /home/user/.token</div>
+        </div>
+        <div class="scrub-demo">
+          <div class="label">擦除后（安全消息）:</div>
+          <div class="after">Error: <span class="code-redact">[REDACTED]</span> leaked, token=<span class="code-redact">[REDACTED]</span> at <span class="code-redact">[REDACTED]</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px;">
+          擦除数: 3 | 检测类型: bearer_token, env_var, path | 替代文本: [REDACTED]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--cyan)"></span>安全凭证金库</h2>
+    <table>
+      <thead><tr><th>特性</th><th>实现</th><th>对齐</th></tr></thead>
+      <tbody>
+        <tr><td>零化内存</td><td>Drop 时 <code>fill(0)</code> 覆写凭证字节</td><td>Rust Drop trait</td></tr>
+        <tr><td>常量时间比较</td><td><code>constant_time_eq</code> — 防时序攻击</td><td>对齐 TokenStore::authenticate</td></tr>
+        <tr><td>不暴露值</td><td><code>list()</code> 仅返回元数据，不含 value</td><td>对齐 TokenInfo（不含 token 值）</td></tr>
+        <tr><td>过期自动零化</td><td>verify 时检测过期 → 零化并移除</td><td>对齐 TokenEntry::expires_at</td></tr>
+        <tr><td>安全退出</td><td><code>secure_shutdown()</code> — 清空所有条目</td><td>程序退出前调用</td></tr>
+        <tr><td>金库锁定</td><td><code>lock()</code> — 禁止写入但允许验证</td><td>对齐 consent.rs 锁定状态</td></tr>
+        <tr><td>条目上限</td><td>MAX_VAULT_ENTRIES = 64</td><td>防止无界增长</td></tr>
+        <tr><td>凭证类型</td><td>7 种：OwnerToken/PluginToken/ConfirmToken/ApiKey/Password/SessionId/Custom</td><td>对齐 AuthContext::ActorTier</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--accent)"></span>API 端点（19 个）</h2>
+    <table>
+      <thead><tr><th>方法</th><th>路径</th><th>功能</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/exit-codes</td><td>退出码列表（38 条）</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/exit-codes/{code}</td><td>单个退出码详情</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/exit-codes/infer</td><td>从 panic 消息推断退出码</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/scrub</td><td>擦除消息中的敏感数据</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/scrub/check</td><td>检查是否含敏感数据</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/vault/store</td><td>存入凭证（返回 ID，不返回值）</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/vault/verify</td><td>验证凭证（常量时间比较）</td></tr>
+        <tr><td><span class="tag delete">DEL</span></td><td>/api/v1/kernel/vault/{id}</td><td>零化并移除凭证</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/vault</td><td>金库条目列表（不含值）</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/vault/secure-shutdown</td><td>零化所有凭证</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/vault/lock</td><td>锁定金库</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/vault/unlock</td><td>解锁金库</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/panic/handle</td><td>处理 panic（擦除+推断）</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/panic/history</td><td>panic 历史</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/panic/stats</td><td>panic 统计</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/guard/protect</td><td>守卫包裹执行（模拟场景）</td></tr>
+        <tr><td><span class="tag get">GET</span> / <span class="tag post">POST</span></td><td>/api/v1/kernel/guard/config</td><td>守卫配置</td></tr>
+        <tr><td><span class="tag get">GET</span></td><td>/api/v1/kernel/guard/health</td><td>内核健康状态</td></tr>
+        <tr><td><span class="tag post">POST</span></td><td>/api/v1/kernel/guard/secure-shutdown</td><td>安全退出（零化+清除）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--green)"></span>Rust 文件结构与集成</h2>
+    <pre>src/kernel/
+├── <span class="code-key">mod.rs</span>             <span class="code-comment">// 模块入口, 常量, KERNEL_SCHEMA</span>
+├── <span class="code-key">exit_code.rs</span>       <span class="code-comment">// 38 条退出码 + 12 分类 + from_panic_message()</span>
+├── <span class="code-key">scrubber.rs</span>        <span class="code-comment">// 5 种擦除模式 + ScrubConfig + ScrubResult</span>
+├── <span class="code-key">vault.rs</span>           <span class="code-comment">// 安全金库 + Drop 零化 + 常量时间比较</span>
+├── <span class="code-key">panic_handler.rs</span>   <span class="code-comment">// PanicInfo + handle() + install_global_hook()</span>
+└── <span class="code-key">guard.rs</span>           <span class="code-comment">// KernelGuard + protect() + secure_shutdown()</span>
+
+<span class="code-comment">// 集成方式: lib.rs 添加</span>
+<span class="code-key">pub mod</span> kernel;
+
+<span class="code-comment">// 使用: main.rs 中</span>
+<span class="code-key">fn</span> main() {
+    <span class="code-key">let</span> guard = KernelGuard::new(GuardConfig::production());
+    guard.install_hooks();  <span class="code-comment">// 替换 panic hook</span>
+
+    <span class="code-key">let</span> result = guard.protect(|| {
+        run_app()  <span class="code-comment">// 如果 panic，守卫捕获</span>
+    });
+
+    <span class="code-key">if</span> !result.success {
+        eprintln!(<span class="code-str">"exit: {} ({})"</span>, result.exit_code, result.exit_code_def.name);
+    }
+
+    std::process::exit(result.exit_code);
+}</pre>
+  </div>
+
+  <div class="section">
+    <h2><span class="icon" style="background:var(--orange)"></span>与现有架构对齐</h2>
+    <table>
+      <thead><tr><th>内核层组件</th><th>对齐的现有模块</th><th>验证内容</th></tr></thead>
+      <tbody>
+        <tr><td>ExitCode 推断</td><td>core::envelope, dispatcher, plugins</td><td>从 panic 消息推断分类退出码</td></tr>
+        <tr><td>Scrubber 擦除</td><td>core::consent (隐私), Transport::local_only</td><td>凭证值不出现在日志/响应/panic</td></tr>
+        <tr><td>CredentialVault</td><td>api_server::auth::TokenStore</td><td>凭证安全存储 + 零化 + 常量时间比较</td></tr>
+        <tr><td>PanicHandler</td><td>core::diagnostics (diag_line)</td><td>panic 记录为结构化信息</td></tr>
+        <tr><td>KernelGuard</td><td>dispatcher 重启策略</td><td>可恢复崩溃重启，不可恢复安全退出</td></tr>
+        <tr><td>secure_shutdown</td><td>core::first_run (Token 生成)</td><td>退出前零化所有凭证内存</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">
+  KCU Launcher — 内核层 (Kernel Guard Layer) | 署名: GLM | 许可: GPL-3.0<br>
+  38 条退出码 · 5 种擦除模式 · 安全金库 · 19 个 API · 5 个 Rust 模块
+</div>
+
+</body>
+</html>

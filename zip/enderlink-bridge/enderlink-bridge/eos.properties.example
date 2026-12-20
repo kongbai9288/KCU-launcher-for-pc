@@ -1,0 +1,13 @@
+# Epic Online Services 凭据
+# 从 https://dev.epicgames.com/portal 获取；必须使用 Live 沙盒与 Live 部署，
+# 客户端必须关联 Peer2Peer 策略（开放 Connect 匿名设备登录 + Lobbies + P2P）。
+# 当前工程里的 eos.properties 已填好五项真实凭据（5/5），这份是空白模板；
+# 导入方式：--import-credentials <后台导出.txt>（支持页面表格与 SDK SampleConstants.h）。
+# 真实 EOS 已接入：设置 EOS_SDK_DIR 后 cargo build --release --features eos 启用；
+# --eos-selftest 可验证凭据、沙盒与 Peer2Peer 策略。
+# 注意：含 client_secret 时请勿提交到公开仓库或打进公开分发包（本文件已被 .gitignore 忽略）。
+product_id=
+sandbox_id=
+deployment_id=
+client_id=
+client_secret=

@@ -1,0 +1,12 @@
+.github/workflows/ci.yml
+docs/api/api-reference.md
+docs/decisions/106-api-completion.md
+scripts/api_docs_guard.py
+scripts/api_reference.py
+src/plugins/api_catalog.rs
+src/plugins/api_docs.rs
+src/plugins/api_invoke.rs
+src/plugins/cli.rs
+src/plugins/inner_route.rs
+src/plugins/mod.rs
+tests/secure_api_surface.rs

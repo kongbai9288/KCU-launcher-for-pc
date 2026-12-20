@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KCU Launcher — 内核缓存层架构总览 | 署名: GLM</title>
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #131826;
+  --border: #1e2a42;
+  --accent: #00d9a3;
+  --accent2: #6c5ce7;
+  --warn: #fdcb6e;
+  --danger: #e74c3c;
+  --text: #e2e8f0;
+  --dim: #8b9bb4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.7; padding:20px; }
+h1 { font-size:1.8em; color:var(--accent); margin-bottom:5px; }
+h2 { font-size:1.3em; color:var(--accent); margin:25px 0 12px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+h3 { font-size:1.1em; color:var(--accent2); margin:18px 0 8px; }
+p { margin-bottom:10px; color:var(--dim); }
+strong { color:var(--text); }
+code { background:#0d1117; padding:2px 6px; border-radius:4px; font-size:0.9em; color:var(--accent); }
+.container { max-width:1200px; margin:0 auto; }
+.header { text-align:center; padding:20px 0; border-bottom:2px solid var(--border); margin-bottom:20px; }
+.header .signature { color:var(--accent2); font-size:0.9em; }
+.grid { display:grid; gap:16px; }
+.grid-2 { grid-template-columns:1fr 1fr; }
+.grid-3 { grid-template-columns:1fr 1fr 1fr; }
+.grid-4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+.card:hover { border-color:var(--accent); }
+.stat { text-align:center; }
+.stat .num { font-size:2.2em; font-weight:bold; color:var(--accent); }
+.stat .label { font-size:0.85em; color:var(--dim); }
+.stat.warn .num { color:var(--warn); }
+.stat.danger .num { color:var(--danger); }
+table { width:100%; border-collapse:collapse; margin:10px 0; }
+th { background:#1a2035; padding:10px; text-align:left; font-size:0.85em; color:var(--accent); border-bottom:2px solid var(--border); }
+td { padding:8px 10px; border-bottom:1px solid var(--border); font-size:0.85em; }
+tr:hover td { background:#161c2e; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:0.75em; font-weight:bold; }
+.tag-green { background:rgba(0,217,163,0.15); color:var(--accent); }
+.tag-yellow { background:rgba(253,203,110,0.15); color:var(--warn); }
+.tag-red { background:rgba(231,76,60,0.15); color:var(--danger); }
+.tag-purple { background:rgba(108,92,231,0.15); color:var(--accent2); }
+pre { background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-size:0.82em; line-height:1.5; }
+.flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:12px 0; }
+.flow-box { background:#1a2035; border:1px solid var(--border); border-radius:8px; padding:8px 14px; font-size:0.85em; }
+.flow-arrow { color:var(--accent); font-size:1.2em; }
+.section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px; }
+ul { padding-left:20px; margin:8px 0; }
+li { margin-bottom:4px; color:var(--dim); }
+li strong { color:var(--text); }
+.mode-normal { color:var(--accent); }
+.mode-degraded { color:var(--warn); }
+.mode-lockdown { color:var(--danger); }
+.test-pass { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<h1>内核缓存层架构总览</h1>
+<p>Kernel Cache Layer — 防过长 + 自动销毁 + 威胁降速</p>
+<p class="signature">署名: GLM | 版本: 6.0.0 | 30 个 API 端点</p>
+</div>
+
+<!-- 统计卡片 -->
+<div class="grid grid-4">
+<div class="card stat"><div class="num">3</div><div class="label">新增子模块</div></div>
+<div class="card stat"><div class="num">30</div><div class="label">API 端点</div></div>
+<div class="card stat"><div class="num">38</div><div class="label">Rust 单元测试</div></div>
+<div class="card stat"><div class="num">4</div><div class="label">覆写遍数</div></div>
+</div>
+
+<!-- 架构定位 -->
+<h2>架构定位</h2>
+<div class="section">
+<pre>
+┌──────────────────────────────────────────────────────┐
+│     应用层 (API Server / Edge / Permissions / Diag)   │
+├──────────────────────────────────────────────────────┤
+│     内核层 (Kernel Guard Layer)                       │
+│                                                      │
+│  ┌─────────┐  ┌────────────┐  ┌──────────┐          │
+│  │ Guard   │  │ PanicHand  │  │ Scrubber │          │
+│  └─────────┘  └────────────┘  └──────────┘          │
+│  ┌─────────┐  ┌────────────┐  ┌──────────┐          │
+│  │ Vault   │  │ <strong style="color:var(--accent)">Cache</strong>     │  │ <strong style="color:var(--accent)">AutoDest</strong> │          │
+│  └─────────┘  └────────────┘  └──────────┘          │
+│  ┌─────────────────────────────┐                    │
+│  │ <strong style="color:var(--accent)">Throttle (威胁降速控制器)</strong>   │                    │
+│  └─────────────────────────────┘                    │
+├──────────────────────────────────────────────────────┤
+│     Rust Runtime (std / panic / alloc)               │
+└──────────────────────────────────────────────────────┘
+</pre>
+</div>
+
+<!-- 内核缓存 -->
+<h2>1. 内核缓存 (KernelCache)</h2>
+<div class="section">
+<h3>防过长 + TTL + LRU + 零化淘汰</h3>
+<div class="grid grid-2">
+<div>
+<p><strong>五层防护：</strong></p>
+<ul>
+<li><strong>防过长</strong> — 单条目 &gt; 256KB 直接拒绝（<code>EntryTooLarge</code>）</li>
+<li><strong>Key 长度</strong> — Key &gt; 128 字符拒绝（<code>KeyTooLong</code>）</li>
+<li><strong>凭证检测</strong> — Key/Value 含 token/secret/password 等关键词拒绝（<code>CredentialRejected</code>）</li>
+<li><strong>TTL 过期</strong> — 到期后零化内存并移除</li>
+<li><strong>LRU 淘汰</strong> — 容量满时按优先级 + 最久未访问淘汰</li>
+</ul>
+</div>
+<div>
+<p><strong>五级缓存分类（淘汰优先级）：</strong></p>
+<table>
+<tr><th>Tier</th><th>优先级</th><th>说明</th></tr>
+<tr><td>system</td><td>0（最后淘汰）</td><td>系统级缓存</td></tr>
+<tr><td>api_response</td><td>1</td><td>API 响应缓存</td></tr>
+<tr><td>plugin_data</td><td>2</td><td>插件数据缓存</td></tr>
+<tr><td>edge_proxy</td><td>3</td><td>边缘代理缓存</td></tr>
+<tr><td>mcp_call</td><td>4（最先淘汰）</td><td>MCP 调用缓存</td></tr>
+</table>
+</div>
+</div>
+<p><strong>三种配置模式：</strong></p>
+<div class="grid grid-3">
+<div class="card"><h3 style="color:var(--accent)">Production</h3><ul><li>容量: 512</li><li>TTL: 300s</li><li>最大条目: 256KB</li></ul></div>
+<div class="card"><h3 style="color:var(--warn)">Compact</h3><ul><li>容量: 128</li><li>TTL: 60s</li><li>最大条目: 64KB</li></ul></div>
+<div class="card"><h3 style="color:var(--danger)">Lockdown</h3><ul><li>容量: 32</li><li>TTL: 15s</li><li>最大条目: 16KB</li></ul></div>
+</div>
+</div>
+
+<!-- 自动销毁 -->
+<h2>2. 自动销毁程序 (AutoDestructor)</h2>
+<div class="section">
+<h3>倒计时销毁 + 安全事件触发 + 多遍覆写</h3>
+<div class="grid grid-2">
+<div>
+<p><strong>七种触发条件：</strong></p>
+<table>
+<tr><th>触发</th><th>级别</th><th>安全</th></tr>
+<tr><td>TTL 过期</td><td><span class="tag tag-green">Light</span></td><td>否</td></tr>
+<tr><td>定时清理</td><td><span class="tag tag-green">Light</span></td><td>否</td></tr>
+<tr><td>手动触发</td><td><span class="tag tag-yellow">Medium</span></td><td>否</td></tr>
+<tr><td>凭证泄露</td><td><span class="tag tag-red">Heavy</span></td><td><strong>是</strong></td></tr>
+<tr><td>权限违规</td><td><span class="tag tag-red">Heavy</span></td><td><strong>是</strong></td></tr>
+<tr><td>外部威胁</td><td><span class="tag tag-red">Heavy</span></td><td><strong>是</strong></td></tr>
+<tr><td>紧急信号</td><td><span class="tag tag-red">Total</span></td><td><strong>是</strong></td></tr>
+</table>
+</div>
+<div>
+<p><strong>四级销毁级别：</strong></p>
+<table>
+<tr><th>级别</th><th>动作</th></tr>
+<tr><td><span class="tag tag-green">Light</span></td><td>仅清理过期条目</td></tr>
+<tr><td><span class="tag tag-yellow">Medium</span></td><td>清理过期 + 非系统级</td></tr>
+<tr><td><span class="tag tag-red">Heavy</span></td><td>销毁所有缓存</td></tr>
+<tr><td><span class="tag tag-red">Total</span></td><td>销毁全部 + <strong>锁定缓存</strong></td></tr>
+</table>
+<p><strong>多遍覆写（对齐 DoD 5220.22-M）：</strong></p>
+<table>
+<tr><th>遍次</th><th>模式</th><th>字节</th></tr>
+<tr><td>Pass 1</td><td>全零覆写</td><td>0x00</td></tr>
+<tr><td>Pass 2</td><td>全 FF 覆写</td><td>0xFF</td></tr>
+<tr><td>Pass 3</td><td>伪随机</td><td>0xA5</td></tr>
+<tr><td>Pass 4</td><td>最终零化</td><td>0x00</td></tr>
+</table>
+</div>
+</div>
+<p><strong>倒计时机制：</strong> 默认 60 秒倒计时，到期自动触发 Light 级清理。安全事件触发后立即执行更高级别销毁。</p>
+</div>
+
+<!-- 威胁降速 -->
+<h2>3. 威胁降速控制器 (ThrottleController)</h2>
+<div class="section">
+<h3>外部威胁时保护内核并降低第三方/MCP速度</h3>
+<div class="grid grid-2">
+<div>
+<p><strong>三级保护模式：</strong></p>
+<table>
+<tr><th>模式</th><th>内核</th><th>第三方</th><th>MCP</th><th>外部</th></tr>
+<tr><td class="mode-normal">Normal</td><td>无限制</td><td>无延迟</td><td>无延迟</td><td>无延迟</td></tr>
+<tr><td class="mode-degraded">Degraded</td><td>正常</td><td><strong style="color:var(--warn)">200ms</strong></td><td><strong style="color:var(--warn)">500ms</strong></td><td><strong style="color:var(--warn)">300ms</strong></td></tr>
+<tr><td class="mode-lockdown">Lockdown</td><td>仅 Owner</td><td><strong style="color:var(--danger)">拒绝</strong></td><td><strong style="color:var(--danger)">拒绝</strong></td><td><strong style="color:var(--danger)">拒绝</strong></td></tr>
+</table>
+<p style="margin-top:10px"><strong>关键设计：</strong> MCP 降速 &gt; 第三方降速 &gt; 外部降速 &gt;&gt; 内部无延迟</p>
+</div>
+<div>
+<p><strong>五种威胁检测信号：</strong></p>
+<ul>
+<li><strong>请求洪流</strong> — 窗口内请求超过阈值（默认 50/10s）</li>
+<li><strong>认证失败洪流</strong> — 连续认证失败（默认 5 次）</li>
+<li><strong>权限拒绝洪流</strong> — 连续权限被拒（默认 10 次）</li>
+<li><strong>外部安全事件</strong> — 凭证泄露/权限违规/外部威胁</li>
+<li><strong>手动触发</strong> — 运维人员手动降级</li>
+</ul>
+<p><strong>断路器模式：</strong></p>
+<div class="flow">
+<span class="flow-box">Closed（正常）</span>
+<span class="flow-arrow">→</span>
+<span class="flow-box" style="color:var(--warn)">Open（熔断）</span>
+<span class="flow-arrow">→</span>
+<span class="flow-box" style="color:var(--accent2)">Half-Open（试探）</span>
+<span class="flow-arrow">→</span>
+<span class="flow-box">Closed</span>
+</div>
+</div>
+</div>
+<p><strong>自动恢复：</strong> Degraded 模式 60 秒无新威胁后自动恢复 Normal。Lockdown 不自动恢复（需手动解除）。</p>
+</div>
+
+<!-- 攻击模拟 -->
+<h2>攻击场景模拟结果</h2>
+<div class="section">
+<pre>
+步骤 1: 60 个洪流请求 → <span class="mode-degraded">Degraded</span> + Medium 威胁
+步骤 2: 6 次认证失败  → <span class="mode-degraded">Degraded</span> + High 威胁
+步骤 3: 12 次权限拒绝 → <span class="mode-degraded">Degraded</span> + High 威胁
+步骤 4: 凭证泄露事件  → <span class="mode-lockdown">Lockdown</span> + Critical 威胁
+步骤 5: 自动销毁触发  → Heavy 级别，销毁 2 条缓存，4 遍覆写
+步骤 6: Lockdown 验证  → 第三方调用被拒绝（lockdown_mode_active）
+步骤 7: 内部调用验证  → Owner 调用仍允许（internal 不受影响）
+步骤 8: 手动恢复      → 恢复到 Normal，解除紧急状态
+</pre>
+<div class="grid grid-3">
+<div class="card stat"><div class="num">65</div><div class="label">总评估请求</div></div>
+<div class="card stat danger"><div class="num">11</div><div class="label">拒绝请求</div></div>
+<div class="card stat warn"><div class="num">2</div><div class="label">延迟请求</div></div>
+</div>
+</div>
+
+<!-- API 端点 -->
+<h2>API 端点目录（30 个）</h2>
+<div class="section">
+<h3>内核缓存 (11 个)</h3>
+<table>
+<tr><th>方法</th><th>路径</th><th>功能</th></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/cache/health</td><td>缓存健康状态</td></tr>
+<tr><td><span class="tag tag-purple">PUT</span></td><td>/kernel/cache/{key}</td><td>存入缓存（防过长+凭证检测）</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/cache/{key}</td><td>读取缓存</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/cache/{key}/meta</td><td>查看元数据（不含值）</td></tr>
+<tr><td><span class="tag tag-red">DEL</span></td><td>/kernel/cache/{key}</td><td>删除条目（零化后移除）</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/cache/stats</td><td>缓存统计</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/cache/stats/by-tier</td><td>按分类统计</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/cache/cleanup</td><td>清理过期条目</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/cache/clear</td><td>清空全部（零化）</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/cache/lock</td><td>锁定缓存</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/cache/unlock</td><td>解锁缓存</td></tr>
+</table>
+
+<h3>自动销毁 (8 个)</h3>
+<table>
+<tr><th>方法</th><th>路径</th><th>功能</th></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/destruct/health</td><td>销毁程序健康</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/destruct/trigger/{trigger}</td><td>触发销毁（7种触发）</td></tr>
+<tr><td><span class="tag tag-red">POST</span></td><td>/kernel/destruct/emergency</td><td>紧急销毁（Total+锁定）</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/destruct/disarm</td><td>解除紧急状态</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/destruct/tick</td><td>推进倒计时</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/destruct/reset-countdown</td><td>重置倒计时</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/destruct/history</td><td>销毁历史</td></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/destruct/wipe-patterns</td><td>覆写模式详情</td></tr>
+</table>
+
+<h3>威胁降速 (10 个)</h3>
+<table>
+<tr><th>方法</th><th>路径</th><th>功能</th></tr>
+<tr><td><span class="tag tag-green">GET</span></td><td>/kernel/throttle/health</td><td>降速器健康</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/evaluate</td><td>评估调用（返回决策）</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/success/{id}</td><td>记录成功</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/failure/{id}</td><td>记录失败</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/auth-failure/{id}</td><td>记录认证失败</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/perm-denial/{id}</td><td>记录权限拒绝</td></tr>
+<tr><td><span class="tag tag-red">POST</span></td><td>/kernel/throttle/security-event/{type}</td><td>安全事件触发</td></tr>
+<tr><td><span class="tag tag-yellow">POST</span></td><td>/kernel/throttle/mode/{mode}</td><td>手动设置保护模式</td></tr>
+<tr><td><span class="tag tag-green">POST</span></td><td>/kernel/throttle/recover</td><td>恢复到 Normal</td></tr>
+<tr><td><span class="tag tag-green">POST</span></td><td>/kernel/throttle/check-recovery</td><td>自动恢复检查</td></tr>
+</table>
+
+<h3>综合 (1 个)</h3>
+<table>
+<tr><th>方法</th><th>路径</th><th>功能</th></tr>
+<tr><td><span class="tag tag-red">POST</span></td><td>/kernel/simulate/attack</td><td>模拟完整攻击场景</td></tr>
+</table>
+</div>
+
+<!-- 文件结构 -->
+<h2>Rust 文件结构</h2>
+<div class="section">
+<table>
+<tr><th>文件</th><th>行数</th><th>说明</th></tr>
+<tr><td><code>src/kernel/mod.rs</code></td><td>~80</td><td>模块入口、常量（含新增缓存/降速常量）</td></tr>
+<tr><td><code>src/kernel/cache.rs</code></td><td>~520</td><td><strong>内核缓存</strong>：防过长+TTL+LRU+零化+凭证拒绝</td></tr>
+<tr><td><code>src/kernel/auto_destruct.rs</code></td><td>~380</td><td><strong>自动销毁</strong>：倒计时+7种触发+4遍覆写</td></tr>
+<tr><td><code>src/kernel/throttle.rs</code></td><td>~560</td><td><strong>威胁降速</strong>：三级模式+断路器+洪流检测</td></tr>
+<tr><td><code>demos/server_kernel_cache.py</code></td><td>~1043</td><td>Python FastAPI 演示服务（30 端点）</td></tr>
+</table>
+<p><strong>Rust 单元测试：</strong> cache 13 + auto_destruct 10 + throttle 15 = <strong>38 个</strong></p>
+</div>
+
+<!-- 与现有架构对齐 -->
+<h2>与现有架构对齐</h2>
+<div class="section">
+<table>
+<tr><th>新模块</th><th>对齐的现有模块</th><th>对齐点</th></tr>
+<tr><td>Cache 防过长</td><td>Scrubber 截断</td><td>MAX_PANIC_MSG_LEN → MAX_ENTRY_BYTES</td></tr>
+<tr><td>Cache 凭证拒绝</td><td>Scrubber::contains_sensitive</td><td>相同的关键词列表</td></tr>
+<tr><td>Cache Drop 零化</td><td>Vault Drop 零化</td><td>ZEROIZE_FILL 常量</td></tr>
+<tr><td>AutoDestruct 安全触发</td><td>PanicHandler::handle</td><td>凭证泄露 → 退出码 61</td></tr>
+<tr><td>AutoDestruct 多遍覆写</td><td>Vault::secure_shutdown</td><td>零化扩展为多遍</td></tr>
+<tr><td>Throttle Lockdown</td><td>api_catalog Core 层</td><td>Core 不经边缘网关 → Lockdown 拒绝非内部</td></tr>
+<tr><td>Throttle 断路器</td><td>EdgeGateway 速率限制</td><td>RateWindow → CircuitBreaker</td></tr>
+<tr><td>Throttle 洪流检测</td><td>EdgeGateway::check_rate</td><td>滑动窗口 → 升级模式</td></tr>
+<tr><td>Throttle 降速分级</td><td>api_catalog 三层安全</td><td>Outer/Inner/Core → Normal/Degraded/Lockdown</td></tr>
+</table>
+</div>
+
+<!-- 测试结果 -->
+<h2>测试验证结果</h2>
+<div class="section">
+<table>
+<tr><th>测试项</th><th>结果</th><th>说明</th></tr>
+<tr><td>缓存存取</td><td class="test-pass">✓ 通过</td><td>PUT/GET 正常工作</td></tr>
+<tr><td>防过长拒绝 (300KB)</td><td class="test-pass">✓ 通过</td><td>返回 entry_too_large</td></tr>
+<tr><td>正常大小允许 (100KB)</td><td class="test-pass">✓ 通过</td><td>在 256KB 限制内正常存储</td></tr>
+<tr><td>凭证拒绝 (key=token)</td><td class="test-pass">✓ 通过</td><td>返回 credential_rejected</td></tr>
+<tr><td>凭证检测 (value含Bearer)</td><td class="test-pass">✓ 通过</td><td>返回 credential_rejected</td></tr>
+<tr><td>Degraded 第三方延迟</td><td class="test-pass">✓ 通过</td><td>200ms 延迟</td></tr>
+<tr><td>Degraded MCP更高延迟</td><td class="test-pass">✓ 通过</td><td>500ms > 200ms</td></tr>
+<tr><td>Degraded 内部无延迟</td><td class="test-pass">✓ 通过</td><td>0ms</td></tr>
+<tr><td>Lockdown 第三方拒绝</td><td class="test-pass">✓ 通过</td><td>lockdown_mode_active</td></tr>
+<tr><td>Lockdown MCP拒绝</td><td class="test-pass">✓ 通过</td><td>lockdown_mode_active</td></tr>
+<tr><td>Lockdown 内部允许</td><td class="test-pass">✓ 通过</td><td>Owner 调用不受影响</td></tr>
+<tr><td>自动销毁 Light(清理过期)</td><td class="test-pass">✓ 通过</td><td>清理过期条目</td></tr>
+<tr><td>自动销毁 Heavy(凭证泄露)</td><td class="test-pass">✓ 通过</td><td>销毁全部缓存</td></tr>
+<tr><td>紧急销毁 Total+锁定</td><td class="test-pass">✓ 通过</td><td>销毁+锁定，写入被拒绝</td></tr>
+<tr><td>解除紧急后恢复</td><td class="test-pass">✓ 通过</td><td>解锁后可正常写入</td></tr>
+<tr><td>攻击场景模拟</td><td class="test-pass">✓ 通过</td><td>8步完整流程验证</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

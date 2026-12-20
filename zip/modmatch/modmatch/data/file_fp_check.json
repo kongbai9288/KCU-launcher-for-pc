@@ -1,0 +1,38 @@
+[
+ {
+  "ptype": "mod",
+  "slug": "sodium",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（003c114c85ca…）"
+ },
+ {
+  "ptype": "mod",
+  "slug": "jei",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（02e7d0f5074f…）"
+ },
+ {
+  "ptype": "mod",
+  "slug": "create",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（07453cffbd20…）"
+ },
+ {
+  "ptype": "shader",
+  "slug": "complementary-reimagined",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（07cd8165acf2…）"
+ },
+ {
+  "ptype": "shader",
+  "slug": "bsl-shaders",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（01a25d22141a…）"
+ },
+ {
+  "ptype": "resourcepack",
+  "slug": "faithful-32x",
+  "verdict": "same_file",
+  "why": "文件 sha1 一致（0326bb647ad4…）"
+ }
+]

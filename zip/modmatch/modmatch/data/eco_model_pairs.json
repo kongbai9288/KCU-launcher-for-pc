@@ -1,0 +1,222 @@
+[
+ {
+  "topic": "sodium",
+  "a": "钠-汉化模组(Sodium Chinese Localization Mod)",
+  "b": "Sodium Chinese Localization Mod",
+  "y": 1,
+  "plain": 0.97,
+  "eco": 0.25,
+  "asim": 1.0,
+  "dsim": 0.8131571126147261,
+  "tsim": 1.0
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium/Rubidium Occlusion Culling Fix",
+  "b": "Sodium/Rubidium Occlusion Culling Fix",
+  "y": 1,
+  "plain": 0.97,
+  "eco": 0.2,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "sodium",
+  "a": "Podium",
+  "b": "Podium (Pojav x Sodium)",
+  "y": 1,
+  "plain": 0.519,
+  "eco": 0.0,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 0.5
+ },
+ {
+  "topic": "sodium",
+  "a": "Titanium",
+  "b": "Titanium (Sodium)",
+  "y": 1,
+  "plain": 0.561,
+  "eco": 0.0,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 0.5333333333333333
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet: NeoForged",
+  "b": "Carpet: NeoForged",
+  "y": 1,
+  "plain": 0.97,
+  "eco": 0.33,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "carpet",
+  "a": "More Carpets",
+  "b": "More Carpets - BlackWolf Design",
+  "y": 1,
+  "plain": 0.0,
+  "eco": 0.0,
+  "asim": 0.7,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Takeneko Addition",
+  "b": "Carpet Takeneko Addition",
+  "y": 1,
+  "plain": 0.97,
+  "eco": 0.67,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "carpet",
+  "a": "Qualia Carpet Addition",
+  "b": "Qualia Carpet Addition",
+  "y": 1,
+  "plain": 0.97,
+  "eco": 0.67,
+  "asim": 1.0,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Trapdoors",
+  "b": "Carpeted Trapdoors",
+  "y": 1,
+  "plain": 0.593,
+  "eco": 0.0,
+  "asim": 0.0,
+  "dsim": 0.0657793514480272,
+  "tsim": 0.8888888888888888
+ },
+ {
+  "topic": "carpet",
+  "a": "Bark Carpets",
+  "b": "Exline's Bark Carpets",
+  "y": 1,
+  "plain": 0.459,
+  "eco": 0.0,
+  "asim": 0.7,
+  "dsim": 1.0,
+  "tsim": 0.6666666666666666
+ },
+ {
+  "topic": "carpet",
+  "a": "Forged Carpet",
+  "b": "Forge Carpet",
+  "y": 0,
+  "plain": 0.546,
+  "eco": 0.5,
+  "asim": 0.0,
+  "dsim": 0.27472112789737807,
+  "tsim": 0.9230769230769231
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet SDK Additon",
+  "b": "Carpet LMS Addition",
+  "y": 0,
+  "plain": 0.509,
+  "eco": 0.33,
+  "asim": 0.0,
+  "dsim": 0.3132057248629988,
+  "tsim": 0.7894736842105263
+ },
+ {
+  "topic": "carpet",
+  "a": "More Carpets",
+  "b": "More Carpets - BlackWolf Design",
+  "y": 0,
+  "plain": 0.0,
+  "eco": 0.0,
+  "asim": 0.0,
+  "dsim": 0.4029530171380015,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "Create Crafts & Additions",
+  "b": "Create Crafts & Additions",
+  "y": 1,
+  "plain": 0.0,
+  "eco": 0.33,
+  "asim": 0.0,
+  "dsim": 0.2618614682831909,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "Create Big Cannons",
+  "b": "Create Big Cannons",
+  "y": 1,
+  "plain": 0.0,
+  "eco": 0.33,
+  "asim": 0.0,
+  "dsim": 0.17910946513585801,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "[DEPRECATED]Create Enchantment Industry - Fabric Legacy",
+  "b": "Create: Enchantment Industry",
+  "y": 1,
+  "plain": 0.53,
+  "eco": 0.33,
+  "asim": 0.7,
+  "dsim": 1.0,
+  "tsim": 0.6
+ },
+ {
+  "topic": "create",
+  "a": "Create: Hypertubes",
+  "b": "Create: Hypertubes",
+  "y": 1,
+  "plain": 0.844,
+  "eco": 0.5,
+  "asim": 0.0,
+  "dsim": 1.0,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "Create: Diesel Generators [Fabric]",
+  "b": "Create: Diesel Generators",
+  "y": 1,
+  "plain": 0.0,
+  "eco": 0.33,
+  "asim": 0.0,
+  "dsim": 0.4741911727726795,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "Create: Escalated",
+  "b": "Create: Escalated",
+  "y": 1,
+  "plain": 0.461,
+  "eco": 0.5,
+  "asim": 0.0,
+  "dsim": 0.17025130615174972,
+  "tsim": 1.0
+ },
+ {
+  "topic": "create",
+  "a": "Create: Structures",
+  "b": "Create: Rustic Structures",
+  "y": 0,
+  "plain": 0.471,
+  "eco": 0.5,
+  "asim": 0.0,
+  "dsim": 0.31529631254723284,
+  "tsim": 0.7083333333333333
+ }
+]

@@ -1,0 +1,51 @@
+[
+ {
+  "a": "Create Crafts & Additions",
+  "b": "Create Crafts & Additions",
+  "old": 0,
+  "new": 1.0,
+  "jar": "modid 交集 ['createaddition']"
+ },
+ {
+  "a": "Create Big Cannons",
+  "b": "Create Big Cannons",
+  "old": 0,
+  "new": 1.0,
+  "jar": "modid 交集 ['createbigcannons']"
+ },
+ {
+  "a": "[DEPRECATED]Create Enchantment Industry - Fabric Legacy",
+  "b": "Create: Enchantment Industry",
+  "old": 0.53,
+  "new": 1.0,
+  "jar": "modid 交集 ['create_enchantment_industry']"
+ },
+ {
+  "a": "Create: Hypertubes",
+  "b": "Create: Hypertubes",
+  "old": 0.844,
+  "new": 1.0,
+  "jar": "modid 交集 ['create_hypertube']"
+ },
+ {
+  "a": "Create: Diesel Generators [Fabric]",
+  "b": "Create: Diesel Generators",
+  "old": 0,
+  "new": 1.0,
+  "jar": "modid 交集 ['createdieselgenerators']"
+ },
+ {
+  "a": "Create: Escalated",
+  "b": "Create: Escalated",
+  "old": 0.461,
+  "new": 1.0,
+  "jar": "modid 交集 ['escalated']"
+ },
+ {
+  "a": "Create: Structures",
+  "b": "Create: Rustic Structures",
+  "old": 0.471,
+  "new": 0.0,
+  "jar": "modid ['create_structures'] vs ['create_rustic_structures']"
+ }
+]

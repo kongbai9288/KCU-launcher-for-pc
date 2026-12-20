@@ -1,0 +1,46 @@
+{
+ "sodium": {
+  "mr": 100,
+  "cf": 100,
+  "clusters": 148,
+  "merged": 52,
+  "auto": 51,
+  "suspect": 1,
+  "same_name_conflict": 4,
+  "pair_pending": 2,
+  "lookalike_pairs": 1
+ },
+ "钠": {
+  "mr": 2,
+  "cf": 100,
+  "clusters": 102,
+  "merged": 0,
+  "auto": 0,
+  "suspect": 0,
+  "same_name_conflict": 0,
+  "pair_pending": 0,
+  "lookalike_pairs": 0
+ },
+ "carpet": {
+  "mr": 100,
+  "cf": 100,
+  "clusters": 164,
+  "merged": 36,
+  "auto": 35,
+  "suspect": 1,
+  "same_name_conflict": 8,
+  "pair_pending": 6,
+  "lookalike_pairs": 3
+ },
+ "地毯": {
+  "mr": 1,
+  "cf": 100,
+  "clusters": 101,
+  "merged": 0,
+  "auto": 0,
+  "suspect": 0,
+  "same_name_conflict": 0,
+  "pair_pending": 0,
+  "lookalike_pairs": 0
+ }
+}

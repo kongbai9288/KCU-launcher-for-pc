@@ -1,0 +1,68 @@
+{
+ "pool": {
+  "modrinth": 100,
+  "curseforge": 100,
+  "pairs": 10000
+ },
+ "clusters": {
+  "total": 158,
+  "multi_source": 42,
+  "single": 116
+ },
+ "by_method": {
+  "auto": 42
+ },
+ "recall_slug_determinable": {
+  "expected": 40,
+  "merged": 40,
+  "recall": 1.0
+ },
+ "precision_audit": {
+  "auto_clusters": 42,
+  "need_review": 2,
+  "review": [
+   {
+    "title": "Cloth Config API (Fabric/Forge/NeoForge)",
+    "confidence": 1.0,
+    "sources": [
+     {
+      "source": "curseforge",
+      "title": "Cloth Config API (Fabric/Forge/NeoForge)",
+      "slug": "cloth-config"
+     },
+     {
+      "source": "modrinth",
+      "title": "Cloth Config API",
+      "slug": "cloth-config"
+     }
+    ],
+    "title_sim": 0.424
+   },
+   {
+    "title": "YUNG's API (Forge/NeoForge)",
+    "confidence": 1.0,
+    "sources": [
+     {
+      "source": "curseforge",
+      "title": "YUNG's API (Forge/NeoForge)",
+      "slug": "yungs-api"
+     },
+     {
+      "source": "modrinth",
+      "title": "YUNG's API",
+      "slug": "yungs-api"
+     }
+    ],
+    "title_sim": 0.0
+   }
+  ]
+ },
+ "timing_sec": 0.23,
+ "icons": {
+  "unique_urls": 71,
+  "ok": 71
+ },
+ "logs": [
+  "配对 10000 次：预筛丢弃 9753 次，阻塞门限再丢 152 次，进入打分 95 对，图标 71 张"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "rows": [
+  {
+   "case": "BMCLAPI 版本清单（官方支持的资源）",
+   "url": "https://bmclapi2.bangbang93.com/mc/game/version_manifest_v2.json",
+   "status": 200,
+   "bytes": 280945,
+   "ms": 1080
+  },
+  {
+   "case": "BMCLAPI CurseForge 文件路径（疑似支持）",
+   "url": "https://bmclapi2.bangbang93.com/files/8907/966/argus-fabric-mc26.3-0.9.1.jar",
+   "status": 404,
+   "bytes": 0,
+   "ms": 0
+  },
+  {
+   "case": "BMCLAPI CurseForge API 代理（疑似支持）",
+   "url": "https://bmclapi2.bangbang93.com/curseforge/v1/mods/1575740",
+   "status": 404,
+   "bytes": 0,
+   "ms": 0
+  },
+  {
+   "case": "CurseForge 官方 CDN 直链（无签名）",
+   "url": "https://mediafilez.forgecdn.net/files/8907/966/argus-fabric-mc26.3-0.9.1.jar",
+   "status": 403,
+   "bytes": 0,
+   "ms": 0
+  }
+ ],
+ "bmclapi_online": true,
+ "bmclapi_covers_cf": false
+}

@@ -1,0 +1,139 @@
+{
+ "sodium": [
+  {
+   "a": "Sodium Extras",
+   "b": "Sodium/Embeddium Extras",
+   "old": 0.93,
+   "new": 1.0,
+   "jar": "modid 交集 ['sodiumextras']"
+  },
+  {
+   "a": "Sodium Options Mod Compat",
+   "b": "Sodium/Embeddium Options Mod Compat",
+   "old": 0.93,
+   "new": 1.0,
+   "jar": "modid 交集 ['sodiumoptionsmodcompat']"
+  },
+  {
+   "a": "钠-汉化模组(Sodium Chinese Localization Mod)",
+   "b": "Sodium Chinese Localization Mod",
+   "old": 0.97,
+   "new": 1.0,
+   "jar": "modid 交集 ['sclp']"
+  },
+  {
+   "a": "Sodium/Rubidium Occlusion Culling Fix",
+   "b": "Sodium/Rubidium Occlusion Culling Fix",
+   "old": 0.97,
+   "new": 1.0,
+   "jar": "modid 交集 ['ocrenderfix_sodium']"
+  },
+  {
+   "a": "Podium",
+   "b": "Podium (Pojav x Sodium)",
+   "old": 0.519,
+   "new": 1.0,
+   "jar": "modid 交集 ['podium']"
+  },
+  {
+   "a": "Titanium",
+   "b": "Titanium (Sodium)",
+   "old": 0.561,
+   "new": 1.0,
+   "jar": "modid 交集 ['titanium']"
+  },
+  {
+   "a": "Sodium Extras",
+   "b": "Sodium Extra",
+   "old": 0.394,
+   "new": 0.0,
+   "jar": "modid ['sodiumextras'] vs ['sodium-extra']"
+  },
+  {
+   "a": "TexTrue's Rubidium Options",
+   "b": "TexTrue's Embeddium Options",
+   "old": 0.93,
+   "new": 0.0,
+   "jar": "modid ['reeses_sodium_options'] vs ['textrues_embeddium_options']"
+  }
+ ],
+ "carpet": [
+  {
+   "a": "Carpet: NeoForged",
+   "b": "Carpet: NeoForged",
+   "old": 0.97,
+   "new": 1.0,
+   "jar": "modid 交集 ['carpet']"
+  },
+  {
+   "a": "More Carpets",
+   "b": "More Carpets - BlackWolf Design",
+   "old": 0,
+   "new": 1.0,
+   "jar": "modid 交集 ['morecarpets']"
+  },
+  {
+   "a": "Carpet Takeneko Addition",
+   "b": "Carpet Takeneko Addition",
+   "old": 0.97,
+   "new": 1.0,
+   "jar": "modid 交集 ['carpet-takeneko-addition']"
+  },
+  {
+   "a": "Qualia Carpet Addition",
+   "b": "Qualia Carpet Addition",
+   "old": 0.97,
+   "new": 1.0,
+   "jar": "modid 交集 ['qca']"
+  },
+  {
+   "a": "Carpet Trapdoors",
+   "b": "Carpeted Trapdoors",
+   "old": 0.593,
+   "new": 1.0,
+   "jar": "modid 交集 ['carpettrapdoors']"
+  },
+  {
+   "a": "Bark Carpets",
+   "b": "Exline's Bark Carpets",
+   "old": 0.459,
+   "new": 1.0,
+   "jar": "modid 交集 ['barkcarpets']"
+  },
+  {
+   "a": "Forge Carpet",
+   "b": "Forged Carpet",
+   "old": 0.254,
+   "new": 0.0,
+   "jar": "modid ['carpet'] vs ['forgedcarpet']"
+  },
+  {
+   "a": "Forged Carpet",
+   "b": "Forge Carpet",
+   "old": 0.546,
+   "new": 0.0,
+   "jar": "modid ['forgedcarpet'] vs ['carpet']"
+  },
+  {
+   "a": "Carpet SDK Additon",
+   "b": "Carpet LMS Addition",
+   "old": 0.509,
+   "new": 0.0,
+   "jar": "modid ['carpet-sdk-addition'] vs ['carpet-lms-addition']"
+  },
+  {
+   "a": "Carpet Sky Additionals",
+   "b": "Carpet Sky Additions",
+   "old": 0.313,
+   "new": 0.0,
+   "jar": "modid ['carpet-sky-additionals'] vs ['carpetskyadditions']"
+  },
+  {
+   "a": "Flying Carpet",
+   "b": "Flying Carpets",
+   "old": 0.413,
+   "new": 0.0,
+   "jar": "modid ['carpet-flying'] vs ['flyingcarpet']"
+  }
+ ]
+}

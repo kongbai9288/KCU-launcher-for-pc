@@ -1,0 +1,49 @@
+{
+ "_comment": "跨平台别名表：一组内的 (source:slug) 视为同一模组。这一层是确定性的，优先于模型。缩写/改名/旧名这类关系模型学不会，只能记。",
+ "groups": [
+  [
+   "modrinth:rpl",
+   "curseforge:ritchies-projectile-library"
+  ],
+  [
+   "modrinth:ait-forge",
+   "curseforge:adventures-in-time-forge"
+  ],
+  [
+   "modrinth:wormhole",
+   "curseforge:wormhole-portals"
+  ],
+  [
+   "modrinth:bookshelf-lib",
+   "curseforge:bookshelf"
+  ],
+  [
+   "modrinth:moonlight",
+   "curseforge:selene"
+  ],
+  [
+   "modrinth:optitritium",
+   "curseforge:tritium"
+  ],
+  [
+   "modrinth:createefficientgauge",
+   "curseforge:createefficientvisuals"
+  ],
+  [
+   "modrinth:tensura_beyond_adventures",
+   "curseforge:beyond-adventures"
+  ],
+  [
+   "modrinth:magitech_mod",
+   "curseforge:magitech-arcane-engineering"
+  ],
+  [
+   "modrinth:wans-storage-shelves",
+   "curseforge:storage-shelves"
+  ],
+  [
+   "modrinth:sodium-dynamic-lights",
+   "curseforge:dynamiclights-reforged"
+  ]
+ ]
+}

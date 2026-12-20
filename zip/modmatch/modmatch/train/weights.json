@@ -1,0 +1,70 @@
+{
+ "features": [
+  "title_sim",
+  "author_sim",
+  "desc_sim",
+  "loader_sim",
+  "mcver_sim",
+  "cat_sim",
+  "dl_sim",
+  "icon_sim",
+  "modid_sim"
+ ],
+ "mean": [
+  0.394387,
+  0.129075,
+  0.278937,
+  0.535267,
+  0.398741,
+  0.0,
+  0.179158,
+  0.606461,
+  0.5
+ ],
+ "std": [
+  0.261791,
+  0.332048,
+  0.242379,
+  0.349966,
+  0.32207,
+  1.0,
+  0.266963,
+  0.176362,
+  1.0
+ ],
+ "w": [
+  1.575567,
+  0.301982,
+  0.603021,
+  -0.429195,
+  0.373896,
+  0.0,
+  0.553799,
+  0.92142,
+  0.0
+ ],
+ "b": -2.934071,
+ "meta": {
+  "version": "1.0-logreg",
+  "n_params": 28,
+  "trained_on": "pairs.jsonl",
+  "n_samples": 872,
+  "n_train": 681,
+  "n_valid": 191,
+  "valid": {
+   "acc": 0.9634,
+   "precision": 0.8333,
+   "recall": 0.8696,
+   "f1": 0.8511,
+   "auc": 0.9811
+  },
+  "train": {
+   "acc": 0.9648,
+   "precision": 0.7753,
+   "recall": 0.9452,
+   "f1": 0.8519,
+   "auc": 0.9892
+  },
+  "labeling": "weak-supervision (same-name consensus)"
+ }
+}

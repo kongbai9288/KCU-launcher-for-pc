@@ -1,0 +1,1187 @@
+[
+ {
+  "topic": "sodium",
+  "a": "Sodium",
+  "b": "Sodium",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.2588744784396951,
+  "asim": 0.7,
+  "eco": 1.0,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Extra",
+  "b": "Sodium Extra",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.8505317485662419,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Reese's Sodium Options",
+  "b": "Reese's Sodium Options",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Shadowy Path Blocks (SSPB)",
+  "b": "Sodium Shadowy Path Blocks (SSPB)",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.2,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Options API",
+  "b": "Sodium/Embeddium Options API",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.9561828874675149,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Dynamic Lights",
+  "b": "Sodium/Embeddium Dynamic Lights",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 0.75,
+  "dsim": 0.7261052333081656,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "(Sodium) Chloride",
+  "b": "(Sodium) Chloride",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.8920988776308872,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Leaf Culling",
+  "b": "Sodium Leaf Culling",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Core Shader Support",
+  "b": "Sodium Core Shader Support",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Extra Information",
+  "b": "Sodium Extra Information",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Xander's Sodium Options",
+  "b": "Xander's Sodium Options",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.7462025072446365,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium/Embeddium Device Check 钠/铷-设备检测",
+  "b": "Sodium/Embeddium Device Check",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.7004379105839639,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium/Embeddium Leaf Culling",
+  "b": "Sodium/Embeddium Leaf Culling",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Acedium Sodiumized",
+  "b": "Acedium Sodiumized",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.5265704664254983,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Xander's Sodium Options: Continued",
+  "b": "Xander's Sodium Options: Continued",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.2,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sneaky Sodium",
+  "b": "Sneaky Sodium",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.8981042579813111,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Unofficial Sodium Biome Blending Fix",
+  "b": "Unofficial Sodium Biome Blending Fix",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.2,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Colorful Lighting: Sodium/Embeddium Edition",
+  "b": "Colorful Lighting: Sodium/Embeddium Edition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.2,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Vanillafied Sodium Options",
+  "b": "Vanillafied Sodium Options",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.9479191551169757,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Indium",
+  "b": "Indium",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Particle Core",
+  "b": "Particle Core",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Better Block Entities",
+  "b": "Better Block Entities",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.8821463137889523,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Embeddium (Rubidium) Extra",
+  "b": "Embeddium (Rubidium) Extra",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Rubidium",
+  "b": "Rubidium",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "TexTrue's Embeddium Options",
+  "b": "TexTrue's Embeddium Options",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.8879535677396304,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Xenon",
+  "b": "Xenon",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.9740215340114143,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "TexTrue's Rubidium Options",
+  "b": "TexTrue's Rubidium Options",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.6108946225486901,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Borderless Mining Updated",
+  "b": "Borderless Mining Updated",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "ZoomX",
+  "b": "ZoomX",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Create Sable Dynamic Lights",
+  "b": "Create Sable Dynamic Lights",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Enhanced Celestials 2: Shader Support",
+  "b": "Enhanced Celestials 2: Shader Support",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Better Rubidium Video Settings Button",
+  "b": "Better Rubidium Video Settings Button",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Relictium",
+  "b": "Relictium",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "No Indium?",
+  "b": "No Indium?",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.7,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Draconic Evolution Render Patcher",
+  "b": "Draconic Evolution Render Patcher",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "VulkanFlow",
+  "b": "VulkanFlow",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Boosters",
+  "b": "Boosters",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Max FPS booster for fabric",
+  "b": "Max FPS booster",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 0.6,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "better brightness setup",
+  "b": "better brightness setup",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "NeoPoculus",
+  "b": "NeoPoculus",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.4756862119746312,
+  "asim": 0.7,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet",
+  "b": "Carpet",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 1.0,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet-Fixes",
+  "b": "Carpet-Fixes",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet TIS Addition",
+  "b": "Carpet TIS Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.4750753565775061,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Extra",
+  "b": "Carpet Extra",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.6735753140545634,
+  "asim": 0.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet AMS Addition",
+  "b": "Carpet AMS Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpeted Stairs & Slabs",
+  "b": "Carpeted Stairs & Slabs",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Sky Additions",
+  "b": "Carpet Sky Additions",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.7,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet TCTC Addition",
+  "b": "Carpet TCTC Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.47625047625071437,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "REMS-Carpet-Addition",
+  "b": "REMS Carpet Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet IGNY Addition",
+  "b": "Carpet IGNY Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Forge Carpet",
+  "b": "Forge Carpet",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.20795259590809728,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Forged Carpet",
+  "b": "Forged Carpet",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.7,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Variants",
+  "b": "Carpet Variants",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet-FGA-Addition",
+  "b": "Carpet-FGA-Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet-Ayaka-Addition",
+  "b": "Carpet-Ayaka-Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "CarpetGamerules",
+  "b": "Carpet Gamerules",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.9818362138701557,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpets Core",
+  "b": "Carpets Core",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Ivan Carpet Addition",
+  "b": "Ivan Carpet Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.6120093165604357,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet LMS Addition",
+  "b": "Carpet LMS Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.7071067811865475,
+  "asim": 0.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet survival bots",
+  "b": "Carpet survival bots",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Extra Carpets",
+  "b": "Extra Carpets",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.9528926413636072,
+  "asim": 0.7,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpetlogging",
+  "b": "Carpetlogging",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "CarpetClient",
+  "b": "CarpetClient",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet PRY Addition",
+  "b": "Carpet PRY Addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet (Aternos version)",
+  "b": "Carpet (Aternos version)",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "carpet-lir-addition",
+  "b": "carpet LIR addition",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 0.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Without /player",
+  "b": "Carpet-Mod without /player",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 0.7453559924999299,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Pink Petal Carpet",
+  "b": "Pink Petal Carpet",
+  "y": 1,
+  "score": 1.0,
+  "kind": "slug",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "钠-汉化模组(Sodium Chinese Localization Mod)",
+  "b": "Sodium Chinese Localization Mod",
+  "y": 1,
+  "score": 0.97,
+  "kind": "model",
+  "tsim": 1.0,
+  "dsim": 0.8131571126147261,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium/Rubidium Occlusion Culling Fix",
+  "b": "Sodium/Rubidium Occlusion Culling Fix",
+  "y": 1,
+  "score": 0.97,
+  "kind": "model",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.2,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet: NeoForged",
+  "b": "Carpet: NeoForged",
+  "y": 1,
+  "score": 0.97,
+  "kind": "model",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Takeneko Addition",
+  "b": "Carpet Takeneko Addition",
+  "y": 1,
+  "score": 0.97,
+  "kind": "model",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Qualia Carpet Addition",
+  "b": "Qualia Carpet Addition",
+  "y": 1,
+  "score": 0.97,
+  "kind": "model",
+  "tsim": 1.0,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.667,
+  "eco_tokens": [
+   "addition",
+   "carpet"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Extras",
+  "b": "Sodium/Embeddium Extras",
+  "y": 1,
+  "score": 0.93,
+  "kind": "model",
+  "tsim": 0.6666666666666666,
+  "dsim": 0.9402435700468751,
+  "asim": 1.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Options Mod Compat",
+  "b": "Sodium/Embeddium Options Mod Compat",
+  "y": 1,
+  "score": 0.93,
+  "kind": "model",
+  "tsim": 0.8,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.25,
+  "eco_tokens": [
+   "sodium"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Trapdoors",
+  "b": "Carpeted Trapdoors",
+  "y": 1,
+  "score": 0.5927679161796351,
+  "kind": "model",
+  "tsim": 0.8888888888888888,
+  "dsim": 0.0657793514480272,
+  "asim": 0.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "sodium",
+  "a": "Titanium",
+  "b": "Titanium (Sodium)",
+  "y": 1,
+  "score": 0.5614339469792058,
+  "kind": "model",
+  "tsim": 0.5333333333333333,
+  "dsim": 1.0,
+  "asim": 1.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Forged Carpet",
+  "b": "Forge Carpet",
+  "y": 0,
+  "score": 0.5464951842879653,
+  "kind": "model",
+  "tsim": 0.9230769230769231,
+  "dsim": 0.27472112789737807,
+  "asim": 0.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Flying Carpet",
+  "b": "Flying Carpets",
+  "y": 0,
+  "score": 0.4127009354916611,
+  "kind": "model",
+  "tsim": 0.9285714285714286,
+  "dsim": 0.24873416908154553,
+  "asim": 0.0,
+  "eco": 0.0,
+  "eco_tokens": []
+ },
+ {
+  "topic": "carpet",
+  "a": "Carpet Sky Additionals",
+  "b": "Carpet Sky Additions",
+  "y": 0,
+  "score": 0.31313295334862096,
+  "kind": "model",
+  "tsim": 0.9090909090909091,
+  "dsim": 0.25855611735711226,
+  "asim": 0.0,
+  "eco": 0.333,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "carpet",
+  "a": "Forge Carpet",
+  "b": "Forged Carpet",
+  "y": 0,
+  "score": 0.25392362049118505,
+  "kind": "model",
+  "tsim": 0.9230769230769231,
+  "dsim": 0.08378915848902158,
+  "asim": 0.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "carpet"
+  ]
+ },
+ {
+  "topic": "sodium",
+  "a": "Sodium Extra",
+  "b": "Sodium/Embeddium Extras",
+  "y": 0,
+  "score": 0.0,
+  "kind": "different",
+  "tsim": 0.5217391304347826,
+  "dsim": 0.4390020359205627,
+  "asim": 0.0,
+  "eco": 0.5,
+  "eco_tokens": [
+   "sodium"
+  ]
+ }
+]
